@@ -1,0 +1,30 @@
+POPULOUS: NEW BEGINNING - LICENCE
+Copyright (c) 2026 Kram Games. All rights reserved.
+
+This is free software to play, not open source. "The game" means the builds published in this repository. "Our work" means the parts
+of the game and of this repository that were made by Kram Games.
+
+1. You may download, install and play the game, on as many computers as you like, free of charge, for personal and non-commercial use.
+   You may record, stream and publish videos and pictures of it, monetised ones included, as far as our work is concerned.
+2. You may not, without written permission:
+   a) sell or rent the game, or ask for money for access to it;
+   b) publish copies of it elsewhere; please link to this repository instead;
+   c) publish modified versions of it, or take parts out of it to use them in other works;
+   d) decompile or reverse engineer our work, except where the law allows it regardless of this licence.
+   Scripts, maps and other content that you make for the game are yours, and you may share them.
+3. This licence covers only our work. It gives no right over "Populous: The Beginning", its files, names or trademarks, which belong to
+   Electronic Arts. You need your own lawful copy of that game, under its own terms, and what the game converts from your copy is for
+   your own use: do not share it.
+4. Third-party components keep their own licences, which prevail over this one for those components: see THIRD-PARTY-NOTICES.txt.
+5. THE GAME IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS
+   FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, ITS AUTHORS ARE NOT LIABLE FOR ANY DAMAGE ARISING FROM
+   THE GAME OR ITS USE.
+6. If you break these terms, your permission ends and you must delete your copies of the game.
+
+
+ESPAÑOL (resumen informativo; si hay diferencias, vale el texto en inglés)
+Gratis para jugar, no es código abierto. Puedes descargarlo, instalarlo y jugar para uso personal y no comercial, y publicar vídeos y
+capturas. No puedes, sin permiso por escrito, venderlo, publicar copias en otros sitios (enlaza a este repositorio), publicar versiones
+modificadas, extraer sus partes ni descompilar nuestro trabajo, salvo lo que la ley permita. Los scripts y mapas que hagas para el juego
+son tuyos. No da ningún derecho sobre «Populous: The Beginning», que es de Electronic Arts: necesitas tu propia copia legal. Los
+componentes de terceros conservan sus licencias. Se ofrece «tal cual», sin garantía.
