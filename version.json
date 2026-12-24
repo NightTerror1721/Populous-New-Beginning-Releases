@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "latest": "0.1.2",
+  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.2",
+  "notes": {
+    "en": [
+      "Level status panel (S key), footprints and patrol points (Ctrl + Alt + click).",
+      "Computer players surrender, finish off dying tribes and aim their spells better.",
+      "Insect Plague spares allies, the game recognises its own saves, and many other fixes."
+    ],
+    "es": [
+      "Panel de estado de la partida (tecla S), pisadas y puntos de patrulla (Ctrl + Alt + clic).",
+      "La IA se rinde, remata a las tribus moribundas y apunta mejor sus hechizos.",
+      "La plaga de insectos respeta a los aliados, el juego reconoce sus propias partidas guardadas, y muchos arreglos más."
+    ]
+  }
+}

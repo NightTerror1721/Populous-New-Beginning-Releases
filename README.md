@@ -2,7 +2,7 @@
 
 **An unofficial, free fan remake of *Populous: The Beginning* (Bullfrog, 1998) for Windows and Linux.** Lead your shaman and her tribe, reshape the land and wipe out your rivals, on a new engine built from scratch.
 
-**[⬇ Download the latest version](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/latest)** · needs your own copy of the original game
+**[⬇ Download the latest version](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/latest)** · needs your own copy of the original game · **[Join the Discord](https://discord.gg/nUnc4fdnJd)**
 
 ![Two tribes fight around a temple while a spell strikes](images/battle.jpg)
 
@@ -40,18 +40,23 @@ The game is in English and Spanish.
 
 ## How to start
 
-1. Download the zip for your system from the [release](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/latest) (not "Source code") and unpack the whole folder. Do not put it inside the original game's folder.
-2. Open the game:
-   - **Windows:** `PopulousNewBeginning.exe`. Windows may say "Windows protected your PC", because the game is not signed: press *More info*, then *Run anyway*.
-   - **Linux:** `chmod +x PopulousNewBeginning.x86_64`, then open it.
+1. Download the file for your system from the [release](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/latest) (not "Source code"):
+   - **Windows, installer:** the file ending in `windows-Setup.exe`. Run it.
+   - **Windows, portable:** the file ending in `windows-Portable.zip`. Unpack the whole folder where you like, but not inside the original game's folder, and open `Populous New Beginning.exe`.
+   - **Linux:** the file ending in `linux.AppImage`. Make it executable (`chmod +x`) and open it.
+
+   Windows may say "Windows protected your PC", because the game is not signed: press *More info*, then *Run anyway*.
+2. The launcher opens. Press *Play*. From then on it finds and installs new versions by itself.
 3. The first time, the game looks for your copy. If it does not find it, choose the folder that holds `popTB.exe`.
 4. It converts what it needs once, in less than a minute. Your copy is only read, never changed.
 
-The `README.txt` inside the zip has help for common problems and says where your saved games are.
+The `README.txt` in the game's folder has help for common problems and says where your saved games are.
+
+Coming from 0.1.0 or 0.1.1? Those had no launcher: download the new version once, by hand. Your saved games and options are kept, and you can delete the old folder.
 
 ## Problems
 
-Open an [issue](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/issues) with your system, where your original copy comes from and what happened. `Player.log` helps, but read it before you attach it: it holds paths of your PC.
+Tell us in the #bug-reports channel of the [Discord server](https://discord.gg/nUnc4fdnJd), or open an [issue](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/issues). Say your system, where your original copy comes from and what happened. `Player.log` helps, but read it before you attach it: it holds paths of your PC.
 
 ## Legal
 
