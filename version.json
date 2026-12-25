@@ -1,17 +1,21 @@
 {
   "schema": 1,
-  "latest": "0.1.2",
-  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.2",
+  "latest": "0.1.4",
+  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.4",
   "notes": {
     "en": [
-      "Level status panel (S key), footprints and patrol points (Ctrl + Alt + click).",
-      "Computer players surrender, finish off dying tribes and aim their spells better.",
-      "Insect Plague spares allies, the game recognises its own saves, and many other fixes."
+      "Spells go where you aim: to the exact point, or after the person you clicked, as in the original.",
+      "Braves with nothing to do go and build a nearby plan by themselves. No more trees inside the starting buildings.",
+      "New option to outline the cell a spell will hit. Alt + Enter in the menus no longer presses the highlighted entry.",
+      "Blast no longer hurts your own people or your allies. Guards walk smoothly round their post.",
+      "The command console no longer stays on \"Loading\"."
     ],
     "es": [
-      "Panel de estado de la partida (tecla S), pisadas y puntos de patrulla (Ctrl + Alt + clic).",
-      "La IA se rinde, remata a las tribus moribundas y apunta mejor sus hechizos.",
-      "La plaga de insectos respeta a los aliados, el juego reconoce sus propias partidas guardadas, y muchos arreglos más."
+      "Los hechizos van a donde apuntas: al punto exacto o siguiendo a quien has pinchado, como en el original.",
+      "Los bravos sin nada que hacer van solos a construir un plano cercano. Ya no hay árboles dentro de los edificios iniciales.",
+      "Opción nueva para marcar la casilla donde caerá un hechizo. Alt + Intro en los menús ya no pulsa la opción resaltada.",
+      "Explosión ya no hiere a los tuyos ni a tus aliados. Los guardias caminan con fluidez alrededor de su puesto.",
+      "La consola de comandos ya no se queda en «loading»."
     ]
   }
 }
