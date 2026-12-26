@@ -1,21 +1,31 @@
 {
   "schema": 1,
-  "latest": "0.1.4",
-  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.4",
+  "latest": "0.1.5",
+  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.5",
   "notes": {
     "en": [
-      "Spells go where you aim: to the exact point, or after the person you clicked, as in the original.",
-      "Braves with nothing to do go and build a nearby plan by themselves. No more trees inside the starting buildings.",
-      "New option to outline the cell a spell will hit. Alt + Enter in the menus no longer presses the highlighted entry.",
-      "Blast no longer hurts your own people or your allies. Guards walk smoothly round their post.",
-      "The command console no longer stays on \"Loading\"."
+      "Groups of firewarriors sent to attack no longer walk round in circles: they go to the target and fire.",
+      "The shaman casts at once in the middle of a fight when the target is in range.",
+      "Shift and click on a class selects everybody of that class, also the people inside buildings.",
+      "Swarm: the computer's people now run about in panic for its whole time.",
+      "Idle people attack an enemy building right beside them, as in the original.",
+      "Control groups stay together: whoever is scattered by a fire, a swarm or a whirlwind no longer leaves the group.",
+      "Selecting only the shaman opens the spells page. The planet view opens and closes in less than a second.",
+      "Pointing at an enemy guard tower shows who is inside. The reach of your own manned towers is clear on the planet.",
+      "Blast and Firestorm are again exactly as in the original: a bad fall can hurt your own people and your allies.",
+      "The icon of a vault's reward stays up in its place when you find it."
     ],
     "es": [
-      "Los hechizos van a donde apuntas: al punto exacto o siguiendo a quien has pinchado, como en el original.",
-      "Los bravos sin nada que hacer van solos a construir un plano cercano. Ya no hay árboles dentro de los edificios iniciales.",
-      "Opción nueva para marcar la casilla donde caerá un hechizo. Alt + Intro en los menús ya no pulsa la opción resaltada.",
-      "Explosión ya no hiere a los tuyos ni a tus aliados. Los guardias caminan con fluidez alrededor de su puesto.",
-      "La consola de comandos ya no se queda en «loading»."
+      "Los grupos de guerreros de fuego enviados a atacar ya no dan vueltas: van hasta el objetivo y disparan.",
+      "La chamán lanza al momento en medio de una pelea cuando el objetivo está a su alcance.",
+      "Mayús y clic en una clase selecciona a todos los de esa clase, también a los que están dentro de edificios.",
+      "Enjambre: la gente del ordenador huye ahora presa del pánico todo el tiempo que dura.",
+      "La gente que está parada ataca un edificio enemigo que tenga justo al lado, como en el original.",
+      "Los grupos de control se mantienen: quien se dispersa por un fuego, un enjambre o un tornado ya no sale del grupo.",
+      "Seleccionar solo a la chamán abre la página de hechizos. La vista del planeta entra y sale en menos de un segundo.",
+      "Al señalar una torre de guardia enemiga se ve quién hay dentro. El alcance de tus torres ocupadas se ve claro en el planeta.",
+      "Explosión y tormenta de fuego vuelven a ser exactas al original: una mala caída puede herir a los tuyos y a tus aliados.",
+      "El icono de la recompensa de una cripta se queda en lo alto al conseguirla."
     ]
   }
 }
