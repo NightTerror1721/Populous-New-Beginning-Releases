@@ -80,11 +80,11 @@ namespace Populous.Presentation.Selection
         [Tooltip("Colour of the drawn sparkle (and the tint of the frames).")]
         public Color DestinationColour = Color.white;
 
-        [Tooltip("How long the sparkle lasts, seconds of game time (the 1.5: 4 game turns, effect 0x3d).")]
-        public float DestinationSeconds = 4f / 12f;
+        [Tooltip("How long the sparkle lasts, seconds of game time (3 game turns; the 1.5: 4, effect 0x3d).")]
+        public float DestinationSeconds = 3f / 12f;
 
         [Tooltip("Size of the sparkle at its largest (the square a frame fills), pixels at 480 lines.")]
-        public float DestinationPixels = 12f;
+        public float DestinationPixels = 6f;
 
         [Tooltip("Show how many followers are selected next to the pointer while there is a selection.")]
         public bool ShowSelectedCount = true;

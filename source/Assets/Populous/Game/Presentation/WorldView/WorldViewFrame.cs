@@ -8,7 +8,7 @@ namespace Populous.Presentation.WorldView
         /// <summary>The stage.</summary>
         public WorldViewPhase Phase;
 
-        /// <summary>The 3D camera from its saved pose (0) to the top-down pose (1).</summary>
+        /// <summary>The 3D camera from its saved pose (0) to the top-down pose (1), linear in time as <see cref="View"/>.</summary>
         public float Camera;
 
         /// <summary>

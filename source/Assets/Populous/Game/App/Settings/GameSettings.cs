@@ -18,6 +18,18 @@ namespace Populous.App.Settings
         /// <summary>When the pointer is kept inside the window (<see cref="MouseConfine"/>).</summary>
         public static readonly string[] MouseConfineModes = { "match", "always", "never" };
 
+        /// <summary>Accepted <see cref="CameraInertia"/> values.</summary>
+        public static readonly string[] CameraInertias = { "short", "none", "original" };
+
+        /// <summary>Accepted <see cref="CursorSize"/> values.</summary>
+        public static readonly string[] CursorSizes = { "auto", "1", "2", "3" };
+
+        /// <summary>Smallest <see cref="InterfaceSize"/>, percent.</summary>
+        public const int MinInterfaceSize = 60;
+
+        /// <summary>Accepted <see cref="PlanetTransition"/> values.</summary>
+        public static readonly string[] PlanetTransitions = { "full", "soft", "none" };
+
         /// <summary>Accepted <see cref="AudioProfile"/> values.</summary>
         public static readonly string[] AudioProfiles = { "modern", "classic" };
 
@@ -83,6 +95,15 @@ namespace Populous.App.Settings
         /// <summary>One of <see cref="MouseConfineModes"/>: the pointer cannot leave the window during a match, always or never.</summary>
         public string MouseConfine { get; set; } = "match";
 
+        /// <summary>One of <see cref="CameraInertias"/>: how long the camera goes on after a key is released (short).</summary>
+        public string CameraInertia { get; set; } = "short";
+
+        /// <summary>The turn keys turn the other way (the original's Flip Rotation).</summary>
+        public bool FlipRotation { get; set; }
+
+        /// <summary>The turn keys move sideways and turn with Ctrl held (the original's Swap Rotate/Move).</summary>
+        public bool SwapRotateMove { get; set; }
+
         /// <summary>Double-click time, ms.</summary>
         public int DoubleClickMs { get; set; } = 300;
 
@@ -120,6 +141,21 @@ namespace Populous.App.Settings
         /// <summary>The front end's cursor light and moving shadows (D19); off = plain shadows.</summary>
         public bool MenuLight { get; set; } = true;
 
+        /// <summary>One of <see cref="PlanetTransitions"/>: how the view of the planet comes and goes.</summary>
+        public string PlanetTransition { get; set; } = "full";
+
+        /// <summary>One of <see cref="CursorSizes"/>: the pointer's size, by the screen's height or fixed.</summary>
+        public string CursorSize { get; set; } = "auto";
+
+        /// <summary><see cref="CursorSize"/> as a number: 0 automatic, else the size.</summary>
+        public int CursorSizeStep => Math.Max(0, Array.IndexOf(CursorSizes, CursorSize));
+
+        /// <summary>Size of a match's panel and notices, percent of the full one (<see cref="MinInterfaceSize"/> … 100).</summary>
+        public int InterfaceSize { get; set; } = 100;
+
+        /// <summary>The menus use a modern font instead of the original's.</summary>
+        public bool ClearFont { get; set; }
+
         /// <summary>The main menu says when a newer version is out (asked on the web once per run); off = the game never asks.</summary>
         public bool UpdateNotice { get; set; } = true;
 
@@ -143,11 +179,15 @@ namespace Populous.App.Settings
             AudioProfile = OneOf(AudioProfile, AudioProfiles);
             MusicSet = string.IsNullOrEmpty(MusicSet) ? MusicSets[0] : MusicSet;
             MouseConfine = OneOf(MouseConfine, MouseConfineModes);
+            PlanetTransition = OneOf(PlanetTransition, PlanetTransitions);
+            CameraInertia = OneOf(CameraInertia, CameraInertias);
             DoubleClickMs = Math.Max(100, Math.Min(1000, DoubleClickMs));
             Bindings ??= string.Empty;
             GameSpeed = Math.Max(1, Math.Min(4, GameSpeed));
             AutosaveMinutes = AutosaveMinutes <= 0 ? 0 : AutosaveMinutes <= 5 ? 5 : AutosaveMinutes <= 10 ? 10 : 15;
             Theme = OneOf(Theme, Themes);
+            CursorSize = OneOf(CursorSize, CursorSizes);
+            InterfaceSize = Math.Max(MinInterfaceSize, Math.Min(100, InterfaceSize));
             TooltipDelayMs = Math.Max(0, Math.Min(3000, TooltipDelayMs));
             Language ??= string.Empty;
         }

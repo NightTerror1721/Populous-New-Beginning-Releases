@@ -8,7 +8,8 @@ namespace Populous.Presentation.WorldView
     /// out top-down and north up (the sky fading into space and stars behind the map over its second half), the crossfade to
     /// the identical flat globe, the bend into the sphere at entry, then a fade of the effects. Leaving by a right click turns
     /// the globe to the cell over N with the bend relaxing over its second half; by Return only the bend relaxes (N / 2); then
-    /// the swap and the 3D camera's dive back over N. Pure, eased in-out.
+    /// the swap and the 3D camera's dive back over N. Pure. The camera's height, tilt and heading are linear in time, as the
+    /// original's; the rest is eased. <see cref="Style"/> can make it a plain crossfade or a cut.
     /// </summary>
     public sealed class WorldViewTransition
     {
@@ -39,7 +40,13 @@ namespace Populous.Presentation.WorldView
         /// <summary>The share of the pull-out (and of the dive, from its start) over which space replaces the sky.</summary>
         public const float SkyFadeShare = 0.6f;
 
+        /// <summary>The whole crossfade of <see cref="WorldViewStyle.Soft"/>.</summary>
+        public const float SoftSeconds = 0.35f;
+
         private float _time;
+
+        /// <summary>How it comes and goes; change it only while off.</summary>
+        public WorldViewStyle Style { get; set; }
 
         /// <summary>N, seconds.</summary>
         public float StepSeconds { get; set; } = DefaultStepSeconds;
@@ -61,7 +68,12 @@ namespace Populous.Presentation.WorldView
                 return false;
             }
 
-            Start(WorldViewPhase.PullOut);
+            if (Style == WorldViewStyle.None)
+            {
+                return EnterShown();
+            }
+
+            Start(Style == WorldViewStyle.Soft ? WorldViewPhase.SwapIn : WorldViewPhase.PullOut);
             return true;
         }
 
@@ -87,7 +99,9 @@ namespace Populous.Presentation.WorldView
             }
 
             TurnsFirst = turnFirst;
-            Start(turnFirst ? WorldViewPhase.TurnTo : WorldViewPhase.Unbend);
+            Start(Style == WorldViewStyle.None ? WorldViewPhase.Dive // of no length: the next step is off
+                : Style == WorldViewStyle.Soft ? WorldViewPhase.SwapOut
+                : turnFirst ? WorldViewPhase.TurnTo : WorldViewPhase.Unbend);
             return true;
         }
 
@@ -104,7 +118,7 @@ namespace Populous.Presentation.WorldView
             while (Phase != WorldViewPhase.Off && Phase != WorldViewPhase.Globe && _time >= Duration(Phase))
             {
                 float over = _time - Duration(Phase);
-                Start(Next(Phase));
+                Start(Style == WorldViewStyle.Full ? Next(Phase) : NextShort(Phase));
                 _time = over;
             }
 
@@ -119,10 +133,20 @@ namespace Populous.Presentation.WorldView
         /// <summary>The frame now.</summary>
         public WorldViewFrame Frame()
         {
-            float n = Mathf.Max(1e-4f, Duration(Phase));
-            float t = Mathf.Clamp01(_time / n);
+            float n = Duration(Phase);
+            float t = n > 0f ? Mathf.Clamp01(_time / n) : 1f;
             float e = GlobeProjection.Ease(t);
             var f = new WorldViewFrame { Phase = Phase, Turn = TurnsFirst ? 1f : 0f, View = 1f };
+            if (Style == WorldViewStyle.Soft && (Phase == WorldViewPhase.SwapIn || Phase == WorldViewPhase.SwapOut))
+            {
+                // The round globe over the still 3D view, space growing outside it.
+                f.View = 0f;
+                f.Globe = f.Space = f.Effects = Phase == WorldViewPhase.SwapIn ? e : 1f - e;
+                f.Bend = 1f;
+                f.SpaceBehind = true;
+                return f;
+            }
+
             switch (Phase)
             {
                 case WorldViewPhase.Off:
@@ -130,7 +154,7 @@ namespace Populous.Presentation.WorldView
                     f.View = 0f;
                     break;
                 case WorldViewPhase.PullOut:
-                    f.Camera = GoOn(t); // still moving at its end: the swap carries the motion on
+                    f.Camera = t; // linear like the view, so the point below keeps its place; the swap carries the motion on
                     f.View = t; // Tilt and heading step linearly over N
                     f.Space = GlobeProjection.Ease(Mathf.Clamp01((t - (1f - SkyFadeShare)) / SkyFadeShare));
                     f.SpaceBehind = true;
@@ -196,7 +220,7 @@ namespace Populous.Presentation.WorldView
                     f.Bend = t < 1f - SwapFadeShare ? BendLead * Sq(1f - (t / (1f - SwapFadeShare))) : 0f;
                     break;
                 case WorldViewPhase.Dive:
-                    f.Camera = GoOn(1f - t); // leaves the top at speed, lands softly
+                    f.Camera = 1f - t;
                     f.View = 1f - t; // state 0xe: back to the saved tilt and heading linearly over N
                     f.Space = 1f - GlobeProjection.Ease(Mathf.Clamp01(t / SkyFadeShare));
                     f.SpaceBehind = true;
@@ -207,15 +231,17 @@ namespace Populous.Presentation.WorldView
             return f;
         }
 
-        // 0 → 1, still at the start and moving at the end (t² (2 − t): end speed 1).
-        private static float GoOn(float t) => t * t * (2f - t);
-
         private static float Sq(float t) => t * t;
 
         /// <summary>The length of <paramref name="phase"/>, seconds.</summary>
         public float Duration(WorldViewPhase phase)
         {
             float n = Mathf.Max(0.05f, StepSeconds);
+            if (Style != WorldViewStyle.Full)
+            {
+                return Style == WorldViewStyle.Soft && (phase == WorldViewPhase.SwapIn || phase == WorldViewPhase.SwapOut) ? SoftSeconds : 0f;
+            }
+
             switch (phase)
             {
                 case WorldViewPhase.PullOut:
@@ -250,6 +276,10 @@ namespace Populous.Presentation.WorldView
                 default: return WorldViewPhase.Off;
             }
         }
+
+        // The soft and instant styles have one stage each way.
+        private static WorldViewPhase NextShort(WorldViewPhase phase) =>
+            phase == WorldViewPhase.SwapIn ? WorldViewPhase.Globe : WorldViewPhase.Off;
 
         private void Start(WorldViewPhase phase)
         {

@@ -219,7 +219,7 @@ namespace Populous.Simulation.Behaviours.Activities
                     return ActivityResult.Failed; // the walk ended short of the area: it cannot be reached
                 }
 
-                MovementOrders.Begin(world, c.Id, order.Point, c.Tick);
+                WalkAllTheWay(in c, order.Point);
             }
 
             return ActivityResult.Continue;
@@ -350,7 +350,7 @@ namespace Populous.Simulation.Behaviours.Activities
 
             if (!walking || !IdleMoves.WithinBox(world, at, goal, RewalkDriftUnits - 1))
             {
-                MovementOrders.Begin(world, c.Id, at, c.Tick);
+                WalkAllTheWay(in c, at);
                 goal = at;
             }
 
@@ -361,6 +361,15 @@ namespace Populous.Simulation.Behaviours.Activities
             }
 
             return ActivityResult.Continue;
+        }
+
+        // Attack walks go to their end. The shaman's staying where she is when sent somewhere within stopNear belongs to the
+        // go-to-and-wait order alone: with it she stood for ever between that distance and StartFightUnits of her target.
+        private static void WalkAllTheWay(in ActivityContext c, WorldCoord goal)
+        {
+            World world = c.World;
+            bool stopsNear = world.Movers.TryGet(c.Id, out IMoverPool pool, out int slot) && pool.Stats(slot).Arrival == ArrivalRule.StopNear;
+            MovementOrders.Begin(world, c.Id, goal, c.Tick, exact: stopsNear);
         }
 
         private static ActivityResult WaitWatching(in ActivityContext c, ref UnitData unit)

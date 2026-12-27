@@ -117,7 +117,7 @@ namespace Populous.App.Matches
             });
 
             // The end-of-level banner on the popup layer.
-            Root.Add(new EndBannerView(EndBanner, Root.Layer(HudLayer.Popups), Text));
+            Root.Add(new EndBannerView(EndBanner, Root.Layer(HudLayer.Popups), Text, () => Flow.GameFlow.Services?.Fonts ?? GameAssets.Current.Fonts));
 
             // The pause word at the bottom-right corner, on the popup layer.
             PauseLabel = new PauseLabelView(Root.Layer(HudLayer.Popups), Text);

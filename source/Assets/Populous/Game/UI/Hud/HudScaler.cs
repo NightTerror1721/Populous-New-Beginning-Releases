@@ -26,6 +26,10 @@ namespace Populous.UI.Hud
         private int _screenWidth;
         private int _screenHeight;
         private HudScaleRule _rule;
+        private float _size = 1f;
+
+        /// <summary>The player's share of the full scale (0.6 … 1); taken at the next <see cref="Apply"/>.</summary>
+        public float Size { get; set; } = 1f;
 
         /// <summary>Screen pixels per virtual pixel.</summary>
         public float Scale { get; private set; } = 1f;
@@ -74,7 +78,7 @@ namespace Populous.UI.Hud
         /// <summary>Takes the screen's size and the theme's rule; true when the scale or the size changed.</summary>
         public bool Apply(int screenWidth, int screenHeight, HudScaleRule rule)
         {
-            if (screenWidth == _screenWidth && screenHeight == _screenHeight && rule == _rule && Version != 0)
+            if (screenWidth == _screenWidth && screenHeight == _screenHeight && rule == _rule && Size == _size && Version != 0)
             {
                 return false;
             }
@@ -82,7 +86,8 @@ namespace Populous.UI.Hud
             _screenWidth = screenWidth;
             _screenHeight = screenHeight;
             _rule = rule;
-            Scale = HudScale.For(screenHeight, rule);
+            _size = Size;
+            Scale = HudScale.For(screenHeight, rule, _size);
             VirtualSize = new Vector2(screenWidth / Scale, screenHeight / Scale);
             Version++;
             return true;

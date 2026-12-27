@@ -10,8 +10,7 @@ namespace Populous.Presentation.Selection
     /// followed after <see cref="SelectionStyle.CursorIconGapPixels"/> by the animated icon of the order under the pointer
     /// (<see cref="SelectionStyle.CursorOrders"/>; 12 frames a second, ping-pong when the row says so) and, when its target
     /// is invalid, the icon frozen under the "no" sign. What to draw comes from <see cref="CursorChooser"/>. Sprites are
-    /// drawn at their own pixels scaled to the screen like the rest of the overlay; one small mesh per texture. No
-    /// allocation per frame.
+    /// drawn at their own pixels times <see cref="Scale"/>; one small mesh per texture. No allocation per frame.
     /// </summary>
     public sealed class GameCursorView : IDisposable
     {
@@ -90,6 +89,9 @@ namespace Populous.Presentation.Selection
             }
         }
 
+        /// <summary>Screen pixels per sprite pixel (<see cref="CursorSize.ScaleOf"/>).</summary>
+        public int Scale { get; set; } = 1;
+
         /// <summary>True when the style asks for the game cursor and has its arrow.</summary>
         public bool IsActive => _style.GameCursor && _style.CursorArrow != null;
 
@@ -110,7 +112,7 @@ namespace Populous.Presentation.Selection
             }
 
             _guiCount = 0;
-            float scale = SelectionStyle.Scaled(1f, _camera.pixelHeight);
+            float scale = Scale;
             float top = Mathf.Round(pointer.y);
             float x = Mathf.Round(pointer.x);
             int arrow = state.QueueSlot > 0 && state.QueueSlot <= _queueCount && _textures[_queueBase + state.QueueSlot - 1] != null
@@ -120,14 +122,14 @@ namespace Populous.Presentation.Selection
             if (selected > 0 && _style.ShowSelectedCount && DrawsCount(_style))
             {
                 float countScale = Mathf.Max(1f, Mathf.Round(scale * Mathf.Max(_style.CursorCountScale, 0.1f)));
-                float right = AddCount(selected, x + SelectionStyle.Scaled(_style.CursorCountOffsetPixels, _camera.pixelHeight), top, countScale);
+                float right = AddCount(selected, x + Mathf.Round(_style.CursorCountOffsetPixels * scale), top, countScale);
                 int kind = (int)state.Icon;
                 if (kind > 0 && kind < IconKinds && _iconFrames[kind] > 0)
                 {
                     // The original stops the animation while the target is invalid (in the original: no frame step).
                     long step = state.Invalid ? 0 : (long)(seconds * Mathf.Max(_style.CursorIconFps, 0.01f));
                     int frame = CursorChooser.Frame(step, _iconFrames[kind], _iconPingPong[kind]);
-                    float left = right + SelectionStyle.Scaled(_style.CursorIconGapPixels, _camera.pixelHeight);
+                    float left = right + Mathf.Round(_style.CursorIconGapPixels * scale);
                     float iconTop = top + (Mathf.Max(_style.CursorIconTopRows, 0f) * scale);
                     Add(_iconBase[kind] + frame, left, iconTop, scale);
                     if (state.Invalid)

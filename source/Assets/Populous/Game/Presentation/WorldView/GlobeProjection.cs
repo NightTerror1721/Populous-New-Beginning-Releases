@@ -16,6 +16,9 @@ namespace Populous.Presentation.WorldView
         /// <summary>The globe's radius as a share of the viewport height.</summary>
         public const float RadiusOfHeight = 0.4f;
 
+        /// <summary>The zoom the globe first opens with: 65 % of the viewport height (0.1.7; the original, 80 %, seemed too near).</summary>
+        public const float StartZoom = 0.65f / (2f * RadiusOfHeight);
+
         /// <summary>C for a map of <paramref name="side"/> cells (40 at 128; scaled with the side).</summary>
         public static float HalfCells(float side) => OriginalHalfCells * side / 128f;
 

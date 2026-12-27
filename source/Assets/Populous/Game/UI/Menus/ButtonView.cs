@@ -59,6 +59,10 @@ namespace Populous.UI.Menus
             }
 
             SetText(_label, Def.Bind != null && Env.Binding.Has(Def.Bind) ? Env.Binding.GetText(Def.Bind) : TextOf(Def.Label));
+            if (!Env.FramedButtons && !Env.Dark)
+            {
+                TextPool.FitWidth(_label, 0.7f); // a menu's line (a columns screen and a dialog make the button as wide as its label)
+            }
         }
 
         /// <inheritdoc/>

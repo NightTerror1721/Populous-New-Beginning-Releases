@@ -70,7 +70,7 @@ namespace Populous.Input.Cameras
                 HasPointer = Mouse.current != null,
                 Pointer = _host.PointerPosition,
                 PointerDelta = pointer.Delta.ReadValue<Vector2>(),
-                DragButton = camera.DragView.IsPressed(),
+                DragButton = camera.DragView.IsPressed() && !_host.Bindings.TakesMiddleButton,
                 Wheel = camera.Zoom.ReadValue<float>() / WheelUnitsPerNotch(),
             };
             return input;

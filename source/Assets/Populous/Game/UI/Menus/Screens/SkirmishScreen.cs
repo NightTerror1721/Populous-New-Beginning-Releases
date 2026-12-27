@@ -114,12 +114,12 @@ namespace Populous.UI.Menus.Screens
             SettingBinding b = host.Binding;
             ActionRegistry a = host.Actions;
             a.Register("skirmish.open", (c, arg) => Open());
-            a.Register("skirmish.observe", (c, arg) => Observe());
             a.Register("skirmish.start", (c, arg) => Start());
             a.Register("skirmish.defaults", (c, arg) => Edit(() => _draft.LevelDefaults()));
             b.RegisterChoice("skirmish.availability", AvailabilityOrigin, v => Edit(() => SetAvailabilityOrigin(v)), () => AvailabilityOrigins);
             a.Register("skirmish.reseed", (c, arg) => Edit(() => _draft.Procedural.Seed = NewSeed()));
             a.RegisterCondition("skirmish.valid", arg => _draft != null && _buildError == null && !SkirmishSetup.HasErrors(_issues));
+            a.RegisterCondition("skirmish.watched", arg => IsWatched());
             a.RegisterCondition("skirmish.procedural", arg => _draft != null && _draft.IsProcedural);
             a.RegisterCondition("skirmish.typeLand", arg => TypeControls().Land);
             a.RegisterCondition("skirmish.typeOwnMountains", arg => TypeControls().OwnMountains);
@@ -786,20 +786,11 @@ namespace Populous.UI.Menus.Screens
             return text.Length > 0 ? text.ToString() : Text("ui.skirmish.overridesNone", "None.");
         }
 
-        private SkirmishDraft _playerDraft; // the player's draft while "Watch a match" edits a copy
-
         private void Open()
         {
             if (!LoadLists())
             {
                 return;
-            }
-
-            if (_playerDraft != null)
-            {
-                _draft = _playerDraft; // back from watching: the player's own draft
-                _playerDraft = null;
-                _edits++;
             }
 
             if (_draft == null)
@@ -821,41 +812,6 @@ namespace Populous.UI.Menus.Screens
             ListPresets();
             Revalidate();
             _host.Open(ScreenId);
-        }
-
-        // The main menu's "Watch a match" (plan F19.7 §3.11): the skirmish screen on a copy of the draft with every human seat
-        // given to the computer, so Start makes a match with no human seat, which is watched. The player's own draft (and last
-        // setup) is untouched: "Skirmish" opens it again.
-        private void Observe()
-        {
-            Open();
-            if (_draft == null || _host == null || !_host.Stack.IsOpen(ScreenId))
-            {
-                return;
-            }
-
-            SkirmishDraft copy;
-            try
-            {
-                copy = FromLast(_draft.Build());
-            }
-            catch (ArgumentException)
-            {
-                return; // a draft that does not build: shown as it is, with its error
-            }
-
-            _playerDraft = _draft;
-            _draft = copy;
-            Edit(() =>
-            {
-                for (int seat = 1; seat <= _draft.Sites; seat++)
-                {
-                    if (_draft.Seat(seat).Control == SeatControl.Human)
-                    {
-                        _draft.Seat(seat).Control = SeatControl.Computer;
-                    }
-                }
-            });
         }
 
         private bool LoadLists()
@@ -971,6 +927,20 @@ namespace Populous.UI.Menus.Screens
             return SkirmishDraft.From(last, defaults);
         }
 
+        // No human seat: the match is watched, and the start button says so.
+        private bool IsWatched()
+        {
+            for (int i = 0; i < _issues.Count; i++)
+            {
+                if (_issues[i].Kind == SkirmishIssueKind.NoHuman)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private void Start()
         {
             Revalidate();
@@ -979,7 +949,7 @@ namespace Populous.UI.Menus.Screens
                 return;
             }
 
-            _content.Start(_draft.Build(), _playerDraft == null);
+            _content.Start(_draft.Build());
         }
 
         private void SetKind(string kind)

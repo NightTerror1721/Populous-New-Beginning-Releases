@@ -61,7 +61,7 @@ namespace Populous.Data.Ui
         /// <summary>The original's look of <paramref name="context"/> (with our readability dim in game).</summary>
         public static BoxStyle Default(BoxContext context) => context == BoxContext.FrontEnd
             ? new BoxStyle { Context = context, Tiles = BoxTiles.FeBoxes, Opacity = 128, Frame = false, ListTiles = BoxTiles.FeBoxes, ListOpacity = 128 }
-            : new BoxStyle { Context = context, Tiles = BoxTiles.Slab, Opacity = 85, Dim = 64, Shadow = 2 };
+            : new BoxStyle { Context = context, Tiles = BoxTiles.Slab, Opacity = 215, Dim = 64, Shadow = 2 };
 
         /// <summary>The tiles of a list-like frame: <see cref="ListTiles"/>, else <see cref="Tiles"/> when <paramref name="mustFrame"/>.</summary>
         public BoxTiles ListFrame(bool mustFrame) => ListTiles != BoxTiles.None || !mustFrame ? ListTiles : Tiles;

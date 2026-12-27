@@ -7,7 +7,10 @@ namespace Populous.App.Intro
     /// <summary>A video file that Unity plays itself.</summary>
     public sealed class FileVideo : IIntroVideo
     {
+        private const float StallSeconds = 5f;
+
         private readonly string _file;
+        private StallWatch _stall = new StallWatch(StallSeconds);
         private VideoPlayer _video;
 
         /// <summary>The video in <paramref name="file"/>.</summary>
@@ -58,6 +61,11 @@ namespace Populous.App.Intro
         /// <inheritdoc/>
         public void Tick(float seconds)
         {
+            // One that never starts, or stops half way without a word, would leave the screen black until a key is pressed.
+            if (Error == null && !HasEnded && _video != null && _stall.Tick(_video.frame, seconds))
+            {
+                Error = "stands still at picture " + _video.frame + " (playing " + _video.isPlaying + ", prepared " + _video.isPrepared + "): skipped.";
+            }
         }
 
         /// <inheritdoc/>

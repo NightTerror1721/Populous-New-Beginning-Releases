@@ -50,6 +50,7 @@ namespace Populous.UI.Menus
         private readonly List<Rect> _tabRects = new List<Rect>();
         private readonly List<ScrollViewWidget> _panes = new List<ScrollViewWidget>();
         private readonly List<WidgetView> _footer = new List<WidgetView>(); // a columns screen's footer, its header widgets first
+        private readonly List<bool> _footerShown = new List<bool>(); // which header and footer widgets showed when they were made
         private readonly List<WidgetView> _header = new List<WidgetView>(); // the header widgets (also in _footer: hover, press, keys)
         private readonly List<WidgetView> _corner = new List<WidgetView>(); // a backdrop screen's footer: the view's bottom-left corner
         private readonly float _scale = 1f;
@@ -271,6 +272,11 @@ namespace Populous.UI.Menus
                 _env.Look.Dark = _env.Dark;
                 try
                 {
+                    if (FooterChanged())
+                    {
+                        RebuildFooter();
+                    }
+
                     Refresh();
                 }
                 finally
@@ -278,12 +284,61 @@ namespace Populous.UI.Menus
                     _env.Look.Dark = dark;
                 }
             }
+
+            UpdateHint(seconds);
         }
+
+        /// <summary>The key of the explanation on screen, or null.</summary>
+        public string HintShown => _hint?.Shown;
+
+        // The explanation of what the pointer rests on; none while something is held or another screen has the pointer.
+        private void UpdateHint(float seconds)
+        {
+            string key = _pointed && _held == null && !Covered && _growDirection == 0 ? HintKey() : null;
+            _pointed = false;
+            if (key == null && _hint == null)
+            {
+                return;
+            }
+
+            _hint ??= new HintBox(_env, _root);
+            _hint.Tick(key, _hintAt, _view, 1f / _scale, seconds);
+        }
+
+        private string HintKey()
+        {
+            if (_env.OpenList != null)
+            {
+                return _env.OpenList.OptionHint(PopupRowAt(_hintAt));
+            }
+
+            Vector2 local = ToBox(_hintAt);
+            ScrollViewWidget pane = PaneAt(local) ?? _content;
+            if (pane != null && pane.Rect.Contains(local))
+            {
+                return pane.HintAt(local);
+            }
+
+            WidgetView over = FooterAt(local);
+            if (over == null && _content == null)
+            {
+                int i = WidgetAt(local, false);
+                over = i >= 0 ? _widgets[i] : null;
+            }
+
+            return over?.HintAt(local);
+        }
+
+        private HintBox _hint;
+        private Vector2 _hintAt;
+        private bool _pointed;
 
         /// <summary>The pointer at <paramref name="at"/> (virtual px): hover focus, drags.</summary>
         public void Pointer(Vector2 at)
         {
             at = In(at);
+            _hintAt = at;
+            _pointed = true;
             Vector2 local = ToBox(at);
             if (_held != null)
             {
@@ -638,6 +693,8 @@ namespace Populous.UI.Menus
             }
 
             _tabLabels.Clear();
+            _hint?.Dispose();
+            _hint = null;
             ShowPopup(false);
             if (_title != null)
             {
@@ -752,28 +809,89 @@ namespace Populous.UI.Menus
                 _panes.Add(_tabPane);
             }
 
-            foreach (WidgetDef d in Screen.Header ?? Array.Empty<WidgetDef>())
+            BuildFooter();
+            _content = _tabPane ?? (_panes.Count > 0 ? _panes[0] : null);
+        }
+
+        // A columns screen's header and footer widgets that show now, after its panes.
+        private void BuildFooter()
+        {
+            _footerShown.Clear();
+            AddFooter(Screen.Header, true);
+            AddFooter(Screen.Footer, false);
+        }
+
+        private void AddFooter(IReadOnlyList<WidgetDef> defs, bool header)
+        {
+            for (int i = 0; defs != null && i < defs.Count; i++)
             {
-                if (_env.Actions.Holds(d.VisibleIf))
+                bool shown = _env.Actions.Holds(defs[i].VisibleIf);
+                _footerShown.Add(shown);
+                if (!shown)
                 {
-                    WidgetView view = _env.Factory.Create(d, _env, _box);
-                    _widgets.Add(view);
-                    _footer.Add(view);
+                    continue;
+                }
+
+                WidgetView view = _env.Factory.Create(defs[i], _env, _box);
+                _widgets.Add(view);
+                _footer.Add(view);
+                if (header)
+                {
                     _header.Add(view);
                 }
             }
+        }
 
-            foreach (WidgetDef d in Screen.Footer ?? Array.Empty<WidgetDef>())
+        // The conditions of a columns screen's header and footer changed since they were made (the skirmish: Start / Watch).
+        private bool FooterChanged()
+        {
+            if (Screen.Template != ScreenTemplate.Columns)
             {
-                if (_env.Actions.Holds(d.VisibleIf))
+                return false;
+            }
+
+            int at = 0;
+            return Differs(Screen.Header, ref at) || Differs(Screen.Footer, ref at);
+        }
+
+        private bool Differs(IReadOnlyList<WidgetDef> defs, ref int at)
+        {
+            for (int i = 0; defs != null && i < defs.Count; i++, at++)
+            {
+                if (_env.Actions.Holds(defs[i].VisibleIf) != _footerShown[at])
                 {
-                    WidgetView view = _env.Factory.Create(d, _env, _box);
-                    _widgets.Add(view);
-                    _footer.Add(view);
+                    return true;
                 }
             }
 
-            _content = _tabPane ?? (_panes.Count > 0 ? _panes[0] : null);
+            return false;
+        }
+
+        // The panes stay as they are (scroll, focus, an open dropdown); the pointer or the keys stay on the same place of the footer.
+        private void RebuildFooter()
+        {
+            int focused = _footerHover != null ? _footer.IndexOf(_footerHover) : -1;
+            foreach (WidgetView w in _footer)
+            {
+                if (_held == w)
+                {
+                    _held = null;
+                }
+
+                _widgets.Remove(w);
+                _env.Factory.Release(w);
+            }
+
+            _footer.Clear();
+            _header.Clear();
+            _footerHover = null;
+            BuildFooter();
+            if (focused >= 0 && focused < _footer.Count)
+            {
+                _footerHover = _footer[focused];
+            }
+
+            Layout();
         }
 
         private ScrollViewWidget NewTabPane()
@@ -837,7 +955,7 @@ namespace Populous.UI.Menus
         private void LayoutBox()
         {
             float width;
-            float maxHeight = _view.y - 40f;
+            float maxHeight = _view.y - (Screen.Height > 0 ? 12f : 40f); // one that asks for a height takes nearly the whole view
             float top = 0f;
             switch (Screen.Template)
             {

@@ -59,6 +59,8 @@ namespace Populous.App.Settings
             binding.RegisterChoice("graphics.frameCap", () => Settings.FrameCap.ToString(CultureInfo.InvariantCulture),
                 v => Set(() => Settings.FrameCap = Parse(v), true), () => FrameCaps);
             binding.RegisterBool("graphics.volumetricFog", () => Settings.VolumetricFog, v => Set(() => Settings.VolumetricFog = v, false));
+            binding.RegisterChoice("graphics.planetTransition", () => Settings.PlanetTransition, v => Set(() => Settings.PlanetTransition = v, false),
+                () => GameSettings.PlanetTransitions);
             binding.RegisterBool("graphics.footprints", () => Settings.Footprints, v => Set(() => Settings.Footprints = v, false));
             binding.RegisterInt("audio.master", () => Settings.MasterVolume, v => Set(() => Settings.MasterVolume = v, false));
             binding.RegisterInt("audio.music", () => Settings.MusicVolume, v => Set(() => Settings.MusicVolume = v, false));
@@ -71,6 +73,10 @@ namespace Populous.App.Settings
             binding.RegisterBool("controls.edgeScroll", () => Settings.EdgeScroll, v => Set(() => Settings.EdgeScroll = v, false));
             binding.RegisterChoice("controls.mouseConfine", () => Settings.MouseConfine, v => Set(() => Settings.MouseConfine = v, false),
                 () => GameSettings.MouseConfineModes);
+            binding.RegisterChoice("controls.cameraInertia", () => Settings.CameraInertia, v => Set(() => Settings.CameraInertia = v, false),
+                () => GameSettings.CameraInertias);
+            binding.RegisterBool("controls.flipRotation", () => Settings.FlipRotation, v => Set(() => Settings.FlipRotation = v, false));
+            binding.RegisterBool("controls.swapRotateMove", () => Settings.SwapRotateMove, v => Set(() => Settings.SwapRotateMove = v, false));
             binding.RegisterInt("controls.doubleClick", () => Settings.DoubleClickMs, v => Set(() => Settings.DoubleClickMs = v, false));
             binding.RegisterBool("gameplay.keepSelection", () => Settings.KeepSelection, v => Set(() => Settings.KeepSelection = v, false));
             binding.RegisterBool("gameplay.destinationMarker", () => Settings.DestinationMarker, v => Set(() => Settings.DestinationMarker = v, false));
@@ -83,6 +89,10 @@ namespace Populous.App.Settings
             binding.RegisterInt("interface.tooltipDelay", () => Settings.TooltipDelayMs, v => Set(() => Settings.TooltipDelayMs = v, false));
             binding.RegisterChoice("interface.language", () => Settings.Language, v => Set(() => Settings.Language = v, true), () => Languages);
             binding.RegisterBool("interface.menuLight", () => Settings.MenuLight, v => Set(() => Settings.MenuLight = v, false));
+            binding.RegisterChoice("interface.cursorSize", () => Settings.CursorSize, v => Set(() => Settings.CursorSize = v, false),
+                () => GameSettings.CursorSizes);
+            binding.RegisterInt("interface.size", () => Settings.InterfaceSize, v => Set(() => Settings.InterfaceSize = v, false));
+            binding.RegisterBool("interface.clearFont", () => Settings.ClearFont, v => Set(() => Settings.ClearFont = v, false));
             binding.RegisterBool("interface.updateNotice", () => Settings.UpdateNotice, v => Set(() => Settings.UpdateNotice = v, false));
             if (rebind != null)
             {

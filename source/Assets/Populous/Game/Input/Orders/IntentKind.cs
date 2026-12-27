@@ -59,5 +59,8 @@ namespace Populous.Input.Orders
         /// (<c>selection.guards</c>).
         /// </summary>
         SelectGuards = 17,
+
+        /// <summary>Everyone aboard an own vehicle gets off (Shift + click, <c>vehicle.leave</c>).</summary>
+        LeaveVehicle = 18,
     }
 }

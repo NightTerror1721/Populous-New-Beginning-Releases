@@ -39,7 +39,26 @@ namespace Populous.UI.Menus
         /// <summary>The focused item, −1 none.</summary>
         public int FocusItem => _focus;
 
-        private float RowHeight => _kind == WidgetKind.Grid ? 24f : Env != null && Env.Dark ? 28f : 18f;
+        // The least a table's rows shrink to so that all of them show.
+        private const float TightRow = 17f;
+
+        private float FullRowHeight => _kind == WidgetKind.Grid ? 24f : Env != null && Env.Dark ? 28f : _kind == WidgetKind.Table ? 20f : 18f;
+
+        // A table made for all its rows closes them up a little before it scrolls.
+        private float RowHeight
+        {
+            get
+            {
+                float full = FullRowHeight;
+                if (_kind != WidgetKind.Table || _rows == null || _rows.Count == 0 || _rows.Count > Def.Rows)
+                {
+                    return full;
+                }
+
+                float each = Viewport.height / _rows.Count;
+                return each >= TightRow && each < full ? each : full;
+            }
+        }
 
         internal float HeaderHeight => _kind == WidgetKind.Table ? 18f : 0f;
 
@@ -57,7 +76,7 @@ namespace Populous.UI.Menus
         private Rect Inner => new Rect(Rect.x + Inset, Rect.y + Inset, Rect.width - (2f * Inset), Rect.height - (2f * Inset));
 
         /// <summary>The least height it shrinks to (frame, header, two rows).</summary>
-        public override float MinHeight => (2f * Inset) + HeaderHeight + (2f * RowHeight);
+        public override float MinHeight => (2f * Inset) + HeaderHeight + (2f * FullRowHeight);
 
         /// <summary>Sets the pool kind (list, grid or table).</summary>
         public void As(WidgetKind kind) => _kind = kind;
@@ -66,7 +85,7 @@ namespace Populous.UI.Menus
         public override float Measure(float width)
         {
             int rows = Def.Rows > 0 ? Def.Rows : 8; // a local: ?: after a computed operand miscompiles under IL2CPP
-            return (2f * Inset) + HeaderHeight + (rows * RowHeight);
+            return (2f * Inset) + HeaderHeight + (rows * FullRowHeight);
         }
 
         /// <inheritdoc/>
@@ -334,6 +353,7 @@ namespace Populous.UI.Menus
                 for (int c = 0; c < ColumnCount; c++)
                 {
                     slot.Set(c, _rows.Cell(item, Def.Columns[c]), new Rect((c * w) + 4f, top, w - 8f, RowHeight), TextAlignmentOptions.MidlineLeft);
+                    slot.Fit(c); // a long name would run over the next column
                 }
             }
             else
@@ -357,6 +377,7 @@ namespace Populous.UI.Menus
         public sealed class RowSlot
         {
             private readonly List<TextMeshProUGUI> _cells = new List<TextMeshProUGUI>(4);
+            private float _size;
 
             /// <summary>Where it is in the viewport (y from the viewport's top, scrolled).</summary>
             public Rect Rect { get; set; }
@@ -369,7 +390,8 @@ namespace Populous.UI.Menus
                 while (_cells.Count < cells)
                 {
                     TextMeshProUGUI label = env.Texts.Get(viewport);
-                    env.Look.Style(label, MenuTextRole.Plain, env.Dark ? MenuLook.SmallSize + 4f : MenuLook.SmallSize);
+                    _size = env.Dark ? MenuLook.SmallSize + 4f : MenuLook.SmallSize;
+                    env.Look.Style(label, MenuTextRole.Plain, _size);
                     _cells.Add(label);
                 }
 
@@ -389,6 +411,12 @@ namespace Populous.UI.Menus
                 }
 
                 TextPool.Place(label, r);
+            }
+
+            internal void Fit(int i)
+            {
+                _cells[i].fontSize = _size;
+                TextPool.FitWidth(_cells[i], 0.7f);
             }
 
             internal void Hide()

@@ -82,7 +82,7 @@ namespace Populous.App.Flow
             Func<GameDefinitions> definitions, Func<int> edits) => new SkirmishPreview(draft, seatColour, press, definitions, edits);
 
         /// <inheritdoc/>
-        public void Start(SkirmishSetup setup, bool keepAsLast = true) => GameFlow.StartSkirmish(setup, keepAsLast);
+        public void Start(SkirmishSetup setup) => GameFlow.StartSkirmish(setup);
 
         // A malformed baked binary file (BinJson2) as the content error the screen expects.
         private static T Read<T>(string what, Func<T> read)

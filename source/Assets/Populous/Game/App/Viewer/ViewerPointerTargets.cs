@@ -332,7 +332,10 @@ namespace Populous.App.Viewer
             if (vehicle != null && World.Entities.Vehicles.TryRead(vehicle.Id, out int vehicleSlot)
                 && Shown(World.Entities.Vehicles.Read(vehicleSlot).Owner, World.Entities.Vehicles.Read(vehicleSlot).Transform.Position))
             {
-                return PointerTarget.OnVehicle(vehicle.Id, World.Entities.Vehicles.Read(vehicleSlot).Transform.Position);
+                // The driver's real tribe, as the order's own test (a disguised spy drives under another).
+                bool ownRiders = World.Entities.Units.TryRead(World.Crew.Driver(vehicleSlot), out int driver)
+                    && World.Entities.Units.Read(driver).Owner == Tribe;
+                return PointerTarget.OnVehicle(vehicle.Id, World.Entities.Vehicles.Read(vehicleSlot).Transform.Position, ownRiders);
             }
 
             // F9.14: a guard post marker drawn under the pointer, nearer than any building or scenery (the original marks it

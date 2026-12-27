@@ -60,18 +60,15 @@ namespace Populous.App.Flow
             Leave(MatchScene);
         }
 
-        /// <summary>Plays <paramref name="setup"/> and keeps it as the last setup (P4) unless <paramref name="keepAsLast"/> is false.</summary>
-        public static void StartSkirmish(Populous.Data.Skirmish.SkirmishSetup setup, bool keepAsLast = true)
+        /// <summary>Plays <paramref name="setup"/> and keeps it as the last setup (P4).</summary>
+        public static void StartSkirmish(Populous.Data.Skirmish.SkirmishSetup setup)
         {
             PendingSkirmish = setup ?? throw new System.ArgumentNullException(nameof(setup));
             PendingLevel = null;
             PendingSave = null;
             try
             {
-                if (keepAsLast)
-                {
-                    Settings.SkirmishStore.Save(setup, Settings.SkirmishStore.LastPath(Application.persistentDataPath));
-                }
+                Settings.SkirmishStore.Save(setup, Settings.SkirmishStore.LastPath(Application.persistentDataPath));
             }
             catch (System.Exception e) when (e is System.IO.IOException || e is System.UnauthorizedAccessException)
             {

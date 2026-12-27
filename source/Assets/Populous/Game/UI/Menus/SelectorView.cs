@@ -53,6 +53,7 @@ namespace Populous.UI.Menus
             Close();
             _conditions.Clear(); // a pooled picker gets another def (another optionIf)
             _conditionFor.Clear();
+            _hintKey = null;
             base.Detach();
         }
 
@@ -272,6 +273,34 @@ namespace Populous.UI.Menus
         internal static Color32 Rgb(uint rgb, byte alpha = 255) => new Color32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, alpha);
 
         private bool DropsList => _kind == WidgetKind.Dropdown || _kind == WidgetKind.SwatchPicker;
+
+        /// <inheritdoc/>
+        public override string HintAt(Vector2 at) => HintOf(Env.Binding.GetChoice(Def.Bind)) ?? base.HintAt(at);
+
+        /// <summary>The key of option <paramref name="i"/>'s explanation, or null.</summary>
+        public string OptionHint(int i)
+        {
+            Load();
+            return i >= 0 && i < _options.Count ? HintOf(_options[i]) : null;
+        }
+
+        private string HintOf(string value)
+        {
+            if (value == null)
+            {
+                return null;
+            }
+
+            if (_hintKey == null || !ReferenceEquals(value, _hintValue))
+            {
+                _hintValue = value; // the key is made once per value, not per frame
+                _hintKey = (Def.Id ?? Def.Label ?? Def.Bind) + "." + value;
+            }
+
+            return Env.Look.HintOf(_hintKey);
+        }
+
+        private string _hintValue, _hintKey;
 
         /// <summary>The label of option <paramref name="value"/>: key <c>id.value</c> (else <c>label.value</c>) when the table has it, else the value.</summary>
         public string OptionText(string value)

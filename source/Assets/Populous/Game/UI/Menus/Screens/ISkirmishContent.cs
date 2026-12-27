@@ -69,10 +69,7 @@ namespace Populous.UI.Menus.Screens
         ISkirmishMapPreview CreatePreview(Func<SkirmishDraft> draft, Func<int, uint> seatColour, Action<int> press,
             Func<GameDefinitions> definitions, Func<int> edits);
 
-        /// <summary>
-        /// Starts the match of <paramref name="setup"/>; <paramref name="keepAsLast"/> false (a watched match, plan F19.7) leaves
-        /// the player's last setup as it was.
-        /// </summary>
-        void Start(SkirmishSetup setup, bool keepAsLast = true);
+        /// <summary>Starts the match of <paramref name="setup"/> and keeps it as the player's last one.</summary>
+        void Start(SkirmishSetup setup);
     }
 }

@@ -88,6 +88,7 @@ namespace Populous.App.Settings
                 s.VSync = DomFields.OptionalBool(g, "vsync", "graphics", s.VSync);
                 s.FrameCap = DomFields.OptionalInt(g, "frameCap", "graphics", s.FrameCap);
                 s.VolumetricFog = DomFields.OptionalBool(g, "volumetricFog", "graphics", s.VolumetricFog);
+                s.PlanetTransition = DomFields.OptionalString(g, "planetTransition", "graphics", s.PlanetTransition);
                 s.Footprints = DomFields.OptionalBool(g, "footprints", "graphics", s.Footprints);
             }
 
@@ -109,6 +110,9 @@ namespace Populous.App.Settings
             {
                 s.EdgeScroll = DomFields.OptionalBool(c, "edgeScroll", "controls", s.EdgeScroll);
                 s.MouseConfine = DomFields.OptionalString(c, "mouseConfine", "controls", s.MouseConfine);
+                s.CameraInertia = DomFields.OptionalString(c, "cameraInertia", "controls", s.CameraInertia);
+                s.FlipRotation = DomFields.OptionalBool(c, "flipRotation", "controls", s.FlipRotation);
+                s.SwapRotateMove = DomFields.OptionalBool(c, "swapRotateMove", "controls", s.SwapRotateMove);
                 s.DoubleClickMs = DomFields.OptionalInt(c, "doubleClickMs", "controls", s.DoubleClickMs);
                 s.Bindings = DomFields.OptionalString(c, "bindings", "controls", s.Bindings);
             }
@@ -130,6 +134,9 @@ namespace Populous.App.Settings
                 s.TooltipDelayMs = DomFields.OptionalInt(i, "tooltipDelayMs", "interface", s.TooltipDelayMs);
                 s.Language = DomFields.OptionalString(i, "language", "interface", s.Language);
                 s.MenuLight = DomFields.OptionalBool(i, "menuLight", "interface", s.MenuLight);
+                s.CursorSize = DomFields.OptionalString(i, "cursorSize", "interface", s.CursorSize);
+                s.InterfaceSize = DomFields.OptionalInt(i, "interfaceSize", "interface", s.InterfaceSize);
+                s.ClearFont = DomFields.OptionalBool(i, "clearFont", "interface", s.ClearFont);
                 s.UpdateNotice = DomFields.OptionalBool(i, "updateNotice", "interface", s.UpdateNotice);
             }
 
@@ -157,6 +164,7 @@ namespace Populous.App.Settings
             g.Add("vsync", s.VSync);
             g.Add("frameCap", s.FrameCap);
             g.Add("volumetricFog", s.VolumetricFog);
+            g.Add("planetTransition", s.PlanetTransition);
             g.Add("footprints", s.Footprints);
             root.Add("graphics", g);
             var a = new BJObject();
@@ -172,6 +180,9 @@ namespace Populous.App.Settings
             var c = new BJObject();
             c.Add("edgeScroll", s.EdgeScroll);
             c.Add("mouseConfine", s.MouseConfine);
+            c.Add("cameraInertia", s.CameraInertia);
+            c.Add("flipRotation", s.FlipRotation);
+            c.Add("swapRotateMove", s.SwapRotateMove);
             c.Add("doubleClickMs", s.DoubleClickMs);
             c.Add("bindings", s.Bindings ?? string.Empty);
             root.Add("controls", c);
@@ -187,6 +198,9 @@ namespace Populous.App.Settings
             i.Add("tooltipDelayMs", s.TooltipDelayMs);
             i.Add("language", s.Language ?? string.Empty);
             i.Add("menuLight", s.MenuLight);
+            i.Add("cursorSize", s.CursorSize);
+            i.Add("interfaceSize", s.InterfaceSize);
+            i.Add("clearFont", s.ClearFont);
             i.Add("updateNotice", s.UpdateNotice);
             root.Add("interface", i);
             return root;

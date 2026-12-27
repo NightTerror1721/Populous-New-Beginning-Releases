@@ -6,7 +6,9 @@ namespace Populous.Presentation.Cameras
     /// Turns the keyboard and mouse into a <see cref="PlanetCameraIntent"/>, as the original's player camera reads them:
     /// <list type="bullet">
     /// <item>Up/Down move forward/back, Left/Right turn, Ctrl + Left/Right move sideways, <c>=</c>/<c>-</c> (and the keypad
-    /// +/−) zoom;</item>
+    /// +/−) zoom;
+    /// the original's options <i>Swap Rotate/Move</i> (sideways without Ctrl, turning with it) and <i>Flip Rotation</i> apply
+    /// to them;</item>
     /// <item>the mouse in the 1-pixel band at a screen edge moves sideways (left, right) or forward and back (top,
     /// bottom), never turning;</item>
     /// <item>dragging with the middle button turns 1 step per pixel when it starts in the bottom 3/16 of the screen,
@@ -28,13 +30,13 @@ namespace Populous.Presentation.Cameras
             var intent = new PlanetCameraIntent();
             int horizontal = (input.Right ? 1 : 0) - (input.Left ? 1 : 0);
             intent.Forward = (input.Up ? 1 : 0) - (input.Down ? 1 : 0);
-            if (input.Ctrl)
+            if (input.Ctrl != settings.SwapRotateMove)
             {
                 intent.Side = horizontal;
             }
             else
             {
-                intent.Turn = horizontal;
+                intent.Turn = settings.FlipRotation ? -horizontal : horizontal;
             }
 
             // Delete / Page Down move sideways too (the original's own keys, key map K1 / K4).

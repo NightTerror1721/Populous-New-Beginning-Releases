@@ -22,7 +22,9 @@ namespace Populous.Input.Orders
     /// move).</item>
     /// <item>Click primary on another tribe's person with a selection: move to where he stands (F11 makes it an attack).</item>
     /// <item>Click primary on a vehicle: with a selection, board it (Shift forces, Alt as for a move); without one, select its
-    /// riders; Ctrl + click toggles its riders in the selection (plan F12.1.3).</item>
+    /// riders; Ctrl + click toggles its riders in the selection (plan F12.1.3). Shift + click on one with own people aboard:
+    /// they
+    /// all get off, whoever is selected (0.1.7).</item>
     /// <item>Drag end primary: the followers in the box (Ctrl adds).</item>
     /// <item>Click secondary with a selection: deselect everything, whatever is under the pointer (the query opens too);
     /// without
@@ -124,6 +126,11 @@ namespace Populous.Input.Orders
                     return hasSelection ? PlayerIntent.Enter(target.Unit, target.Ground, alt, ctrl, shift) : PlayerIntent.None;
 
                 case PointerTargetKind.Vehicle:
+                    if (shift && !ctrl && target.OwnRiders)
+                    {
+                        return PlayerIntent.LeaveVehicle(target.Unit);
+                    }
+
                     if (hasSelection && !ctrl)
                     {
                         return PlayerIntent.Board(target.Unit, target.Ground, alt, false, shift);

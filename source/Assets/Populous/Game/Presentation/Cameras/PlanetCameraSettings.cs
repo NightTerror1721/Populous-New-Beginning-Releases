@@ -26,7 +26,26 @@ namespace Populous.Presentation.Cameras
         [Range(1, 16)]
         public int MomentumAmount = 8;
         [Tooltip("Frames per second the factor is applied at (plan Q28), so the glide is the same at any frame rate.")]
-        public float MomentumFrameRate = 30f;
+        public float MomentumFrameRate = OriginalGlideFrameRate;
+
+        /// <summary>The frame rate of <see cref="CameraGlide.Original"/>.</summary>
+        public const float OriginalGlideFrameRate = 30f;
+
+        /// <summary>The frame rate of <see cref="CameraGlide.Short"/> (the 1.5 applies the factor every rendered frame).</summary>
+        public const float ShortGlideFrameRate = 144f;
+
+        /// <summary>Sets the momentum to <paramref name="glide"/> (its amount stays).</summary>
+        public void SetGlide(CameraGlide glide)
+        {
+            Momentum = glide != CameraGlide.None;
+            MomentumFrameRate = glide == CameraGlide.Original ? OriginalGlideFrameRate : ShortGlideFrameRate;
+        }
+
+        [Header("Turning (the original's options)")]
+        [Tooltip("Flip Rotation: the turn keys turn the other way.")]
+        public bool FlipRotation;
+        [Tooltip("Swap Rotate/Move: the turn keys move sideways, and turn with Ctrl held.")]
+        public bool SwapRotateMove;
 
         [Header("Zoom")]
         [Tooltip("Distance: the eye moves closer or farther with a fixed angle (plan F3.21). Presets: the original's zoom, "

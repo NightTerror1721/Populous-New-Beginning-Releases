@@ -115,7 +115,7 @@ namespace Populous.Presentation.Selection
 
         /// <summary>
         /// Plan F13.8: the queued orders of <paramref name="tribe"/>'s selection drawn on the ground while Ctrl is held: a dot at
-        /// each order's point with its place in the queue (1 = current), and a line from each to the next. Orders are shared
+        /// each order's point with its place in the queue (1 = current), and a line along the ground from each to the next. Orders are shared
         /// records (one per player order), so a group's common path draws once. No allocation.
         /// </summary>
         public void AddPaths(SelectionOverlay overlay, IWorldView world, TribeId tribe, in ScreenProjector projector, in CameraFrame frame,
@@ -140,15 +140,16 @@ namespace Populous.Presentation.Selection
                 }
 
                 bool hasPrevious = false;
-                Vector2 previous = default;
+                WorldCoord previousPoint = default;
                 OrderHandle previousHandle = default;
                 for (int k = 0; k < count; k++)
                 {
                     OrderHandle handle = queues.At(slot, k);
-                    bool visible = TryScreen(world.Orders.Get(handle).Point, projector, frame, out Vector2 screen);
-                    if (visible && hasPrevious && links < _links.Length && AddOnce(_links, ref links, Link(previousHandle, handle)))
+                    WorldCoord point = world.Orders.Get(handle).Point;
+                    bool visible = TryScreen(point, projector, frame, out Vector2 screen, out _);
+                    if (hasPrevious && links < _links.Length && AddOnce(_links, ref links, Link(previousHandle, handle)))
                     {
-                        overlay.AddLine(previous, screen, 2f, colour);
+                        AddGroundLine(overlay, previousPoint, point, projector, frame, colour);
                     }
 
                     if (visible && drawn < _drawn.Length && AddOnce(_drawn, ref drawn, handle))
@@ -157,18 +158,56 @@ namespace Populous.Presentation.Selection
                         overlay.AddQueueNumber(screen, k + 1);
                     }
 
-                    hasPrevious = visible;
-                    previous = screen;
+                    hasPrevious = true;
+                    previousPoint = point;
                     previousHandle = handle;
                 }
             }
         }
 
-        private bool TryScreen(WorldCoord point, in ScreenProjector projector, in CameraFrame frame, out Vector2 screen)
+        /// <summary>Most pieces of one line between two orders.</summary>
+        public const int MaxPieces = 64;
+
+        /// <summary>How many pieces a line of <paramref name="offset"/> takes to follow the ground: one a cell at most.</summary>
+        public static int Pieces(WorldOffset offset)
         {
-            Vector2 cells = frame.NearestCopy(new Vector2(point.UnitsX, point.UnitsZ) / MapMetrics.UnitsPerCell);
+            float x = offset.RawX;
+            float z = offset.RawZ;
+            float cells = Mathf.Sqrt((x * x) + (z * z)) / (MapMetrics.UnitsPerCell << WorldCoord.SubUnitBits);
+            return Mathf.Clamp(Mathf.CeilToInt(cells), 1, MaxPieces);
+        }
+
+        // The shortest way over the map, piece by piece on the ground. A piece with an end behind the eye or beyond the horizon is
+        // left out, and so is the one that crosses to the map's other copy, which is drawn on the far side.
+        private void AddGroundLine(SelectionOverlay overlay, WorldCoord from, WorldCoord to, in ScreenProjector projector, in CameraFrame frame,
+            Color32 colour)
+        {
+            WorldOffset way = _metrics.Offset(from, to);
+            int pieces = Pieces(way);
+            bool wasVisible = TryScreen(from, projector, frame, out Vector2 last, out Vector2 lastCells);
+            for (int i = 1; i <= pieces; i++)
+            {
+                WorldCoord at = _metrics.Wrap(from + WorldOffset.FromRaw((int)((long)way.RawX * i / pieces), (int)((long)way.RawZ * i / pieces)));
+                bool visible = TryScreen(at, projector, frame, out Vector2 screen, out Vector2 cells);
+                if (visible && wasVisible && (cells - lastCells).sqrMagnitude <= MaxPieceCells * MaxPieceCells)
+                {
+                    overlay.AddLine(last, screen, 2f, colour);
+                }
+
+                wasVisible = visible;
+                last = screen;
+                lastCells = cells;
+            }
+        }
+
+        // Longer than any piece on the largest map, far shorter than the jump between two copies of it.
+        private const float MaxPieceCells = 16f;
+
+        private bool TryScreen(WorldCoord point, in ScreenProjector projector, in CameraFrame frame, out Vector2 screen, out Vector2 cells)
+        {
+            cells = frame.NearestCopy(new Vector2(point.UnitsX, point.UnitsZ) / MapMetrics.UnitsPerCell);
             var at = new Vector3(cells.x, _scale.HeightToUnits(_ground.HeightAt(point)), cells.y);
-            return projector.TryProject(frame.Bend(at), out screen, out _);
+            return projector.TryProject(frame.Bend(at), out screen, out _) && frame.IsBeforeHorizon(at);
         }
 
         private static long Link(OrderHandle a, OrderHandle b) => ((long)a.Index << 32) | (uint)b.Index;

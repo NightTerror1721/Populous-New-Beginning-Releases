@@ -133,6 +133,35 @@ namespace Populous.Input.Controls
             }
         }
 
+        /// <summary>Every action back to its default keys but those of <paramref name="scheme"/>, which take its keys.</summary>
+        public void Use(KeyScheme scheme)
+        {
+            if (scheme == null)
+            {
+                throw new ArgumentNullException(nameof(scheme));
+            }
+
+            ResetAll();
+            foreach (string action in scheme.Actions)
+            {
+                Entry e = Find(action);
+                if (e == null)
+                {
+                    continue;
+                }
+
+                for (int i = 0; i < Slots; i++)
+                {
+                    e.Current[i] = scheme.Get(action, i);
+                }
+
+                Write(e);
+            }
+        }
+
+        /// <summary>True while an action has the middle mouse button without modifiers: it does not drag the view then.</summary>
+        public bool TakesMiddleButton { get; private set; }
+
         /// <summary>True when every action has its default keys.</summary>
         public bool AllDefault
         {
@@ -153,7 +182,8 @@ namespace Populous.Input.Controls
         /// <summary>
         /// The other slots that <paramref name="chord"/> would clash with if put in <paramref name="action"/>: the same key with
         /// the same modifiers, or the same key at all where either action is plain-only (it reads Shift / Ctrl / Alt itself).
-        /// Every rebindable action is in one context (a match): the menus, the globe and the debug keys are not rebindable.
+        /// Actions never read at once do not clash (<see cref="KeyBindingCatalog.NeverTogether"/>: playing and watching); the menus,
+        /// the globe and the debug keys are not rebindable.
         /// </summary>
         public int ConflictsOf(string action, KeyChord chord, List<KeySlot> into)
         {
@@ -172,7 +202,7 @@ namespace Populous.Input.Controls
             int count = 0;
             foreach (Entry e in _entries)
             {
-                if (e == self)
+                if (e == self || KeyBindingCatalog.NeverTogether(self.Path, e.Path))
                 {
                     continue;
                 }
@@ -330,9 +360,9 @@ namespace Populous.Input.Controls
                 return "—";
             }
 
-            string key = null;
+            string key = MouseButtons.NameOf(chord.Path);
             Keyboard keyboard = Keyboard.current;
-            if (keyboard != null)
+            if (key == null && keyboard != null)
             {
                 InputControl control = InputControlPath.TryFindControl(keyboard, chord.Path);
                 key = control?.displayName;
@@ -426,7 +456,7 @@ namespace Populous.Input.Controls
         }
 
         // The action's chords from its bindings (overrides included): plain keys and modifier composites; false when it has
-        // another kind (a 2D vector, a mouse control), which is not rebindable here.
+        // another kind (a 2D vector, a mouse control by default), which is not rebindable here.
         private static bool ReadChords(InputAction action, out KeyChord[] chords)
         {
             chords = new KeyChord[Slots];
@@ -492,7 +522,7 @@ namespace Populous.Input.Controls
             || string.Equals(name, "ButtonWithTwoModifiers", StringComparison.OrdinalIgnoreCase);
 
         // Rebuilds the action's bindings from its chords.
-        private static void Write(Entry e)
+        private void Write(Entry e)
         {
             InputAction action = e.Action;
             bool enabled = action.enabled;
@@ -540,6 +570,25 @@ namespace Populous.Input.Controls
             {
                 action.Enable();
             }
+
+            TakesMiddleButton = AnyHas(MouseButtons.Middle);
+        }
+
+        // True when an action has the plain control of path.
+        private bool AnyHas(string path)
+        {
+            foreach (Entry e in _entries)
+            {
+                foreach (KeyChord chord in e.Current)
+                {
+                    if (chord.Modifiers == ModifierKeys.None && string.Equals(chord.Path, path, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
         }
 
         private static ModifierKeys Lowest(ModifierKeys m) =>

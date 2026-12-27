@@ -64,6 +64,8 @@ namespace Populous.Input.Orders
                 case IntentKind.Board:
                     OrderFlags boardFlags = FlagsOf(in intent);
                     return _sink.Submit(BoardCommand.ForSelection(intent.Unit, boardFlags), origin);
+                case IntentKind.LeaveVehicle:
+                    return _sink.Submit(new LeaveVehicleCommand(intent.Unit, true), origin);
                 case IntentKind.Worship:
                     OrderFlags worshipFlags = FlagsOf(in intent);
                     return _sink.Submit(WorshipCommand.ForSelection(intent.Unit, worshipFlags), origin);

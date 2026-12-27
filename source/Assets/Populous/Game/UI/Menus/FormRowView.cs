@@ -76,17 +76,22 @@ namespace Populous.UI.Menus
             Env.Look.Style(_label, RoleOf(focused), MenuLook.SmallSize + 2f);
             bool cell = string.IsNullOrEmpty(Def.Label);
             Env.Look.Style(Value, MenuTextRole.Plain, MenuLook.SmallSize + (cell ? 1f : 2f));
-            Value.alpha = Enabled || !Env.Dark ? 1f : 0.4f;
+            Value.alpha = Enabled ? 1f : 0.4f;
             Value.overflowMode = Env.Dark ? TextOverflowModes.Ellipsis : TextOverflowModes.Overflow;
             _label.overflowMode = Value.overflowMode;
             if (Env.Dark)
             {
                 TextPool.Fit(_label, 0.7f); // long labels and values shrink before they cut (ES, DE…)
-                TextPool.Fit(Value, 0.7f);
+                TextPool.Fit(Value, cell ? 0.55f : 0.7f); // a table's cells are narrow
             }
 
             SetText(_label, TextOf(Def.Label));
             SetText(Value, ValueText());
+            if (!Env.Dark)
+            {
+                TextPool.FitWidth(_label, 0.6f); // a long label would lose its start at the box's edge
+                TextPool.FitWidth(Value, 0.6f);
+            }
         }
 
         /// <summary>The value shown.</summary>

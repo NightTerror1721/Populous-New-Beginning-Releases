@@ -366,6 +366,13 @@ namespace Populous.UI.Menus
             RebuildViews();
         }
 
+        /// <summary>Draws with <paramref name="fonts"/> from now on: every view is built again at once, as with <see cref="UseAtlas"/>.</summary>
+        public void UseFonts(IGameFonts fonts)
+        {
+            Look.UseFonts(fonts);
+            RebuildViews();
+        }
+
         /// <summary>True while a press is held on a screen (building the views again would lose it).</summary>
         public bool IsPressed => _pressed != null;
 

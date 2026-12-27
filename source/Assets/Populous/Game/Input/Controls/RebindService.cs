@@ -5,8 +5,9 @@ namespace Populous.Input.Controls
 {
     /// <summary>
     /// Key rebinding for the options' controls tab (plan F13.9, key map K-plan PR C): <see cref="Start"/> listens for the next
-    /// key of the keyboard and the modifiers held with it (a plain-only action drops them); Esc cancels and a right click
-    /// clears the slot; a key with all three modifiers is refused. What was pressed goes to the caller, which checks clashes and writes it into <see cref="Keys"/>.
+    /// key of the keyboard, or the middle or a side button of the mouse (<see cref="MouseButtons"/>), and the modifiers held with
+    /// it (a plain-only action drops them); Esc cancels and a right click clears the slot; a key with all three modifiers is
+    /// refused. What was pressed goes to the caller, which checks clashes and writes it into <see cref="Keys"/>.
     /// Escape, the console key (`), the Windows / menu keys and the modifiers alone are never taken.
     /// </summary>
     public sealed class RebindService : IDisposable
@@ -75,6 +76,9 @@ namespace Populous.Input.Controls
             _operation = _listener.PerformInteractiveRebinding(0)
                 .WithControlsHavingToMatchPath("<Keyboard>")
                 .WithControlsHavingToMatchPath(ClearPath)
+                .WithControlsHavingToMatchPath(MouseButtons.Middle)
+                .WithControlsHavingToMatchPath(MouseButtons.Back)
+                .WithControlsHavingToMatchPath(MouseButtons.Forward)
                 .WithCancelingThrough("<Keyboard>/escape")
                 .OnMatchWaitForAnother(0.05f)
                 .OnApplyBinding((op, path) => _captured = path)

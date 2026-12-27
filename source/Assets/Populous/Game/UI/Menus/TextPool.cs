@@ -76,6 +76,29 @@ namespace Populous.UI.Menus
             label.enableAutoSizing = true;
         }
 
+        /// <summary>
+        /// Shrinks <paramref name="label"/> down to <paramref name="minShare"/> of its styled size when its one line is wider than
+        /// its rect; one that fits keeps its size whatever its row's height. Call after styling it and setting its text.
+        /// </summary>
+        public static void FitWidth(TextMeshProUGUI label, float minShare)
+        {
+            float room = label != null ? label.rectTransform.sizeDelta.x : 0f;
+            if (room <= 0f || string.IsNullOrEmpty(label.text))
+            {
+                return; // not placed yet: it is refreshed again once it is
+            }
+
+            float share = ShareOf(label.GetPreferredValues(label.text).x, room, minShare);
+            if (share < 1f)
+            {
+                label.fontSize *= share;
+            }
+        }
+
+        /// <summary>The share of its size a line <paramref name="wide"/> px wide takes to fit <paramref name="room"/> px, never under <paramref name="minShare"/>.</summary>
+        public static float ShareOf(float wide, float room, float minShare) =>
+            wide <= room || wide <= 0f ? 1f : Mathf.Max(minShare, room / wide);
+
         /// <summary>Parks <paramref name="label"/>.</summary>
         public void Return(TextMeshProUGUI label)
         {

@@ -26,9 +26,9 @@ namespace Populous.UI.Menus
         /// <summary>Message slab text size, virtual px (the HUD's 12 px font).</summary>
         public const float InkSize = 12f;
 
-        private readonly Material[] _roles = new Material[5];
+        private readonly Material[] _roles = new Material[6];
         private Material _ink;
-        private readonly TMP_FontAsset _tooltipFont;
+        private TMP_FontAsset _tooltipFont;
         private Texture2D _inkRamp;
         private uint[] _inkColours;
         private uint _inkShadow;
@@ -37,14 +37,26 @@ namespace Populous.UI.Menus
         /// <summary>A look with <paramref name="atlas"/>, <paramref name="text"/> and <paramref name="sprites"/>; <paramref name="fonts"/> null = the project's.</summary>
         public MenuLook(HudAtlas atlas, ITextSource text, IGameSprites sprites, IGameFonts fonts = null)
         {
-            fonts = fonts ?? new BuiltInFonts();
             Atlas = atlas;
             Text = text;
             Sprites = sprites ?? throw new System.ArgumentNullException(nameof(sprites));
+            UseFonts(fonts ?? new BuiltInFonts());
+        }
+
+        /// <summary>Draws with <paramref name="fonts"/> from now on; the labels already styled keep theirs until styled again.</summary>
+        public void UseFonts(IGameFonts fonts)
+        {
+            if (fonts == null)
+            {
+                throw new System.ArgumentNullException(nameof(fonts));
+            }
+
+            DropFonts();
             Font = fonts.Font("FrontEnd-we");
             // Copies: the front-end light moves their shadows every frame (D19) and must not touch the assets.
             _roles[(int)MenuTextRole.Plain] = Copy(fonts.Role("FrontEnd-ft"));
-            _roles[(int)MenuTextRole.Normal] = Copy(fonts.Role("FrontEnd-lo"));
+            _roles[(int)MenuTextRole.Disabled] = Copy(fonts.Role("FrontEnd-ft"));
+            _roles[(int)MenuTextRole.Normal] = Lighten(Copy(fonts.Role("FrontEnd-lo")));
             _roles[(int)MenuTextRole.Highlight] = Copy(fonts.Role("FrontEnd-hi"));
             _roles[(int)MenuTextRole.Title] = Copy(fonts.Role("FrontEnd-ti"));
             _tooltipFont = fonts.Font("Tooltip-we");
@@ -60,13 +72,18 @@ namespace Populous.UI.Menus
         /// <summary>Destroys the material copies.</summary>
         public void Dispose()
         {
+            DropFonts();
+            Icons.Dispose();
+        }
+
+        private void DropFonts()
+        {
             for (int i = 0; i < _roles.Length; i++)
             {
                 ScreenView.Drop(_roles[i]);
                 _roles[i] = null;
             }
 
-            Icons.Dispose();
             ScreenView.Drop(_ink);
             ScreenView.Drop(_inkRamp);
             _ink = null;
@@ -86,11 +103,25 @@ namespace Populous.UI.Menus
             return copy;
         }
 
+        // The items' ramp is a dark gold that hardly shows on the gold backdrop: lit up, its hue kept (0.1.7). Flat roles have no ramp.
+        private static Material Lighten(Material m)
+        {
+            if (m != null && m.GetTexture(ShaderUtilities.ID_FaceTex) != null)
+            {
+                m.SetColor(ShaderUtilities.ID_FaceColor, new Color(ItemLight, ItemLight, ItemLight, 1f));
+            }
+
+            return m;
+        }
+
+        /// <summary>How much the items' colours are lit up.</summary>
+        public const float ItemLight = 1.5f;
+
         /// <summary>Underlay softness of the shadows (SDF units).</summary>
-        public const float ShadowSoftness = 0.15f;
+        public const float ShadowSoftness = 0.25f;
 
         /// <summary>Shadow darkness.</summary>
-        public const float ShadowAlpha = 0.8f;
+        public const float ShadowAlpha = 0.55f;
 
         /// <summary>
         /// The menu texts' shadow: <paramref name="offset"/> virtual px (x right, y down) at <see cref="ItemSize"/>, as far as
@@ -257,7 +288,7 @@ namespace Populous.UI.Menus
         public ITextSource Text { get; }
 
         /// <summary>The front-end font (null in tests without Resources).</summary>
-        public TMP_FontAsset Font { get; }
+        public TMP_FontAsset Font { get; private set; }
 
         /// <summary>The font of the inked texts (message box), as the box style's <c>inkFont</c> says.</summary>
         public TMP_FontAsset InkFont { get; private set; }
@@ -283,6 +314,35 @@ namespace Populous.UI.Menus
 
         /// <summary>True when <paramref name="key"/> has a text (the source returns the entry name when it has none).</summary>
         public bool Has(string key) => Text != null && !string.IsNullOrEmpty(key) && Text.Get(KeyOf(key)) != KeyOf(key).Entry;
+
+        /// <summary>The explanation's key of <paramref name="key"/> (<c>key.hint</c>), or null when it has none.</summary>
+        public string HintOf(string key)
+        {
+            if (string.IsNullOrEmpty(key) || Text == null)
+            {
+                return null;
+            }
+
+            if (_hintsVersion != Text.Version)
+            {
+                _hintsVersion = Text.Version;
+                _hints.Clear();
+            }
+
+            if (!_hints.TryGetValue(key, out string hint))
+            {
+                hint = key + ".hint";
+                hint = Has(hint) ? hint : null;
+                _hints[key] = hint;
+            }
+
+            return hint;
+        }
+
+        private readonly System.Collections.Generic.Dictionary<string, string> _hints =
+            new System.Collections.Generic.Dictionary<string, string>(System.StringComparer.Ordinal);
+
+        private int _hintsVersion = -1;
 
         /// <summary>The text key of <paramref name="key"/>.</summary>
         public static TextKey KeyOf(string key) =>
@@ -311,17 +371,17 @@ namespace Populous.UI.Menus
         }
 
         /// <summary>
-        /// True while a dark-panelled screen (a columns screen) styles its texts: <see cref="MenuTextRole.Plain"/> becomes the
-        /// ink. Set and reset by the screen around its own styling.
+        /// True while a dark-panelled screen (a columns screen) styles its texts: <see cref="MenuTextRole.Normal"/> becomes the
+        /// ink, as <see cref="MenuTextRole.Plain"/> does everywhere. Set and reset by the screen around its own styling.
         /// </summary>
         public bool Dark { get; set; }
 
         /// <summary>Styles <paramref name="label"/> for <paramref name="role"/> at <paramref name="size"/>.</summary>
         public void Style(TextMeshProUGUI label, MenuTextRole role, float size)
         {
-            if (Dark && (role == MenuTextRole.Plain || role == MenuTextRole.Normal))
+            if ((role == MenuTextRole.Plain && _ink != null) || (Dark && (role == MenuTextRole.Normal || role == MenuTextRole.Disabled)))
             {
-                role = MenuTextRole.Ink; // the front end's dark plain / normal ramps do not read on a dark panel: the ink's gold does
+                role = MenuTextRole.Ink; // the front end's dark ramps do not read in small texts nor on a dark panel: the ink's gold does
             }
 
             bool ink = role == MenuTextRole.Ink;

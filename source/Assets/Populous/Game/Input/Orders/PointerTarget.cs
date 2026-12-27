@@ -6,8 +6,9 @@ namespace Populous.Input.Orders
     /// <summary>What is under the pointer: the person the picker found, else the ground.</summary>
     public readonly struct PointerTarget
     {
-        private PointerTarget(PointerTargetKind kind, EntityId unit, bool isSelected, WorldCoord ground)
+        private PointerTarget(PointerTargetKind kind, EntityId unit, bool isSelected, WorldCoord ground, bool ownRiders = false)
         {
+            OwnRiders = ownRiders;
             Kind = kind;
             Unit = unit;
             IsSelected = isSelected;
@@ -25,6 +26,9 @@ namespace Populous.Input.Orders
 
         /// <summary>True when the person is selected by the local tribe.</summary>
         public bool IsSelected { get; }
+
+        /// <summary>True for a vehicle whose driver is of the local tribe.</summary>
+        public bool OwnRiders { get; }
 
         /// <summary>The ground point (a person's: where he stands).</summary>
         public WorldCoord Ground { get; }
@@ -56,9 +60,9 @@ namespace Populous.Input.Orders
         public static PointerTarget OnEnemyUnit(EntityId unit, WorldCoord position) =>
             new PointerTarget(PointerTargetKind.EnemyUnit, unit, false, position);
 
-        /// <summary>A vehicle at <paramref name="position"/> (plan F12.1.3).</summary>
-        public static PointerTarget OnVehicle(EntityId vehicle, WorldCoord position) =>
-            new PointerTarget(PointerTargetKind.Vehicle, vehicle, false, position);
+        /// <summary>A vehicle at <paramref name="position"/> (plan F12.1.3), with <paramref name="ownRiders"/> aboard or not.</summary>
+        public static PointerTarget OnVehicle(EntityId vehicle, WorldCoord position, bool ownRiders = false) =>
+            new PointerTarget(PointerTargetKind.Vehicle, vehicle, false, position, ownRiders);
 
         /// <summary>A guard post marker on the cell whose centre is <paramref name="centre"/>.</summary>
         public static PointerTarget OnGuardPost(WorldCoord centre) => new PointerTarget(PointerTargetKind.GuardPost, EntityId.None, false, centre);

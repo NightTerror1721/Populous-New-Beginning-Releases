@@ -28,6 +28,10 @@ namespace Populous.UI.Info
         /// <summary>The original's popup slots.</summary>
         public const int MaxPopups = 32;
 
+        // How long people may be missing from a site before its popup shows them gone. Told again to worship, they leave the
+        // list at once and are counted again turns later; ordered twice a second, up to 0.92 s.
+        private const float RecountSeconds = 1f;
+
         private readonly Popup[] _popups = new Popup[MaxPopups];
         private readonly List<string> _names = new List<string>();
         private readonly Dictionary<string, int> _keys = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -167,6 +171,8 @@ namespace Populous.UI.Info
 
             free.Active = true;
             free.Auto = false;
+            free.Uncounted = 0f;
+            free.Missing = 0f;
             free.Post = false;
             free.Info = default;
             free.Target = target;
@@ -229,6 +235,8 @@ namespace Populous.UI.Info
 
             free.Active = true;
             free.Auto = false;
+            free.Uncounted = 0f;
+            free.Missing = 0f;
             free.Post = true;
             free.Cell = cell;
             free.Info = default;
@@ -325,7 +333,7 @@ namespace Populous.UI.Info
 
             if (world != null)
             {
-                KeepAutoPopups(world, viewer);
+                KeepAutoPopups(world, viewer, deltaSeconds);
                 KeepTrainingPopups(world, viewer);
             }
 
@@ -348,7 +356,7 @@ namespace Populous.UI.Info
 
                     popup.Info = GuardPointQuery.ReadPopup(world, viewer, popup.Cell, popup.SlotIds);
                 }
-                else if (world == null || anchors == null || !ThingInfoQuery.TryRead(world, popup.Target, viewer, popup.SlotIds, out popup.Info)
+                else if (world == null || anchors == null || !Read(world, viewer, popup, deltaSeconds)
                     || !anchors.TryAnchor(popup.Target, out popup.Anchor, out popup.Hidden))
                 {
                     popup.Active = false;
@@ -377,10 +385,35 @@ namespace Populous.UI.Info
             }
         }
 
+        // What the popup shows now; false when its thing has none any more. A site's popup keeps the people it showed while
+        // some of them are being counted again: they would blink.
+        private bool Read(IWorldView world, TribeId viewer, Popup popup, float deltaSeconds)
+        {
+            if (!ThingInfoQuery.TryRead(world, popup.Target, viewer, _scratch, out ThingInfo info))
+            {
+                return false;
+            }
+
+            if (popup.Auto && info.Filled < popup.Info.Filled && popup.Missing < RecountSeconds)
+            {
+                popup.Missing += deltaSeconds;
+                info.Filled = popup.Info.Filled;
+            }
+            else
+            {
+                popup.Missing = 0f;
+                Array.Copy(_scratch, popup.SlotIds, popup.SlotIds.Length);
+            }
+
+            popup.Info = info;
+            return true;
+        }
+
         // The worship auto popup: while the viewer's people are counted at a site (a stone head, totem, obelisk, gargoyle or
-        // the vault), its popup opens by itself and keeps its hold; once nobody of the viewer's worships there it fades out.
-        // Sites are few: a scan of the bound triggers.
-        private void KeepAutoPopups(IWorldView world, TribeId viewer)
+        // the vault), its popup opens by itself and keeps its hold; once nobody of the viewer's worships there its hold runs
+        // out. Not at once: people told again to worship are not counted for a turn, and the popup would blink. Sites are few:
+        // a scan of the bound triggers.
+        private void KeepAutoPopups(IWorldView world, TribeId viewer, float deltaSeconds)
         {
             Populous.Simulation.Worship.ISiteBindingsView sites = world.SiteBindings;
             for (int t = 0; t < sites.Count; t++)
@@ -404,13 +437,14 @@ namespace Populous.UI.Info
                     if (open != null)
                     {
                         open.Auto = true;
+                        open.Uncounted = 0f;
                         open.Life.Refresh();
                     }
                 }
                 else if (open != null && open.Auto)
                 {
-                    open.Auto = false;
-                    open.Life.Close();
+                    open.Uncounted += deltaSeconds;
+                    open.Auto = open.Uncounted < RecountSeconds;
                 }
             }
         }
@@ -782,6 +816,8 @@ namespace Populous.UI.Info
             public bool Post; // a guard post marker's popup (kind 10): Cell, not Target
             public CellCoord Cell;
             public bool Auto; // opened by itself (local worshippers at a site): kept while they worship, not closed by its group
+            public float Uncounted; // seconds since the last of them was counted
+            public float Missing; // seconds since it last read as many people as it shows
 
             // The box without the stalk takes the pointer (screen y up → popup y down).
             public bool Hit(Vector2 pointer, int screenHeight)

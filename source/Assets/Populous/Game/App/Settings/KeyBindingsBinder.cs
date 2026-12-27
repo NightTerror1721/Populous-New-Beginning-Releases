@@ -62,6 +62,11 @@ namespace Populous.App.Settings
                 Keys.ResetAll();
                 _save(string.Empty);
             });
+            actions.Register("keys.wasd", (c, arg) =>
+            {
+                Keys.Use(KeyScheme.Wasd);
+                _save(Keys.Save());
+            });
         }
 
         /// <summary>

@@ -91,6 +91,10 @@ namespace Populous.Input.Orders
         public static PlayerIntent Board(EntityId vehicle, WorldCoord point, bool flipKeepSelection = false, bool queue = false, bool force = false) =>
             new PlayerIntent(IntentKind.Board, default, vehicle, point, default, default, 0, flipKeepSelection, queue, force);
 
+        /// <summary>Everyone aboard <paramref name="vehicle"/> gets off.</summary>
+        public static PlayerIntent LeaveVehicle(EntityId vehicle) =>
+            new PlayerIntent(IntentKind.LeaveVehicle, default, vehicle, default, default, default, 0);
+
         /// <summary>The selection attacks <paramref name="target"/>, an enemy person or building (plan F11.5).</summary>
         public static PlayerIntent Attack(EntityId target, WorldCoord point, bool flipKeepSelection = false, bool queue = false, bool force = false) =>
             new PlayerIntent(IntentKind.Attack, default, target, point, default, default, 0, flipKeepSelection, queue, force);

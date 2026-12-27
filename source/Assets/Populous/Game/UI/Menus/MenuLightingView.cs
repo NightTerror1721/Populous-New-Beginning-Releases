@@ -57,6 +57,9 @@ namespace Populous.UI.Menus
         /// <summary>The pointer arrow (null when not imported).</summary>
         public Texture2D PointerTexture { get; }
 
+        /// <summary>Virtual px per pixel of the pointer's picture.</summary>
+        public float PointerScale { get; set; } = 1f;
+
         /// <summary>Off: no light, shadows fixed one pixel down-right (the setting, D19).</summary>
         public bool Enabled { get; set; } = true;
 
@@ -139,6 +142,7 @@ namespace Populous.UI.Menus
             if (_pointer != null)
             {
                 _pointer.enabled = cursor.HasValue;
+                _pointer.rectTransform.sizeDelta = new Vector2(PointerTexture.width, PointerTexture.height) * PointerScale;
                 _pointer.rectTransform.anchoredPosition = new Vector2(at.x, -at.y);
             }
         }
@@ -189,7 +193,6 @@ namespace Populous.UI.Menus
                 _pointer = holder.gameObject.AddComponent<RawImage>();
                 _pointer.raycastTarget = false;
                 _pointer.texture = PointerTexture;
-                _pointer.rectTransform.sizeDelta = new Vector2(PointerTexture.width, PointerTexture.height);
             }
         }
 

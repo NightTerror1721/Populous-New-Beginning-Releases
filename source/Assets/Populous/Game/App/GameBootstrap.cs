@@ -39,12 +39,14 @@ namespace Populous.App
         private static void ResetStatics()
         {
             SkipIntro = false;
-            Intro = null;
+            _intro = null;
             Flow.GameFlow.TakeImportAgain();
         }
 
         /// <summary>The intro videos playing, or null.</summary>
-        public static Populous.App.Intro.IntroPlayer Intro { get; private set; }
+        public static Populous.App.Intro.IntroPlayer Intro => _intro != null ? _intro : null; // a destroyed one is none
+
+        private static Populous.App.Intro.IntroPlayer _intro;
 
         // F13.10: from Boot the game goes to the main menu (settings loaded and applied there first), after the Bullfrog logo
         // and the intro in the menus' language (the original plays them before its front end).
@@ -97,13 +99,13 @@ namespace Populous.App
             }
 
             float volume = services.Binder.Settings.MasterVolume / 100f;
-            Intro = Populous.App.Intro.IntroPlayer.Play(
+            _intro = Populous.App.Intro.IntroPlayer.Play(
                 GameAssets.Current.IntroVideos(services.Text.Language), volume, ToMainMenu);
         }
 
         private static void ToMainMenu()
         {
-            Intro = null;
+            _intro = null;
             UnityEngine.SceneManagement.SceneManager.LoadScene(Flow.GameFlow.MainMenuScene);
         }
 

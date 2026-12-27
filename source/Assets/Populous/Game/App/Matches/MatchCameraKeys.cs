@@ -16,7 +16,8 @@ namespace Populous.App.Matches
     /// The original's camera keys of a match for the local player (key map PR D2): camera points (Shift + Z / X / C / V store,
     /// Z / X / C / V go), following a person (# the selection, Shift + # the nearest own Angel of Death), the reincarnation
     /// site (H, 0x96: there with the heading kept), the last tower alarm (Space, 0x59: there, then the alarm is cleared) and
-    /// turning the view back to heading 0 (numpad 0, 8 … 32). No allocation per frame.
+    /// turning the view back to heading 0 (numpad 0, 8 … 32). With the globe up, the keys that go to a place turn it there and
+    /// go down. No allocation per frame.
     /// </summary>
     public sealed class MatchCameraKeys
     {
@@ -25,6 +26,7 @@ namespace Populous.App.Matches
         public const float ReorientSeconds = 0.75f;
 
         private readonly PlanetCamera _camera;
+        private readonly MatchCameraGoTo _goTo;
         private readonly CameraPoints _points = new CameraPoints();
         private readonly CameraTracking _tracking = new CameraTracking();
         private float _turnFrom;
@@ -32,10 +34,11 @@ namespace Populous.App.Matches
         private float _turnElapsed = -1f;
         private int _moves;
 
-        /// <summary>Keys over <paramref name="camera"/>.</summary>
-        public MatchCameraKeys(PlanetCamera camera)
+        /// <summary>Keys over <paramref name="camera"/> and the World View <paramref name="globe"/> gives (null: none).</summary>
+        public MatchCameraKeys(PlanetCamera camera, System.Func<WorldViewMode> globe = null)
         {
             _camera = camera;
+            _goTo = new MatchCameraGoTo(camera, globe);
             _moves = camera != null ? camera.Moves : 0;
         }
 
@@ -85,6 +88,15 @@ namespace Populous.App.Matches
             if (_camera != null && world != null && world.Sites.TryGetCentre(tribe, out WorldCoord at))
             {
                 Glide(at, -1);
+            }
+        }
+
+        /// <summary>Goes to the shaman of <paramref name="tribe"/>, the heading kept; nothing while she is dead.</summary>
+        public void GoToShaman(IWorldView world, TribeId tribe)
+        {
+            if (_camera != null && world != null && world.Entities.Units.TryRead(world.ShamanLife.ShamanOf(tribe), out int slot))
+            {
+                Glide(world.Entities.Units.Read(slot).Transform.Position, -1);
             }
         }
 
@@ -193,7 +205,7 @@ namespace Populous.App.Matches
         {
             _tracking.Stop();
             _turnElapsed = -1f;
-            _camera.PanTo(at, heading);
+            _goTo.GoTo(at, heading);
             _moves = _camera.Moves; // its own glide is not a move that stops it
         }
 

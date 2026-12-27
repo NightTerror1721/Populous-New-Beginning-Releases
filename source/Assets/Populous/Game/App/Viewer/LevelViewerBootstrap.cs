@@ -242,6 +242,7 @@ namespace Populous.App.Viewer
         private MatchHudInstaller _hud;
         private PlanetCameraPort _cameraPort;
         private WorldViewMode _worldView;
+        private Populous.Presentation.WorldView.WorldViewStyle _planetStyle;
         private readonly LevelIntro _intro = new LevelIntro();
         private bool _introGlobe;
         private Vector2 _introTarget;
@@ -262,6 +263,7 @@ namespace Populous.App.Viewer
         private GroundBoxView _boxView;
         private ModelOutlineView _outline;
         private GameCursorView _cursor;
+        private int _cursorSize = CursorSize.Automatic;
         private bool _cursorHidden;
         private int _clicksSeen;
         private readonly Vector2[] _beamOutline = new Vector2[SelectionBeamView.MaxEnds];
@@ -1769,9 +1771,17 @@ namespace Populous.App.Viewer
 
             if (_planetCamera != null)
             {
-                _planetCamera.Settings.EdgeScrollPixels = s.EdgeScroll ? 1 : 0;
+                PlanetCameraSettings camera = _planetCamera.Settings;
+                camera.EdgeScrollPixels = s.EdgeScroll ? 1 : 0;
+                camera.SetGlide(s.CameraInertia == "none" ? CameraGlide.None
+                    : s.CameraInertia == "original" ? CameraGlide.Original : CameraGlide.Short);
+                camera.FlipRotation = s.FlipRotation;
+                camera.SwapRotateMove = s.SwapRotateMove;
             }
 
+            _cursorSize = s.CursorSizeStep;
+            _planetStyle = s.PlanetTransition == "soft" ? Populous.Presentation.WorldView.WorldViewStyle.Soft
+                : s.PlanetTransition == "none" ? Populous.Presentation.WorldView.WorldViewStyle.None : Populous.Presentation.WorldView.WorldViewStyle.Full;
             _fog.Volumetric = s.VolumetricFog;
             if (_showFootprints != s.Footprints)
             {
@@ -1788,6 +1798,7 @@ namespace Populous.App.Viewer
             }
 
             _hud.Tooltips.PanelDelaySeconds = s.TooltipDelayMs / 1000f;
+            _hud.Root.Scaler.Size = s.InterfaceSize / 100f;
             string theme = MatchHudInstaller.ThemeFor(s.Theme);
             if (theme != _hudTheme)
             {
@@ -2164,7 +2175,7 @@ namespace Populous.App.Viewer
             }
 
             _hud?.Bind(match.View, _localPlayer.Tribe, _playerSink, _runner, _cameraPort);
-            _cameraKeys ??= new Populous.App.Matches.MatchCameraKeys(_planetCamera) { Sounds = sound => _matchAudio?.Play(sound) };
+            _cameraKeys ??= new Populous.App.Matches.MatchCameraKeys(_planetCamera, () => _worldView) { Sounds = sound => _matchAudio?.Play(sound) };
             _cameraKeys.Reset();
             _panelKeys ??= new Populous.App.Matches.PanelKeys(_controls?.Controls.Panel.Get());
             _panelKeys.Bind(match.View);
@@ -2282,10 +2293,34 @@ namespace Populous.App.Viewer
 
             Populous.Simulation.IWorldView world = _runner.Match.View;
             PopulousControls.CameraActions cam = _controls.Controls.Camera;
-            if (!WorldViewActive)
+            InputAction[] go = _goToPointKeys ??= new[] { cam.GoToPoint1, cam.GoToPoint2, cam.GoToPoint3, cam.GoToPoint4 };
+            if (GlobeTakesMessages && !_intro.Active)
+            {
+                // From the globe: it turns to the place and goes down there (0.1.7; the original waits for the 3D view).
+                for (int i = 0; i < go.Length; i++)
+                {
+                    if (go[i].WasPressedThisFrame())
+                    {
+                        _cameraKeys.GoToPoint(i);
+                    }
+                }
+
+                if (_controls.Controls.Selection.ZoomToShaman.WasPressedThisFrame())
+                {
+                    _cameraKeys.GoToShaman(world, _localPlayer.Tribe);
+                }
+                else if (cam.GoToSite.WasPressedThisFrame())
+                {
+                    _cameraKeys.GoToSite(world, _localPlayer.Tribe);
+                }
+                else if (cam.GoToAlarm.WasPressedThisFrame())
+                {
+                    _cameraKeys.GoToAlarm(_matchAudio?.Alarm, world.Map.Metrics);
+                }
+            }
+            else if (!WorldViewActive)
             {
                 InputAction[] set = _setPointKeys ??= new[] { cam.SetPoint1, cam.SetPoint2, cam.SetPoint3, cam.SetPoint4 };
-                InputAction[] go = _goToPointKeys ??= new[] { cam.GoToPoint1, cam.GoToPoint2, cam.GoToPoint3, cam.GoToPoint4 };
                 for (int i = 0; i < set.Length; i++)
                 {
                     if (set[i].WasPressedThisFrame())
@@ -2480,6 +2515,7 @@ namespace Populous.App.Viewer
                 colours[i] = _people.Tribes.Get(Populous.Core.Identity.TribeId.FromIndex(i)).Colour;
             }
 
+            _worldView.Style = _planetStyle;
             _worldView.Bind(_planetCamera, _terrain);
             _worldView.BindWorld(match.View, _localPlayer.Tribe, colours);
             _worldView.Lit = _hud?.Root?.Theme == null || _hud.Root.Theme.Id != "Classic";
@@ -3332,7 +3368,7 @@ namespace Populous.App.Viewer
                     ? Populous.Presentation.Spells.SpellCursorLook.Pointer
                     : Populous.Presentation.Spells.SpellCursorChooser.Choose(view, _localPlayer.Tribe, _spellMode.Spell, hasGround,
                         _spellMode.AimPoint(SpellTarget(hover), ground));
-                _spellCursor.Layout(view, _spellMode.Spell, look, position, SelectionStyle.Scaled(1f, _camera.pixelHeight));
+                _spellCursor.Layout(view, _spellMode.Spell, look, position, CursorSize.ScaleOf(_cursorSize, Screen.height));
                 return;
             }
 
@@ -3364,6 +3400,7 @@ namespace Populous.App.Viewer
                 }
             }
 
+            _cursor.Scale = CursorSize.ScaleOf(_cursorSize, Screen.height);
             _cursor.Draw(position, selected, in state, now);
         }
 

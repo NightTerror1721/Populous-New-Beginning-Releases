@@ -66,6 +66,43 @@ namespace Populous.Presentation.Entities
             return position - (Up * (((x * x) + (z * z)) / (2f * PlanetRadiusCells)));
         }
 
+        /// <summary>
+        /// False when the planet hides <paramref name="position"/> (not bent), beyond the horizon: the sight line from the camera
+        /// to where it is drawn goes under the sea's level. Always true when the planet is flat. Hills are not looked at.
+        /// </summary>
+        public bool IsBeforeHorizon(Vector3 position)
+        {
+            if (PlanetRadiusCells <= 0f)
+            {
+                return true;
+            }
+
+            // The bend moves along Up only, so a drawn point's height before it is y + Up.y · (x² + z²) / 2R, with x and z on the
+            // camera's right and forward axes: along the sight line, a parabola a·t² + b·t + eye, from the eye (0) to the point (1).
+            var pivot = new Vector3(FocusCells.x, 0f, FocusCells.y);
+            Vector3 forward = Forward;
+            Vector3 eye = Position - pivot;
+            Vector3 way = Bend(position) - Position;
+            float bend = Up.y / (2f * PlanetRadiusCells);
+            float eyeX = Vector3.Dot(eye, Right);
+            float eyeZ = Vector3.Dot(eye, forward);
+            float wayX = Vector3.Dot(way, Right);
+            float wayZ = Vector3.Dot(way, forward);
+            float a = bend * ((wayX * wayX) + (wayZ * wayZ));
+            float b = way.y + (2f * bend * ((eyeX * wayX) + (eyeZ * wayZ)));
+            if (b >= 0f || -b >= 2f * a)
+            {
+                return true; // lowest at one of its ends
+            }
+
+            float eyeHeight = eye.y + (bend * ((eyeX * eyeX) + (eyeZ * eyeZ)));
+            float lowest = eyeHeight - (b * b / (4f * a));
+            return lowest >= Mathf.Min(0f, eyeHeight + a + b) - HorizonMarginCells;
+        }
+
+        // How far under the sea's level a sight line may go: ground that is only grazed still shows.
+        private const float HorizonMarginCells = 0.05f;
+
         /// <summary>How far the bend lowers a point <paramref name="distanceCells"/> from the focus (d² / 2R).</summary>
         public float DropAt(float distanceCells) =>
             PlanetRadiusCells > 0f ? distanceCells * distanceCells / (2f * PlanetRadiusCells) : 0f;

@@ -1,3 +1,4 @@
+using Populous.Presentation.Selection;
 using Populous.UI.Menus;
 using Populous.App.Original;
 using UnityEngine;
@@ -96,6 +97,7 @@ namespace Populous.App.Flow
 
             ShowUpdate(host);
             _lighting.Enabled = _services.Settings.MenuLight;
+            _lighting.PointerScale = CursorSize.ScaleOf(_services.Settings.CursorSizeStep, Screen.height) / host.CurrentScale;
             Vector2? cursor = null;
             if (Application.isFocused && _services.Input.TryPointer(out Vector2 p))
             {

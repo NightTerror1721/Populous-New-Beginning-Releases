@@ -207,6 +207,23 @@ namespace Populous.UI.Menus
         }
 
         /// <inheritdoc/>
+        public override string HintAt(Vector2 at)
+        {
+            float x = Rect.x + SeatColumn;
+            int row = at.y < Rect.y + HeaderPx ? -1 : (int)((at.y - Rect.y - HeaderPx) / RowHeightPx);
+            for (int c = 0; c < Columns && _widths != null; c++)
+            {
+                x += _widths[c];
+                if (at.x < x)
+                {
+                    return row < 0 ? Env.Look.HintOf(Def.RowTemplate.Children[c].Id) : row < _rowOf.Count ? Cell(row, c)?.HintAt(at) : null;
+                }
+            }
+
+            return null;
+        }
+
+        /// <inheritdoc/>
         public override bool Press(Vector2 at)
         {
             int r = (int)((at.y - Rect.y - HeaderPx) / RowHeightPx);

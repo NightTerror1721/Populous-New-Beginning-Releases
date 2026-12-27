@@ -122,8 +122,11 @@ namespace Populous.UI.Menus
             }
         }
 
+        /// <summary>The key of the explanation shown for the pointer at <paramref name="at"/> (in its parent's px), or null.</summary>
+        public virtual string HintAt(Vector2 at) => Env.Look.HintOf(Def.Id) ?? Env.Look.HintOf(Def.Label);
+
         /// <summary>The highlight role when focused.</summary>
-        protected MenuTextRole RoleOf(bool focused) => !Enabled ? MenuTextRole.Plain : focused ? MenuTextRole.Highlight : MenuTextRole.Normal;
+        protected MenuTextRole RoleOf(bool focused) => !Enabled ? MenuTextRole.Disabled : focused ? MenuTextRole.Highlight : MenuTextRole.Normal;
 
         /// <summary>The label with <c>{row.x}</c> replaced (row templates).</summary>
         internal Func<string, string> Substitute { get; set; }

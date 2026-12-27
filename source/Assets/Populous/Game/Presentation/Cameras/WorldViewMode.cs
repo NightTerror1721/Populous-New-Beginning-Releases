@@ -17,8 +17,9 @@ namespace Populous.Presentation.Cameras
     /// (<see cref="GlobeRenderer"/>) while the game runs. Left drag grabs and spins it (it keeps turning on release:
     /// <see cref="FrictionModern"/>, none in the classic look), arrows / WASD turn it, the wheel zooms (fully in goes down at
     /// the centre), a right click turns it to the cell and dives there, Return (the caller's <see cref="Leave"/>) or Escape go
-    /// down where it faces. The planet camera's state (focus, heading, zoom) is restored on the way down, at the new focus. The
-    /// caller toggles it and blocks the 3D view's input while <see cref="Active"/>.
+    /// down where it faces. On the way out and back the camera turns around the point it leaves or goes to, as the original's,
+    /// so that point glides straight to its place on the screen. The planet camera's state (focus, heading, zoom) is restored
+    /// on the way down, at the new focus. The caller toggles it and blocks the 3D view's input while <see cref="Active"/>.
     /// </summary>
     [DefaultExecutionOrder(60)] // after PlanetCamera (50), before TerrainView and SkyView draw (100)
     public sealed class WorldViewMode : MonoBehaviour
@@ -66,9 +67,10 @@ namespace Populous.Presentation.Cameras
         private int _savedMask;
         private int _landHeading = -1;
         private bool _landed;
+        private Vector2 _landedAt;
         private Vector2 _turnFrom;
         private Vector2 _turnTo;
-        private float _zoom = 1f;
+        private float _zoom = GlobeProjection.StartZoom; // kept from one opening to the next
         private float _clock;
         private Vector2Int _hoverCell = new Vector2Int(-1, -1);
         private Vector4 _hoverKey;
@@ -99,7 +101,7 @@ namespace Populous.Presentation.Cameras
         {
             get
             {
-                Vector2 c = _spin != null ? GlobeProjection.Wrap(_spin.Centre, _spin.Side) : Vector2.zero;
+                Vector2 c = _spin == null ? Vector2.zero : _landed ? _landedAt : GlobeProjection.Wrap(_spin.Centre, _spin.Side);
                 float t = Active ? _transition.Frame().View : 0f; // turns with the camera's heading
                 return new Vector3(c.x, c.y, Mathf.Repeat(_scannerHeading * (1f - t), 2048f));
             }
@@ -134,6 +136,9 @@ namespace Populous.Presentation.Cameras
 
         /// <summary>The markers' source (its visibility switches).</summary>
         public GlobeMarkerSource Markers => _source;
+
+        /// <summary>How it comes and goes; a change waits for the next opening.</summary>
+        public WorldViewStyle Style { get; set; }
 
         /// <summary>The timing (N and the stages).</summary>
         public WorldViewTransition Transition => _transition;
@@ -214,6 +219,12 @@ namespace Populous.Presentation.Cameras
             return _transition.Leave(true);
         }
 
+        /// <summary>
+        /// The zoom it opens with after closing at <paramref name="last"/>: the same, but fully in (where the wheel goes down) it
+        /// starts afresh, or the next opening would be against the camera and one step of the wheel from going down again.
+        /// </summary>
+        public static float OpeningZoom(float last) => last >= MaxZoom - 1e-3f ? GlobeProjection.StartZoom : last;
+
         private bool Begin(bool shown)
         {
             if (Active || _planet == null || _camera == null || _terrain == null || _terrain.Grid == null || _terrain.World == null)
@@ -221,6 +232,7 @@ namespace Populous.Presentation.Cameras
                 return false;
             }
 
+            _zoom = OpeningZoom(_zoom);
             if (_renderer == null)
             {
                 _renderer = GlobeRenderer.Create(Sprites);
@@ -258,7 +270,6 @@ namespace Populous.Presentation.Cameras
             _pivot = new Vector2(_saved.FocusX / (float)MapMetrics.UnitsPerCell, _saved.FocusZ / (float)MapMetrics.UnitsPerCell);
             float side = _terrain.Grid.Metrics.CellsPerSide;
             _spin = new GlobeSpin(side, _pivot) { Friction = Lit ? FrictionModern : 0f };
-            _zoom = 1f;
             _landed = false;
             _landHeading = -1;
             _hoverCell = new Vector2Int(-1, -1);
@@ -267,6 +278,7 @@ namespace Populous.Presentation.Cameras
             _topDownHeight = _camera.pixelHeight / (2f * pixelsPerCell * Mathf.Tan(0.5f * _camera.fieldOfView * Mathf.Deg2Rad));
             _savedMask = _camera.cullingMask;
             _collectedTick = long.MinValue;
+            _transition.Style = Style;
             if (shown)
             {
                 _transition.EnterShown();
@@ -319,14 +331,14 @@ namespace Populous.Presentation.Cameras
             }
 
             frame = _transition.Frame();
-            if (frame.Phase == WorldViewPhase.TurnTo || (_transition.TurnsFirst && frame.Phase == WorldViewPhase.SwapOut && !_landed))
+            if (frame.Phase == WorldViewPhase.TurnTo || (TurnsGlobe && frame.Phase == WorldViewPhase.SwapOut && !_landed))
             {
                 _spin.MoveTo(_turnFrom + (GlobeProjection.WrapDelta(_turnFrom, _turnTo, _spin.Side) * frame.Turn));
             }
 
             if (!_landed && (frame.Phase == WorldViewPhase.SwapOut || frame.Phase == WorldViewPhase.Dive || frame.Phase == WorldViewPhase.Off))
             {
-                if (_transition.TurnsFirst)
+                if (TurnsGlobe)
                 {
                     _spin.MoveTo(_turnTo); // a long frame may have skipped the end of the turn
                 }
@@ -346,6 +358,9 @@ namespace Populous.Presentation.Cameras
             }
         }
 
+        // A soft fade keeps the globe as it is and only the land below goes to the cell.
+        private bool TurnsGlobe => _transition.TurnsFirst && _transition.Style == WorldViewStyle.Full;
+
         private void LateUpdate()
         {
             if (!Active || _camera == null)
@@ -354,14 +369,15 @@ namespace Populous.Presentation.Cameras
             }
 
             WorldViewFrame frame = _transition.Frame();
-            Vector2 pivot = _landed ? GlobeProjection.Wrap(_spin.Centre, _spin.Side) : _pivot;
+            Vector2 pivot = _landed ? _landedAt : _pivot;
             // Both views share the swap's scale: the top-down camera this much closer, the flat globe this much larger.
             float scale = 1f + (frame.Approach * WorldViewTransition.SwapZoom);
-            Pose top = new Pose(new Vector3(pivot.x, _topDownHeight / scale, pivot.y), Quaternion.Euler(90f, 0f, 0f));
             Pose start = _landed ? _rest : _from;
             Matrix4x4 projection = _landed ? _restProjection : _fromProjection;
             float t = frame.Camera;
-            _camera.transform.SetPositionAndRotation(Vector3.Lerp(start.position, top.position, t), PullOutRotation(start.rotation, frame.View));
+            Quaternion turned = PullOutRotation(start.rotation, frame.View);
+            _camera.transform.SetPositionAndRotation(
+                OrbitPosition(start, turned, new Vector3(pivot.x, 0f, pivot.y), _topDownHeight / scale, t), turned);
             projection.m12 = Mathf.Lerp(projection.m12, 0f, t); // the pivot's offset below the centre goes
             _camera.projectionMatrix = projection;
             _camera.cullingMask = frame.Shows3D ? _savedMask | (1 << GlobeRenderer.Layer) : 1 << GlobeRenderer.Layer;
@@ -583,11 +599,24 @@ namespace Populous.Presentation.Cameras
             return Quaternion.Euler(Mathf.Lerp(pitch, 90f, view), Mathf.LerpAngle(yaw, 0f, view), 0f);
         }
 
+        /// <summary>
+        /// Where the eye stands at <paramref name="t"/> (0 <paramref name="start"/> … 1 <paramref name="height"/> over
+        /// <paramref name="focus"/>) when it looks along <paramref name="turned"/>: around the focus, whose place in the view
+        /// goes straight and at a steady speed from the start's to the centre (the original turns its view around the focus
+        /// too).
+        /// </summary>
+        internal static Vector3 OrbitPosition(Pose start, Quaternion turned, Vector3 focus, float height, float t)
+        {
+            Vector3 seen = Quaternion.Inverse(start.rotation) * (focus - start.position);
+            return focus - (turned * Vector3.Lerp(seen, new Vector3(0f, 0f, height), t));
+        }
+
         // At the swap back: the planet camera goes to the globe's centre with its saved heading and zoom; the dive ends at its pose.
         private void Land()
         {
             _landed = true;
-            Vector2 centre = GlobeProjection.Wrap(_spin.Centre, _spin.Side);
+            Vector2 centre = GlobeProjection.Wrap(_transition.TurnsFirst ? _turnTo : _spin.Centre, _spin.Side);
+            _landedAt = centre;
             PlanetCameraState state = _saved;
             if (_landHeading >= 0)
             {

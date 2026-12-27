@@ -34,6 +34,8 @@ namespace Populous.App.Flow
         private bool _summaryWanted;
         private bool _left;
         private string _press;
+        private string _pressOff;
+        private bool _pressLit;
 
         /// <summary>The end screen's id.</summary>
         public const string SummaryScreen = "endOfMatch";
@@ -67,8 +69,12 @@ namespace Populous.App.Flow
             host.Binding.RegisterText("end.player", () => host.Look.Text != null ? LevelStatusRows.Player(host.Look.Text, _local) : string.Empty);
             _stats = new StatRows(host.Look.Text);
             host.Binding.RegisterRows("end.stats", _stats);
+            // Unlit it keeps its place: the column measures it once, when the screen opens.
             host.Binding.RegisterText("end.press", () =>
-                _result != 0 && (_pressVisible == null || _pressVisible()) ? (_press ??= host.Look.Get("orig.250")) : " ");
+            {
+                _press ??= host.Look.Get("orig.250");
+                return PressLit ? _press : _pressOff ??= "<alpha=#00>" + _press;
+            });
         }
 
         /// <summary>The match's counters, for the end screen (null: none).</summary>
@@ -167,6 +173,13 @@ namespace Populous.App.Flow
                 }
             }
 
+            bool lit = PressLit;
+            if (lit != _pressLit)
+            {
+                _pressLit = lit;
+                _host.ViewOf(SummaryScreen)?.Invalidate(); // a menu draws again only when something tells it
+            }
+
             bool wanted = _host.Stack.PausesGame;
             bool paused = _isPaused != null && _isPaused();
             if (!wanted)
@@ -245,6 +258,8 @@ namespace Populous.App.Flow
             _result = result;
             _ = Status?.Seconds; // its first look after the end stops the clock
         }
+
+        private bool PressLit => _result != 0 && (_pressVisible == null || _pressVisible());
 
         // The counters as they are when it opens.
         private void OpenSummary()

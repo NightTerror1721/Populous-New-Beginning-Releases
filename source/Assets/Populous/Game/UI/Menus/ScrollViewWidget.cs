@@ -229,6 +229,26 @@ namespace Populous.UI.Menus
         }
 
         /// <inheritdoc/>
+        public override string HintAt(Vector2 at)
+        {
+            if (!Area.Contains(at))
+            {
+                return null;
+            }
+
+            Vector2 local = ToContent(at);
+            foreach (WidgetView child in _children)
+            {
+                if (child.Rect.Contains(local))
+                {
+                    return child.HintAt(local);
+                }
+            }
+
+            return null;
+        }
+
+        /// <inheritdoc/>
         public override bool Press(Vector2 at)
         {
             if (Vertical.Shown && VBar.Contains(at))

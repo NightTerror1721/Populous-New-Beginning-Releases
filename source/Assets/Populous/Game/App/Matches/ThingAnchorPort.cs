@@ -57,9 +57,14 @@ namespace Populous.App.Matches
             bool top = !(pickable is ModelView model) || model.IsDrawnSprite;
             float y = top ? rect.YMax : (rect.YMin + rect.YMax) * 0.5f;
             screen = new Vector2((rect.XMin + rect.XMax) * 0.5f, y);
-            hidden = Covered(_ground, screen, rect.Depth);
+            hidden = Covered(_ground, screen, rect.Depth) && !IsTopInSight(pickable as ModelView);
             return true;
         }
+
+        // A hill over the middle of a stone head does not hide its popup while the head's top still shows.
+        private bool IsTopInSight(ModelView model) =>
+            model != null && model.TryGetTop(out Vector3 top) && _projector.TryProject(top, out Vector2 screen, out float depth)
+            && !Covered(_ground, screen, depth);
 
         /// <summary>
         /// True when the drawn ground at <paramref name="screen"/> is nearer than <paramref name="depth"/> by more than the

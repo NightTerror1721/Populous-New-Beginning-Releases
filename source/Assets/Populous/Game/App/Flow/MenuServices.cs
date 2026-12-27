@@ -85,7 +85,7 @@ namespace Populous.App.Flow
             _themeName = MatchHudInstaller.ThemeFor(settings.Theme);
             HudTheme theme = MatchHudInstaller.LoadTheme(_themeName);
             _atlas = HudAtlas.Build(theme.Sprites, theme.Filter);
-            Host = new ScreenHost(LoadScreens(), _atlas, Text, GameAssets.Current.Sprites, fonts: GameAssets.Current.Fonts);
+            Host = new ScreenHost(LoadScreens(), _atlas, Text, GameAssets.Current.Sprites, fonts: FontsFor(settings.ClearFont));
             Host.Actions.Unknown += id => Debug.LogWarning("[Menus] unknown action or condition '" + id + "'.");
             _controls = new PopulousControls();
             Input = new MenuInputReader(_controls);
@@ -143,6 +143,7 @@ namespace Populous.App.Flow
             if (_themeDirty)
             {
                 _themeDirty = false;
+                ApplyFont();
                 ApplyTheme(); // a frame later: the change came from a widget of the views it rebuilds
             }
 
@@ -178,6 +179,26 @@ namespace Populous.App.Flow
                 Cursor.lockState = wanted;
             }
         }
+
+        /// <summary>The menus' fonts now: the original's, or the clear one when its option is on.</summary>
+        public IGameFonts Fonts => FontsFor(_clearFontOn);
+
+        private IGameFonts FontsFor(bool clear)
+        {
+            _clearFontOn = clear;
+            return clear ? _clearFonts ??= new ClearFonts(GameAssets.Current.Fonts) : GameAssets.Current.Fonts;
+        }
+
+        private void ApplyFont()
+        {
+            if (Host != null && Binder.Settings.ClearFont != _clearFontOn)
+            {
+                Host.UseFonts(FontsFor(Binder.Settings.ClearFont));
+            }
+        }
+
+        private ClearFonts _clearFonts;
+        private bool _clearFontOn;
 
         // PR B: the options' theme reaches the menus at once (the match's HUD follows it in the viewer).
         private void ApplyTheme()
@@ -223,6 +244,7 @@ namespace Populous.App.Flow
             Rebind?.Dispose();
             _controls?.Dispose();
             Host?.Dispose();
+            _clearFonts?.Dispose();
             _atlas?.Dispose();
             GameFlow.Forget(this);
         }
