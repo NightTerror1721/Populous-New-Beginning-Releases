@@ -1,0 +1,1359 @@
+{
+  "format": "populous.ai.characters",
+  "version": 1,
+  "characters": [
+    {
+      "id": "balanced",
+      "use": "standard",
+      "doc": "The standard AI: no leaning in any trait or goal, a broad set of tactics and four settings tuned by the self-play league (L3), and giving up when it is beaten, so it sits in the middle of the skirmish characters. The self-play league measures every other character against it.",
+      "traits": {
+        "aggression": 50,
+        "caution": 50,
+        "cunning": 50,
+        "expansion": 50,
+        "faith": 50,
+        "magic": 50,
+        "patience": 50,
+        "cohesion": 50,
+        "vengefulness": 50,
+        "adaptability": 50
+      },
+      "goals": {},
+      "tactics": [
+        "assault",
+        "combined-assault",
+        "counter-attack",
+        "raid",
+        "convert-race",
+        "amphibious-landing",
+        "siege-magic",
+        "turtle"
+      ],
+      "set": [
+        {
+          "id": "giveUpBelow",
+          "value": 15
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "soldierShare",
+          "value": 36
+        },
+        {
+          "id": "retreatAt",
+          "value": 49
+        },
+        {
+          "id": "minBraves",
+          "value": 10
+        },
+        {
+          "id": "hutMargin",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "aggressor",
+      "use": "both",
+      "doc": "Attacks early and often and accepts losses to keep the enemy off balance.",
+      "traits": {
+        "aggression": 90,
+        "caution": 20,
+        "cunning": 40,
+        "expansion": 45,
+        "faith": 30,
+        "magic": 40,
+        "patience": 25,
+        "cohesion": 70,
+        "vengefulness": 50,
+        "adaptability": 50
+      },
+      "goals": {
+        "Grow": 90,
+        "Defend": 70,
+        "Harass": 120,
+        "Attack": 150,
+        "Turtle": 30
+      },
+      "tactics": [
+        "rush",
+        "brave-rush",
+        "assault",
+        "combined-assault",
+        "counter-attack",
+        "amphibious-landing"
+      ],
+      "spells": {
+        "lightning": 120,
+        "whirlwind": 150,
+        "firestorm": 150,
+        "bloodlust": 200,
+        "swamp": 60,
+        "hypnotism": 60,
+        "invisibility": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 60
+        },
+        {
+          "id": "firstAttackAfter",
+          "value": 8640
+        },
+        {
+          "id": "waveInterval",
+          "value": 7200
+        },
+        {
+          "id": "retreatAt",
+          "value": 20
+        },
+        {
+          "id": "minForceRatio",
+          "value": 80
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 120
+        },
+        {
+          "id": "lastStand",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 80
+        },
+        {
+          "id": "otherWays",
+          "value": 20
+        },
+        {
+          "id": "retreatHealth",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "guardian",
+      "use": "both",
+      "doc": "Fortifies its land, punishes every attack and only goes out when clearly stronger.",
+      "traits": {
+        "aggression": 25,
+        "caution": 90,
+        "cunning": 40,
+        "expansion": 40,
+        "faith": 40,
+        "magic": 50,
+        "patience": 85,
+        "cohesion": 60,
+        "vengefulness": 60,
+        "adaptability": 45
+      },
+      "goals": {
+        "Grow": 110,
+        "Defend": 150,
+        "Attack": 50,
+        "Turtle": 130
+      },
+      "tactics": [
+        "turtle",
+        "bait-ambush",
+        "hut-ambush",
+        "preacher-wall",
+        "island-cut",
+        "counter-attack",
+        "siege-magic"
+      ],
+      "spells": {
+        "swamp": 200,
+        "insect-plague": 150,
+        "shield": 200,
+        "blast": 120,
+        "whirlwind": 80,
+        "volcano": 60
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 60
+        },
+        {
+          "id": "towerSites",
+          "value": 3
+        },
+        {
+          "id": "postShareMax",
+          "value": 50
+        },
+        {
+          "id": "patrols",
+          "value": 2
+        },
+        {
+          "id": "settlementGuards",
+          "value": 2
+        },
+        {
+          "id": "firstAttackAfter",
+          "value": 43200
+        },
+        {
+          "id": "retreatAt",
+          "value": 50
+        },
+        {
+          "id": "minForceRatio",
+          "value": 150
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 80
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 20
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 50
+        },
+        {
+          "id": "retreatHealth",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "trickster",
+      "use": "both",
+      "doc": "Never where you expect it: feints, sabotage, raids and strikes from the air or the sea.",
+      "traits": {
+        "aggression": 55,
+        "caution": 45,
+        "cunning": 90,
+        "expansion": 45,
+        "faith": 40,
+        "magic": 60,
+        "patience": 60,
+        "cohesion": 25,
+        "vengefulness": 40,
+        "adaptability": 75
+      },
+      "goals": {
+        "Grow": 90,
+        "Harass": 160,
+        "Attack": 90,
+        "TerrainWar": 110
+      },
+      "tactics": [
+        "feint",
+        "raid",
+        "spy-sabotage",
+        "terrain-sabotage",
+        "decoy",
+        "shaman-hunt",
+        "balloon-drop",
+        "hypno-strike",
+        "wood-starve"
+      ],
+      "spells": {
+        "hypnotism": 200,
+        "invisibility": 200,
+        "ghost-army": 200,
+        "insect-plague": 150,
+        "swamp": 150,
+        "erosion": 130,
+        "firestorm": 60,
+        "volcano": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 55
+        },
+        {
+          "id": "bandSizeMax",
+          "value": 10
+        },
+        {
+          "id": "housedSoldiers",
+          "value": 2
+        },
+        {
+          "id": "whenAttacked",
+          "value": 2
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 15
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 75
+        },
+        {
+          "id": "otherWays",
+          "value": 50
+        },
+        {
+          "id": "otherWaysPeople",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "zealot",
+      "use": "both",
+      "doc": "Converts rather than kills: preachers, worship and a growing flock.",
+      "traits": {
+        "aggression": 45,
+        "caution": 50,
+        "cunning": 45,
+        "expansion": 60,
+        "faith": 95,
+        "magic": 55,
+        "patience": 60,
+        "cohesion": 60,
+        "vengefulness": 40,
+        "adaptability": 45
+      },
+      "goals": {
+        "Grow": 120,
+        "Attack": 70,
+        "Convert": 170
+      },
+      "tactics": [
+        "convert-race",
+        "preacher-infiltration",
+        "preacher-wall",
+        "hypno-strike",
+        "combined-assault"
+      ],
+      "spells": {
+        "angel-of-death": 300,
+        "hypnotism": 200,
+        "lightning": 150,
+        "insect-plague": 60,
+        "swamp": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 50
+        },
+        {
+          "id": "preachersDefend",
+          "value": 4
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 90
+        },
+        {
+          "id": "lastStand",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 100
+        },
+        {
+          "id": "retreatHealth",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "archmage",
+      "use": "both",
+      "doc": "Spells first: a small army that cleans up after its shaman.",
+      "traits": {
+        "aggression": 50,
+        "caution": 60,
+        "cunning": 55,
+        "expansion": 40,
+        "faith": 50,
+        "magic": 95,
+        "patience": 70,
+        "cohesion": 45,
+        "vengefulness": 50,
+        "adaptability": 55
+      },
+      "goals": {
+        "Tech": 150,
+        "TerrainWar": 110
+      },
+      "tactics": [
+        "siege-magic",
+        "combined-assault",
+        "angel-release",
+        "hypno-strike",
+        "tower-breaker",
+        "shaman-hunt"
+      ],
+      "spells": {
+        "volcano": 300,
+        "firestorm": 150,
+        "angel-of-death": 150,
+        "earthquake": 130,
+        "lightning": 120,
+        "ghost-army": 60
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 25
+        },
+        {
+          "id": "maxAttackSpells",
+          "value": 3
+        },
+        {
+          "id": "reserveCharges",
+          "value": 2
+        },
+        {
+          "id": "shamanJoins",
+          "value": 1
+        },
+        {
+          "id": "whenAttacked",
+          "value": 1
+        },
+        {
+          "id": "spellSaving",
+          "value": 34560
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 15
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "expansionist",
+      "use": "both",
+      "doc": "Economy and territory: wins by numbers.",
+      "traits": {
+        "aggression": 40,
+        "caution": 50,
+        "cunning": 40,
+        "expansion": 95,
+        "faith": 55,
+        "magic": 45,
+        "patience": 70,
+        "cohesion": 65,
+        "vengefulness": 40,
+        "adaptability": 50
+      },
+      "goals": {
+        "Grow": 150,
+        "Expand": 170,
+        "Attack": 70
+      },
+      "tactics": [
+        "boom",
+        "convert-race",
+        "bridgehead",
+        "forward-tower",
+        "assault"
+      ],
+      "spells": {
+        "angel-of-death": 120,
+        "whirlwind": 120,
+        "swamp": 60,
+        "erosion": 50,
+        "earthquake": 60,
+        "volcano": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 20
+        },
+        {
+          "id": "maxHuts",
+          "value": 90
+        },
+        {
+          "id": "outpostsAtOnce",
+          "value": 2
+        },
+        {
+          "id": "bridges",
+          "value": 80
+        },
+        {
+          "id": "waveGrowth",
+          "value": 30
+        },
+        {
+          "id": "firstAttackAfter",
+          "value": 57600
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 70
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 20
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 55
+        },
+        {
+          "id": "otherWays",
+          "value": 50
+        },
+        {
+          "id": "otherWaysPeople",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "opportunist",
+      "use": "both",
+      "doc": "Hits whoever is weakest right now, and changes its mind fast.",
+      "traits": {
+        "aggression": 60,
+        "caution": 45,
+        "cunning": 60,
+        "expansion": 55,
+        "faith": 40,
+        "magic": 45,
+        "patience": 40,
+        "cohesion": 50,
+        "vengefulness": 30,
+        "adaptability": 90
+      },
+      "goals": {
+        "Harass": 120,
+        "Attack": 120
+      },
+      "tactics": [
+        "raid",
+        "brave-rush",
+        "wood-starve",
+        "counter-attack",
+        "assault"
+      ],
+      "spells": {
+        "lightning": 130,
+        "hypnotism": 130,
+        "whirlwind": 130,
+        "volcano": 60
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 40
+        },
+        {
+          "id": "whenAttacked",
+          "value": 2
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 40
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 25
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 85
+        },
+        {
+          "id": "otherWays",
+          "value": 50
+        },
+        {
+          "id": "otherWaysPeople",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "avenger",
+      "use": "both",
+      "doc": "Calm until hurt; then relentless against that tribe.",
+      "traits": {
+        "aggression": 35,
+        "caution": 60,
+        "cunning": 45,
+        "expansion": 50,
+        "faith": 40,
+        "magic": 50,
+        "patience": 65,
+        "cohesion": 60,
+        "vengefulness": 95,
+        "adaptability": 50
+      },
+      "goals": {
+        "Grow": 110,
+        "Defend": 120,
+        "Attack": 60
+      },
+      "tactics": [
+        "turtle",
+        "assault",
+        "tower-breaker",
+        "raid",
+        "counter-attack",
+        "shaman-hunt"
+      ],
+      "spells": {
+        "lightning": 200,
+        "firestorm": 150,
+        "earthquake": 130,
+        "hypnotism": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 50
+        },
+        {
+          "id": "towerSites",
+          "value": 2
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 250
+        },
+        {
+          "id": "grudgeDecay",
+          "value": 0
+        },
+        {
+          "id": "lastStand",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "raider",
+      "use": "both",
+      "doc": "A warband more than a nation: small base, fast bands, always moving.",
+      "traits": {
+        "aggression": 75,
+        "caution": 30,
+        "cunning": 60,
+        "expansion": 20,
+        "faith": 30,
+        "magic": 40,
+        "patience": 30,
+        "cohesion": 30,
+        "vengefulness": 50,
+        "adaptability": 60
+      },
+      "goals": {
+        "Grow": 60,
+        "Expand": 20,
+        "Harass": 170
+      },
+      "tactics": [
+        "raid",
+        "brave-rush",
+        "wood-starve",
+        "balloon-drop",
+        "amphibious-landing",
+        "feint"
+      ],
+      "spells": {
+        "insect-plague": 180,
+        "whirlwind": 160,
+        "blast": 130,
+        "firestorm": 70,
+        "angel-of-death": 40,
+        "volcano": 30
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 60
+        },
+        {
+          "id": "maxHuts",
+          "value": 8
+        },
+        {
+          "id": "bandSizeMin",
+          "value": 3
+        },
+        {
+          "id": "bandSizeMax",
+          "value": 8
+        },
+        {
+          "id": "maxAttacks",
+          "value": 3
+        },
+        {
+          "id": "retreatAt",
+          "value": 50
+        },
+        {
+          "id": "whenAttacked",
+          "value": 2
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 80
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 15
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        },
+        {
+          "id": "victorySite",
+          "value": 65
+        },
+        {
+          "id": "modeBoat",
+          "value": 80
+        },
+        {
+          "id": "modeBalloon",
+          "value": 60
+        },
+        {
+          "id": "otherWays",
+          "value": 50
+        },
+        {
+          "id": "otherWaysPeople",
+          "value": 60
+        }
+      ]
+    },
+    {
+      "id": "shaper",
+      "use": "both",
+      "doc": "Uses the land itself as its weapon and its wall.",
+      "traits": {
+        "aggression": 50,
+        "caution": 55,
+        "cunning": 65,
+        "expansion": 60,
+        "faith": 40,
+        "magic": 85,
+        "patience": 70,
+        "cohesion": 50,
+        "vengefulness": 40,
+        "adaptability": 55
+      },
+      "goals": {
+        "Tech": 110,
+        "Attack": 90,
+        "TerrainWar": 180
+      },
+      "tactics": [
+        "terrain-sabotage",
+        "island-cut",
+        "bridgehead",
+        "siege-magic",
+        "tower-breaker"
+      ],
+      "spells": {
+        "earthquake": 200,
+        "erosion": 200,
+        "volcano": 160,
+        "swamp": 150,
+        "firestorm": 70,
+        "lightning": 60,
+        "insect-plague": 60
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 40
+        },
+        {
+          "id": "maxTerrainPlans",
+          "value": 2
+        },
+        {
+          "id": "bridges",
+          "value": 80
+        },
+        {
+          "id": "cuts",
+          "value": 80
+        },
+        {
+          "id": "swamps",
+          "value": 80
+        },
+        {
+          "id": "whenAttacked",
+          "value": 1
+        },
+        {
+          "id": "spellSaving",
+          "value": 23040
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 15
+        },
+        {
+          "id": "surrender",
+          "value": 1
+        },
+        {
+          "id": "giveUpPeople",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "passive",
+      "use": "campaign",
+      "doc": "Grows and defends; never starts an attack unless a script says so.",
+      "traits": {
+        "aggression": 0,
+        "caution": 70,
+        "cunning": 30,
+        "expansion": 60,
+        "faith": 50,
+        "magic": 40,
+        "patience": 80,
+        "cohesion": 50,
+        "vengefulness": 20,
+        "adaptability": 30
+      },
+      "goals": {
+        "Grow": 150,
+        "Defend": 130,
+        "Harass": 0,
+        "Attack": 0
+      },
+      "tactics": [
+        "turtle",
+        "hut-ambush",
+        "preacher-wall"
+      ],
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 30
+        },
+        {
+          "id": "maxAttacks",
+          "value": 0
+        },
+        {
+          "id": "towerSites",
+          "value": 2
+        },
+        {
+          "id": "whenAttacked",
+          "value": 1
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 0
+        },
+        {
+          "id": "victorySite",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "id": "sleeper",
+      "use": "campaign",
+      "doc": "Dormant: grows quietly and ignores the world until something wakes it, then becomes another character.",
+      "traits": {
+        "aggression": 10,
+        "caution": 60,
+        "cunning": 40,
+        "expansion": 50,
+        "faith": 40,
+        "magic": 40,
+        "patience": 90,
+        "cohesion": 50,
+        "vengefulness": 70,
+        "adaptability": 40
+      },
+      "goals": {
+        "Grow": 150,
+        "Defend": 120,
+        "Attack": 0
+      },
+      "tactics": [
+        "turtle",
+        "hut-ambush"
+      ],
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 30
+        },
+        {
+          "id": "maxAttacks",
+          "value": 0
+        },
+        {
+          "id": "scouts",
+          "value": 0
+        },
+        {
+          "id": "victorySite",
+          "value": 20
+        }
+      ],
+      "awakening": {
+        "when": [
+          "Attacked",
+          "Approached"
+        ],
+        "becomes": "avenger"
+      }
+    },
+    {
+      "id": "ally",
+      "use": "campaign",
+      "doc": "Serves a partner tribe (usually the player): guards its base, joins its attacks, sends help.",
+      "traits": {
+        "aggression": 50,
+        "caution": 55,
+        "cunning": 35,
+        "expansion": 50,
+        "faith": 50,
+        "magic": 50,
+        "patience": 60,
+        "cohesion": 60,
+        "vengefulness": 60,
+        "adaptability": 50
+      },
+      "goals": {
+        "Defend": 130,
+        "Attack": 110
+      },
+      "tactics": [
+        "counter-attack",
+        "assault",
+        "combined-assault",
+        "bait-ambush",
+        "preacher-wall"
+      ],
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 40
+        },
+        {
+          "id": "giveUpBelow",
+          "value": 10
+        }
+      ]
+    },
+    {
+      "id": "warlord",
+      "use": "campaign",
+      "doc": "The campaign boss: a strong base and waves that grow on a schedule until a final assault.",
+      "traits": {
+        "aggression": 80,
+        "caution": 50,
+        "cunning": 50,
+        "expansion": 60,
+        "faith": 40,
+        "magic": 60,
+        "patience": 60,
+        "cohesion": 85,
+        "vengefulness": 70,
+        "adaptability": 40
+      },
+      "goals": {
+        "Grow": 110,
+        "Defend": 110,
+        "Attack": 160
+      },
+      "tactics": [
+        "assault",
+        "combined-assault",
+        "siege-magic",
+        "tower-breaker",
+        "angel-release",
+        "amphibious-landing",
+        "last-stand"
+      ],
+      "spells": {
+        "bloodlust": 200,
+        "shield": 150,
+        "whirlwind": 140,
+        "firestorm": 140
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 50
+        },
+        {
+          "id": "intervalShrink",
+          "value": 10
+        },
+        {
+          "id": "waveGrowth",
+          "value": 20
+        },
+        {
+          "id": "maxWaveSize",
+          "value": 60
+        },
+        {
+          "id": "towerSites",
+          "value": 3
+        },
+        {
+          "id": "lastStand",
+          "value": 1
+        },
+        {
+          "id": "victorySite",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "id": "bastion",
+      "use": "campaign",
+      "doc": "Holds a stronghold and nothing else: never expands, never attacks, defends to the last.",
+      "traits": {
+        "aggression": 10,
+        "caution": 95,
+        "cunning": 40,
+        "expansion": 0,
+        "faith": 50,
+        "magic": 60,
+        "patience": 95,
+        "cohesion": 70,
+        "vengefulness": 40,
+        "adaptability": 40
+      },
+      "goals": {
+        "Expand": 0,
+        "Defend": 200,
+        "Attack": 0,
+        "Turtle": 180
+      },
+      "tactics": [
+        "turtle",
+        "preacher-wall",
+        "hut-ambush",
+        "bait-ambush"
+      ],
+      "spells": {
+        "swamp": 200,
+        "shield": 150,
+        "insect-plague": 150,
+        "lightning": 130
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 50
+        },
+        {
+          "id": "maxAttacks",
+          "value": 0
+        },
+        {
+          "id": "towerSites",
+          "value": 4
+        },
+        {
+          "id": "postShareMax",
+          "value": 70
+        },
+        {
+          "id": "reserveCharges",
+          "value": 3
+        },
+        {
+          "id": "whenAttacked",
+          "value": 1
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 0
+        },
+        {
+          "id": "lastStand",
+          "value": 1
+        },
+        {
+          "id": "victorySite",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "nemesis",
+      "use": "campaign",
+      "doc": "A personal rival: watches one tribe (usually the player), copies what works against it and hunts its shaman.",
+      "traits": {
+        "aggression": 70,
+        "caution": 45,
+        "cunning": 75,
+        "expansion": 50,
+        "faith": 40,
+        "magic": 65,
+        "patience": 55,
+        "cohesion": 50,
+        "vengefulness": 90,
+        "adaptability": 100
+      },
+      "goals": {
+        "Defend": 90,
+        "Harass": 130,
+        "Attack": 140
+      },
+      "tactics": [
+        "shaman-hunt",
+        "hypno-strike",
+        "feint",
+        "raid",
+        "combined-assault",
+        "counter-attack"
+      ],
+      "spells": {
+        "lightning": 160,
+        "angel-of-death": 140,
+        "firestorm": 130
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 45
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 150
+        },
+        {
+          "id": "grudgeDecay",
+          "value": 0
+        },
+        {
+          "id": "victorySite",
+          "value": 85
+        },
+        {
+          "id": "otherWays",
+          "value": 50
+        },
+        {
+          "id": "otherWaysPeople",
+          "value": 100
+        }
+      ]
+    },
+    {
+      "id": "remnant",
+      "use": "campaign",
+      "doc": "The last of a broken tribe: hides, avoids fights and rebuilds from almost nothing.",
+      "traits": {
+        "aggression": 5,
+        "caution": 95,
+        "cunning": 60,
+        "expansion": 40,
+        "faith": 70,
+        "magic": 40,
+        "patience": 90,
+        "cohesion": 30,
+        "vengefulness": 50,
+        "adaptability": 60
+      },
+      "goals": {
+        "Grow": 170,
+        "Attack": 0,
+        "Convert": 140
+      },
+      "tactics": [
+        "convert-race",
+        "boom",
+        "hut-ambush"
+      ],
+      "spells": {
+        "ghost-army": 150,
+        "hypnotism": 150,
+        "invisibility": 150
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 10
+        },
+        {
+          "id": "maxAttacks",
+          "value": 0
+        },
+        {
+          "id": "whenAttacked",
+          "value": 3
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 0
+        },
+        {
+          "id": "victorySite",
+          "value": 20
+        }
+      ]
+    },
+    {
+      "id": "tutor",
+      "use": "campaign",
+      "doc": "A teaching opponent for the first levels: shows its attacks coming, uses only what the level teaches, never snowballs.",
+      "traits": {
+        "aggression": 50,
+        "caution": 50,
+        "cunning": 10,
+        "expansion": 40,
+        "faith": 40,
+        "magic": 30,
+        "patience": 70,
+        "cohesion": 60,
+        "vengefulness": 0,
+        "adaptability": 0
+      },
+      "goals": {
+        "Grow": 120,
+        "Defend": 90,
+        "Attack": 90
+      },
+      "tactics": [
+        "assault",
+        "brave-rush",
+        "raid",
+        "turtle"
+      ],
+      "spells": {
+        "blast": 150,
+        "firestorm": 50,
+        "angel-of-death": 50,
+        "volcano": 50
+      },
+      "set": [
+        {
+          "id": "soldierShare",
+          "value": 25
+        },
+        {
+          "id": "telegraphTime",
+          "value": 960
+        },
+        {
+          "id": "maxTerrainPlans",
+          "value": 0
+        },
+        {
+          "id": "buffUse",
+          "value": 0
+        },
+        {
+          "id": "maxWaveRatio",
+          "value": 80
+        },
+        {
+          "id": "whenAttacked",
+          "value": 1
+        },
+        {
+          "id": "grudgeGrowth",
+          "value": 0
+        },
+        {
+          "id": "victorySite",
+          "value": 40
+        }
+      ]
+    }
+  ]
+}

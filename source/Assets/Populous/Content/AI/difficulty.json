@@ -1,0 +1,1319 @@
+{
+  "format": "populous.ai.skill",
+  "version": 1,
+  "curves": [
+    {
+      "id": "reactionDelay",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 288
+        },
+        {
+          "skill": 64,
+          "value": 192
+        },
+        {
+          "skill": 128,
+          "value": 120
+        },
+        {
+          "skill": 192,
+          "value": 48
+        },
+        {
+          "skill": 255,
+          "value": 0
+        }
+      ],
+      "doc": "Time between a threat appearing and the AI noticing it."
+    },
+    {
+      "id": "memoryTicks",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 2880
+        },
+        {
+          "skill": 64,
+          "value": 5760
+        },
+        {
+          "skill": 128,
+          "value": 8640
+        },
+        {
+          "skill": 192,
+          "value": 11520
+        },
+        {
+          "skill": 255,
+          "value": 17280
+        }
+      ],
+      "doc": "How long an enemy entity seen under fog is remembered."
+    },
+    {
+      "id": "valuationNoise",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 40
+        },
+        {
+          "skill": 64,
+          "value": 25
+        },
+        {
+          "skill": 128,
+          "value": 15
+        },
+        {
+          "skill": 192,
+          "value": 6
+        },
+        {
+          "skill": 255,
+          "value": 0
+        }
+      ],
+      "doc": "Error on its estimates of enemy power, value and charges (seeded, deterministic)."
+    },
+    {
+      "id": "thinkMultiplier",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 350
+        },
+        {
+          "skill": 64,
+          "value": 250
+        },
+        {
+          "skill": 128,
+          "value": 175
+        },
+        {
+          "skill": 192,
+          "value": 118
+        },
+        {
+          "skill": 255,
+          "value": 75
+        }
+      ],
+      "doc": "Scales the period of the strategist and every manager."
+    },
+    {
+      "id": "maxTasks",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 6
+        },
+        {
+          "skill": 32,
+          "value": 7
+        },
+        {
+          "skill": 64,
+          "value": 9
+        },
+        {
+          "skill": 128,
+          "value": 14
+        },
+        {
+          "skill": 192,
+          "value": 21
+        },
+        {
+          "skill": 224,
+          "value": 26
+        },
+        {
+          "skill": 255,
+          "value": 32
+        }
+      ],
+      "doc": "Tasks running at once (building, gathering, fighting, casting...)."
+    },
+    {
+      "id": "maxAttacks",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 50
+        },
+        {
+          "skill": 64,
+          "value": 50
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 150
+        }
+      ],
+      "doc": "Waves at once, as a share of the character value."
+    },
+    {
+      "id": "maxDefences",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 50
+        },
+        {
+          "skill": 64,
+          "value": 100
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 150
+        },
+        {
+          "skill": 255,
+          "value": 200
+        }
+      ],
+      "doc": "Threats answered at once, as a share of the character value."
+    },
+    {
+      "id": "maxTrainAtOnce",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 25
+        },
+        {
+          "skill": 64,
+          "value": 45
+        },
+        {
+          "skill": 128,
+          "value": 70
+        },
+        {
+          "skill": 192,
+          "value": 110
+        },
+        {
+          "skill": 255,
+          "value": 150
+        }
+      ],
+      "doc": "Units in training at once, as a share of the character value."
+    },
+    {
+      "id": "maxSitesAtOnce",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 10
+        },
+        {
+          "skill": 32,
+          "value": 20
+        },
+        {
+          "skill": 64,
+          "value": 30
+        },
+        {
+          "skill": 128,
+          "value": 75
+        },
+        {
+          "skill": 192,
+          "value": 120
+        },
+        {
+          "skill": 224,
+          "value": 143
+        },
+        {
+          "skill": 255,
+          "value": 167
+        }
+      ],
+      "doc": "Open building plans at once, as a share of the character value."
+    },
+    {
+      "id": "idleTolerance",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 2400
+        },
+        {
+          "skill": 64,
+          "value": 1680
+        },
+        {
+          "skill": 128,
+          "value": 960
+        },
+        {
+          "skill": 192,
+          "value": 420
+        },
+        {
+          "skill": 255,
+          "value": 144
+        }
+      ],
+      "doc": "How long a brave may stay idle before Economy gives it work."
+    },
+    {
+      "id": "minValue",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 60
+        },
+        {
+          "skill": 64,
+          "value": 70
+        },
+        {
+          "skill": 128,
+          "value": 80
+        },
+        {
+          "skill": 192,
+          "value": 80
+        },
+        {
+          "skill": 255,
+          "value": 80
+        }
+      ],
+      "doc": "Lowest value per mana a cast must give (100 = break even)."
+    },
+    {
+      "id": "minForceRatio",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 60
+        },
+        {
+          "skill": 64,
+          "value": 80
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 105
+        },
+        {
+          "skill": 255,
+          "value": 110
+        }
+      ],
+      "doc": "Own power needed to launch a wave, as a share of the character value."
+    },
+    {
+      "id": "chargePlanning",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 35
+        },
+        {
+          "skill": 128,
+          "value": 70
+        },
+        {
+          "skill": 192,
+          "value": 90
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Quality of the charge plan."
+    },
+    {
+      "id": "retreatDiscipline",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 20
+        },
+        {
+          "skill": 64,
+          "value": 45
+        },
+        {
+          "skill": 128,
+          "value": 70
+        },
+        {
+          "skill": 192,
+          "value": 91
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Chance per check that a squad that should retreat does."
+    },
+    {
+      "id": "microQuality",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 10
+        },
+        {
+          "skill": 64,
+          "value": 30
+        },
+        {
+          "skill": 128,
+          "value": 55
+        },
+        {
+          "skill": 192,
+          "value": 84
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Chance per turn to apply the best micro rule instead of the plain one."
+    },
+    {
+      "id": "focusFire",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 1
+        },
+        {
+          "skill": 64,
+          "value": 2
+        },
+        {
+          "skill": 128,
+          "value": 3
+        },
+        {
+          "skill": 192,
+          "value": 3
+        },
+        {
+          "skill": 255,
+          "value": 4
+        }
+      ],
+      "doc": "Members that may share one valuable target."
+    },
+    {
+      "id": "castDelay",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 960
+        },
+        {
+          "skill": 64,
+          "value": 600
+        },
+        {
+          "skill": 128,
+          "value": 300
+        },
+        {
+          "skill": 192,
+          "value": 72
+        },
+        {
+          "skill": 255,
+          "value": 48
+        }
+      ],
+      "doc": "Minimum time between two casts."
+    },
+    {
+      "id": "armageddonWinChance",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 50
+        },
+        {
+          "skill": 64,
+          "value": 60
+        },
+        {
+          "skill": 128,
+          "value": 70
+        },
+        {
+          "skill": 192,
+          "value": 75
+        },
+        {
+          "skill": 255,
+          "value": 80
+        }
+      ],
+      "doc": "Least forecast chance to win to cast Armageddon: a weak AI gambles sooner."
+    },
+    {
+      "id": "routePlanning",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 1
+        },
+        {
+          "skill": 128,
+          "value": 2
+        },
+        {
+          "skill": 192,
+          "value": 3
+        },
+        {
+          "skill": 255,
+          "value": 3
+        }
+      ],
+      "doc": "Route modes the AI plans on its own: 0 on foot and with vehicles it already has; 1 also builds vehicles for a route; 2 also land bridges; 3 also erosion passes and avoiding third tribes."
+    },
+    {
+      "id": "maxTerrainPlans",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 1
+        },
+        {
+          "skill": 128,
+          "value": 1
+        },
+        {
+          "skill": 192,
+          "value": 2
+        },
+        {
+          "skill": 255,
+          "value": 2
+        }
+      ],
+      "doc": "Terrain plans of its own at once (bridges, cuts, swamps, flatten)."
+    },
+    {
+      "id": "buffUse",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 25
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 110
+        }
+      ],
+      "doc": "Weight of pre-attack buffs (invisibility, shield, bloodlust), as a share of buffs."
+    },
+    {
+      "id": "maxAttackSpells",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 25
+        },
+        {
+          "skill": 64,
+          "value": 50
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 200
+        },
+        {
+          "skill": 255,
+          "value": 200
+        }
+      ],
+      "doc": "Spells planned per wave, as a share of the character value."
+    },
+    {
+      "id": "openingPlanning",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 50
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Chance to use the opening that fits the map instead of the generic one."
+    },
+    {
+      "id": "economyPlanning",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 30
+        },
+        {
+          "skill": 128,
+          "value": 60
+        },
+        {
+          "skill": 192,
+          "value": 88
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Quality of hut occupancy, worship and conversion choices."
+    },
+    {
+      "id": "woodPlanning",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 30
+        },
+        {
+          "skill": 128,
+          "value": 60
+        },
+        {
+          "skill": 192,
+          "value": 88
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Quality of the wood forecast and the tree choice."
+    },
+    {
+      "id": "braveUse",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 200
+        },
+        {
+          "skill": 64,
+          "value": 150
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 80
+        },
+        {
+          "skill": 255,
+          "value": 70
+        }
+      ],
+      "doc": "Multiplier on the brave share the AI picks for its waves (not applied when braveShare is fixed)."
+    },
+    {
+      "id": "mistakeChance",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 35
+        },
+        {
+          "skill": 64,
+          "value": 25
+        },
+        {
+          "skill": 128,
+          "value": 15
+        },
+        {
+          "skill": 192,
+          "value": 6
+        },
+        {
+          "skill": 255,
+          "value": 0
+        }
+      ],
+      "doc": "Chance that a scored choice takes the second best (at least 70 % of the best); 0 at the top skill."
+    },
+    {
+      "id": "maxTactics",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 1
+        },
+        {
+          "skill": 64,
+          "value": 1
+        },
+        {
+          "skill": 128,
+          "value": 2
+        },
+        {
+          "skill": 192,
+          "value": 2
+        },
+        {
+          "skill": 255,
+          "value": 3
+        }
+      ],
+      "doc": "Tactics running at once."
+    },
+    {
+      "id": "tacticTier",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 1
+        },
+        {
+          "skill": 64,
+          "value": 2
+        },
+        {
+          "skill": 128,
+          "value": 3
+        },
+        {
+          "skill": 192,
+          "value": 4
+        },
+        {
+          "skill": 255,
+          "value": 4
+        }
+      ],
+      "doc": "Highest tactic tier the AI may choose on its own."
+    },
+    {
+      "id": "adaptRate",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 50
+        },
+        {
+          "skill": 128,
+          "value": 100
+        },
+        {
+          "skill": 192,
+          "value": 125
+        },
+        {
+          "skill": 255,
+          "value": 150
+        }
+      ],
+      "doc": "How fast tactic weights move after a result, as a share of adaptability."
+    },
+    {
+      "id": "aiTurnTicks",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 10
+        },
+        {
+          "skill": 64,
+          "value": 8
+        },
+        {
+          "skill": 128,
+          "value": 6
+        },
+        {
+          "skill": 192,
+          "value": 5
+        },
+        {
+          "skill": 255,
+          "value": 4
+        }
+      ],
+      "doc": "Ticks between two AI turns: every task advances once a turn, so a slow AI does everything later."
+    },
+    {
+      "id": "trainingAfterHuts",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 230
+        },
+        {
+          "skill": 64,
+          "value": 180
+        },
+        {
+          "skill": 128,
+          "value": 140
+        },
+        {
+          "skill": 192,
+          "value": 110
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Huts before the first training building, as a share of the character value (a beginner trains late)."
+    },
+    {
+      "id": "finishPeople",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 0
+        },
+        {
+          "skill": 128,
+          "value": 60
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "A beaten tribe is finished at once, as a share of the character value (a beginner lets it recover)."
+    },
+    {
+      "id": "firstAttackAfter",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 230
+        },
+        {
+          "skill": 64,
+          "value": 180
+        },
+        {
+          "skill": 128,
+          "value": 140
+        },
+        {
+          "skill": 192,
+          "value": 110
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Time before the first attack, as a share of the character value."
+    },
+    {
+      "id": "waveInterval",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 200
+        },
+        {
+          "skill": 64,
+          "value": 165
+        },
+        {
+          "skill": 128,
+          "value": 135
+        },
+        {
+          "skill": 192,
+          "value": 110
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Time between waves, as a share of the character value."
+    },
+    {
+      "id": "spellSaving",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 63,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 40
+        },
+        {
+          "skill": 128,
+          "value": 70
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Magic style: a novice never saves for big spells; from 64 a share of the character's saving time, all of it from 192."
+    },
+    {
+      "id": "aimPatience",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 0
+        },
+        {
+          "skill": 128,
+          "value": 80
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "A novice throws a big spell at whatever is near; an expert waits for a good place."
+    },
+    {
+      "id": "aimSpread",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 0
+        },
+        {
+          "skill": 128,
+          "value": 75
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "A novice aims a wave's big spell at its target; an expert at the best place round it."
+    },
+    {
+      "id": "heldOpenerFloor",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 63,
+          "value": 0
+        },
+        {
+          "skill": 64,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "A novice keeps big spells for waves; from 64 a held one is cast where it does most."
+    },
+    {
+      "id": "maxHuts",
+      "kind": "scale",
+      "points": [
+        {
+          "skill": 0,
+          "value": 15
+        },
+        {
+          "skill": 32,
+          "value": 22
+        },
+        {
+          "skill": 64,
+          "value": 35
+        },
+        {
+          "skill": 128,
+          "value": 67
+        },
+        {
+          "skill": 192,
+          "value": 100
+        },
+        {
+          "skill": 255,
+          "value": 100
+        }
+      ],
+      "doc": "Hut ceiling as a share of the character's: a novice builds few huts, so its population and land stay small."
+    },
+    {
+      "id": "buildersPerSite",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 2
+        },
+        {
+          "skill": 32,
+          "value": 3
+        },
+        {
+          "skill": 63,
+          "value": 3
+        },
+        {
+          "skill": 64,
+          "value": 0
+        },
+        {
+          "skill": 255,
+          "value": 0
+        }
+      ],
+      "doc": "Braves per building plan: a novice sends 2-3, from skill 64 the automatic count (0 = half the building's maxBuilders)."
+    },
+    {
+      "id": "keepPerTree",
+      "kind": "value",
+      "points": [
+        {
+          "skill": 0,
+          "value": 0
+        },
+        {
+          "skill": 95,
+          "value": 0
+        },
+        {
+          "skill": 96,
+          "value": 1
+        },
+        {
+          "skill": 255,
+          "value": 1
+        }
+      ],
+      "doc": "Wood left on every tree: a novice fells whole trees (they come back only after minutes), from skill 96 it leaves 1 so they regrow (measured 2026-12-20: 2 or 3 gain nothing)."
+    }
+  ],
+  "expert": {
+    "fromSkill": 255,
+    "set": [
+      {
+        "id": "soldierShare",
+        "value": 43
+      },
+      {
+        "id": "calmSoldierShare",
+        "value": 11
+      },
+      {
+        "id": "calmTrainingHuts",
+        "value": 22
+      },
+      {
+        "id": "trainingAfterHuts",
+        "value": 3
+      },
+      {
+        "id": "maxSitesAtOnce",
+        "value": 20
+      },
+      {
+        "id": "hutMargin",
+        "value": 2
+      },
+      {
+        "id": "housingShare",
+        "value": 60
+      },
+      {
+        "id": "minBraves",
+        "value": 14
+      },
+      {
+        "id": "maxTrainAtOnce",
+        "value": 10
+      },
+      {
+        "id": "convertRadius",
+        "value": 39
+      },
+      {
+        "id": "convertNeedRadius",
+        "value": 56
+      },
+      {
+        "id": "convertEarly",
+        "value": 29358
+      },
+      {
+        "id": "worshipRisk",
+        "value": 10
+      },
+      {
+        "id": "maxAttacks",
+        "value": 4
+      },
+      {
+        "id": "bandSizeMin",
+        "value": 12
+      },
+      {
+        "id": "bandSizeMax",
+        "value": 26
+      },
+      {
+        "id": "waveInterval",
+        "value": 12858
+      },
+      {
+        "id": "firstAttackAfter",
+        "value": 11520
+      },
+      {
+        "id": "minForceRatio",
+        "value": 50
+      },
+      {
+        "id": "pressRatio",
+        "value": 150
+      },
+      {
+        "id": "retreatAt",
+        "value": 70
+      },
+      {
+        "id": "retreatBalance",
+        "value": 93
+      },
+      {
+        "id": "braveUse",
+        "value": 70
+      },
+      {
+        "id": "maxDefences",
+        "value": 4
+      },
+      {
+        "id": "towerSites",
+        "value": 2
+      },
+      {
+        "id": "maxAttackSpells",
+        "value": 4
+      },
+      {
+        "id": "openerMinPercent",
+        "value": 124
+      },
+      {
+        "id": "castDelay",
+        "value": 24
+      },
+      {
+        "id": "waveGrowth",
+        "value": 7
+      },
+      {
+        "id": "prepTimeout",
+        "value": 6589
+      },
+      {
+        "id": "pursuitCells",
+        "value": 13
+      },
+      {
+        "id": "maxTactics",
+        "value": 2
+      }
+    ]
+  },
+  "presets": [
+    {
+      "id": "lowest",
+      "skill": 0
+    },
+    {
+      "id": "very-easy",
+      "skill": 32
+    },
+    {
+      "id": "easy",
+      "skill": 64
+    },
+    {
+      "id": "normal",
+      "skill": 128
+    },
+    {
+      "id": "hard",
+      "skill": 192
+    },
+    {
+      "id": "very-hard",
+      "skill": 224
+    },
+    {
+      "id": "maximum",
+      "skill": 255
+    }
+  ]
+}

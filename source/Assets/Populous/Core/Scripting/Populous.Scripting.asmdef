@@ -1,0 +1,16 @@
+{
+  "name": "Populous.Scripting",
+  "rootNamespace": "Populous.Scripting",
+  "references": [
+    "Populous.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": true,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

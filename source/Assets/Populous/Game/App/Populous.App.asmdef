@@ -1,0 +1,33 @@
+{
+  "name": "Populous.App",
+  "rootNamespace": "Populous.App",
+  "references": [
+    "Populous.Core",
+    "Populous.Assets",
+    "Populous.Conversion",
+    "Populous.Data",
+    "Populous.Simulation",
+    "Populous.Spectator",
+    "BinJson2",
+    "Populous.Scripting",
+    "Populous.AI",
+    "Populous.Presentation",
+    "Populous.Audio",
+    "Populous.Input",
+    "Populous.UI",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Populous.DevConsole",
+    "QFSW.QC",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

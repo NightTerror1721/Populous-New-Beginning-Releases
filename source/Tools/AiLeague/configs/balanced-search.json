@@ -1,0 +1,147 @@
+{
+  "doc": "L3: tune the balanced character's set[] (uncurved competence params, Script layer) at skill 192 against the 10 skirmish characters @192; validated on held-out land maps.",
+  "minutes": 30,
+  "procs": 4,
+  "seeds": [
+    1303
+  ],
+  "reference": "zealot192",
+  "schedule": "vs-anchors",
+  "water_maps": [
+    "multiplayer-083",
+    "multiplayer-110-1v1",
+    "multiplayer-127-1v1"
+  ],
+  "maps": {
+    "train": [
+      "multiplayer-080",
+      "multiplayer-082",
+      "multiplayer-134",
+      "multiplayer-100-1v1"
+    ],
+    "validate": [
+      "multiplayer-112-1v1",
+      "multiplayer-128-1v1",
+      "multiplayer-131-1v1",
+      "multiplayer-133-1v1"
+    ]
+  },
+  "base": {
+    "character": "balanced",
+    "skill": 192
+  },
+  "anchors": [
+    {
+      "id": "aggressor192",
+      "character": "aggressor",
+      "skill": 192
+    },
+    {
+      "id": "guardian192",
+      "character": "guardian",
+      "skill": 192
+    },
+    {
+      "id": "trickster192",
+      "character": "trickster",
+      "skill": 192
+    },
+    {
+      "id": "zealot192",
+      "character": "zealot",
+      "skill": 192
+    },
+    {
+      "id": "archmage192",
+      "character": "archmage",
+      "skill": 192
+    },
+    {
+      "id": "expansionist192",
+      "character": "expansionist",
+      "skill": 192
+    },
+    {
+      "id": "opportunist192",
+      "character": "opportunist",
+      "skill": 192
+    },
+    {
+      "id": "avenger192",
+      "character": "avenger",
+      "skill": 192
+    },
+    {
+      "id": "raider192",
+      "character": "raider",
+      "skill": 192
+    },
+    {
+      "id": "shaper192",
+      "character": "shaper",
+      "skill": 192
+    }
+  ],
+  "evolve": {
+    "generations": 6,
+    "population": 8,
+    "elites": 3,
+    "sigma": 0.15,
+    "mutate_rate": 0.35,
+    "crossover": 0.3,
+    "promote_score": 0.55,
+    "seed": 3,
+    "genes": [
+      {
+        "id": "soldierShare",
+        "min": 10,
+        "max": 60
+      },
+      {
+        "id": "retreatAt",
+        "min": 20,
+        "max": 80
+      },
+      {
+        "id": "bandSizeMin",
+        "min": 3,
+        "max": 16
+      },
+      {
+        "id": "bandSizeMax",
+        "min": 8,
+        "max": 40
+      },
+      {
+        "id": "calmTrainingHuts",
+        "min": 4,
+        "max": 30
+      },
+      {
+        "id": "convertRadius",
+        "min": 12,
+        "max": 56
+      },
+      {
+        "id": "convertEarly",
+        "min": 0,
+        "max": 43200
+      },
+      {
+        "id": "minBraves",
+        "min": 2,
+        "max": 20
+      },
+      {
+        "id": "hutMargin",
+        "min": 0,
+        "max": 16
+      },
+      {
+        "id": "grudgeGrowth",
+        "min": 40,
+        "max": 200
+      }
+    ]
+  }
+}

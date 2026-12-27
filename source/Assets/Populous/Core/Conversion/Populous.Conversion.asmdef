@@ -1,0 +1,19 @@
+{
+  "name": "Populous.Conversion",
+  "rootNamespace": "Populous.Conversion",
+  "references": [
+    "Populous.Core",
+    "Populous.Data",
+    "Populous.Formats",
+    "BinJson2"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

@@ -1,0 +1,1746 @@
+{
+  "format": "populous.ai.parameters",
+  "version": 1,
+  "parameters": [
+    {
+      "id": "aiTurnTicks",
+      "type": "ticks",
+      "default": 4,
+      "min": 1,
+      "max": 48,
+      "doc": "Length of one AI turn (4 ticks = one original game turn). Tribe offset = tribe index mod this (skill curve: 0 = 10, 64 = 8, 128 = 6, 192 = 5, 255 = 4 ticks)."
+    },
+    {
+      "id": "thinkMultiplier",
+      "type": "percent",
+      "default": 100,
+      "min": 25,
+      "max": 400,
+      "doc": "Scales the period of the strategist and every manager (skill curve: 0 = 350, 64 = 250, 128 = 175, 192 = 118, 255 = 75)."
+    },
+    {
+      "id": "maxTasks",
+      "type": "integer",
+      "default": 20,
+      "min": 1,
+      "max": 64,
+      "doc": "Tasks running at once (skill curve: 0 = 6, 32 = 7, 64 = 9, 128 = 14, 192 = 21, 224 = 26, 255 = 32; at least 6 leaves 2 ordinary tasks)."
+    },
+    {
+      "id": "reservedEmergency",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "Task slots only Emergency work may take."
+    },
+    {
+      "id": "reservedTactic",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "Task slots only Tactic or Emergency work may take."
+    },
+    {
+      "id": "reorderDistance",
+      "type": "cells",
+      "default": 2,
+      "min": 0,
+      "max": 64,
+      "doc": "Target movement that makes a task give its order again."
+    },
+    {
+      "id": "retryTurns",
+      "type": "turns",
+      "default": 2,
+      "min": 1,
+      "max": 120,
+      "doc": "Wait after the first refused order; it doubles on each refusal (2, 4, 8 turns)."
+    },
+    {
+      "id": "maxRefusals",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 16,
+      "doc": "Refused orders after which a task fails with reason Refused."
+    },
+    {
+      "id": "taskTimeoutPercent",
+      "type": "percent",
+      "default": 100,
+      "min": 10,
+      "max": 1000,
+      "doc": "Scales the maximum life of every task kind (each handler gives its own)."
+    },
+    {
+      "id": "memoryTicks",
+      "type": "ticks",
+      "default": 8640,
+      "min": 0,
+      "max": 172800,
+      "doc": "Fog only: how long an enemy seen is remembered (skill curve: 0 = 1 min, 64 = 2, 128 = 3, 192 = 4, 255 = 6 min)."
+    },
+    {
+      "id": "sightCells",
+      "type": "cells",
+      "default": 8,
+      "min": 1,
+      "max": 32,
+      "doc": "Fog only: sight radius of every own person, building and vehicle until the fog of war has its own sight."
+    },
+    {
+      "id": "sightTurns",
+      "type": "turns",
+      "default": 8,
+      "min": 1,
+      "max": 64,
+      "doc": "Fog only: AI turns between two sight scans (memory refresh)."
+    },
+    {
+      "id": "seeThroughFog",
+      "type": "bool",
+      "default": 0,
+      "doc": "Cheat: the tribe knows enemies as if there were no fog."
+    },
+    {
+      "id": "capabilityTurns",
+      "type": "turns",
+      "default": 8,
+      "min": 1,
+      "max": 64,
+      "doc": "AI turns between two capability recounts (also at once after a reward, a finished or lost building, a charge or a cast)."
+    },
+    {
+      "id": "valueBrave",
+      "type": "integer",
+      "default": 10000,
+      "min": 0,
+      "max": 1000000,
+      "doc": "Value of one person (a brave) in mana equivalents (ME); everything made of people scales with it."
+    },
+    {
+      "id": "valueWood",
+      "type": "integer",
+      "default": 2000,
+      "min": 0,
+      "max": 1000000,
+      "doc": "Value of one unit of wood in ME (scarcity multipliers come with the wood module)."
+    },
+    {
+      "id": "lastOfKind",
+      "type": "percent",
+      "default": 300,
+      "min": 100,
+      "max": 1000,
+      "doc": "Multiplier on capabilityValue for the last finished building that trains or makes something."
+    },
+    {
+      "id": "capabilityValue",
+      "type": "integer",
+      "default": 40000,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Value in ME of being able to train a unit type or make a vehicle, lost with the last building that gives it."
+    },
+    {
+      "id": "shamanBase",
+      "type": "integer",
+      "default": 60000,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Base value of the shaman in ME before her share of the mana stock."
+    },
+    {
+      "id": "battleSharpness",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 4,
+      "doc": "k of the battle estimate P(win) = r^k / (1 + r^k): higher = more decisive power ratios."
+    },
+    {
+      "id": "valuationNoise",
+      "type": "percent",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "doc": "Error on the estimate of enemy power (seeded; skill curve: 0 = 40, 64 = 25, 128 = 15, 192 = 6, 255 = 0)."
+    },
+    {
+      "id": "valuationTurns",
+      "type": "turns",
+      "default": 8,
+      "min": 1,
+      "max": 64,
+      "doc": "AI turns between two recounts of the asset values and the tribe worth."
+    },
+    {
+      "id": "shamanSpellPower",
+      "type": "integer",
+      "default": 400,
+      "min": 0,
+      "max": 100000,
+      "doc": "Interim damage per second counted for a shaman with spells until the spells manager prices her casts (F15.9)."
+    },
+    {
+      "id": "watchCells",
+      "type": "cells",
+      "default": 12,
+      "min": 1,
+      "max": 64,
+      "doc": "Enemies this close to the own shaman are watched as threats (buildings: territoryCells + warnCells)."
+    },
+    {
+      "id": "territoryCells",
+      "type": "cells",
+      "default": 11,
+      "min": 1,
+      "max": 32,
+      "doc": "Territory: land within this distance of an own building (not a plan). An enemy person or building on it is an intruder the tribe defends against wherever the building is (the original: a disc of ~10 cells, 385 cells, round every building)."
+    },
+    {
+      "id": "warnCells",
+      "type": "cells",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "doc": "Warning ring past the territory (water too): enemies there are watched and met at the edge (soldiers wait at the nearest own building) before they come in."
+    },
+    {
+      "id": "threatMemoryTicks",
+      "type": "ticks",
+      "default": 480,
+      "min": 0,
+      "max": 172800,
+      "doc": "Fog only: a remembered enemy person makes a threat only if seen this recently (older sightings stay in the memory for other uses)."
+    },
+    {
+      "id": "intrusionSeverity",
+      "type": "integer",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "doc": "Least severity of a threat with enemy buildings (plans included) on the territory: soldiers go and wreck them."
+    },
+    {
+      "id": "reachCells",
+      "type": "cells",
+      "default": 10,
+      "min": 1,
+      "max": 64,
+      "doc": "Own assets within this distance of a threat are what it can hit (until routes and headings, F15.4)."
+    },
+    {
+      "id": "mergeRadius",
+      "type": "cells",
+      "default": 8,
+      "min": 1,
+      "max": 64,
+      "doc": "Enemies and events within this distance and of the same tribe join one threat."
+    },
+    {
+      "id": "decayPerTurn",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 100,
+      "doc": "Severity a threat loses per AI turn without enemies or events."
+    },
+    {
+      "id": "reactionDelay",
+      "type": "ticks",
+      "default": 48,
+      "min": 0,
+      "max": 480,
+      "doc": "Ticks between a threat appearing and the AI noticing it (skill curve: 0 = 6 s, 64 = 4 s, 128 = 2.5 s, 192 = 1 s, 255 = 0 s)."
+    },
+    {
+      "id": "severityRef",
+      "type": "percent",
+      "default": 25,
+      "min": 1,
+      "max": 100,
+      "doc": "Share of the tribe worth whose expected loss means severity 100."
+    },
+    {
+      "id": "urgencyFalloff",
+      "type": "integer",
+      "default": 5,
+      "min": 0,
+      "max": 100,
+      "doc": "How fast urgency drops with the time to impact (seconds)."
+    },
+    {
+      "id": "analysisCellsPerTick",
+      "type": "integer",
+      "default": 2048,
+      "min": 64,
+      "max": 65536,
+      "doc": "Map cells the shared map analysis reads per tick (sliced job; match-wide, the default layer only)."
+    },
+    {
+      "id": "resourceTicks",
+      "type": "ticks",
+      "default": 480,
+      "min": 48,
+      "max": 4800,
+      "doc": "Ticks between two scans of the map's resources (trees, wild people, sites) when the terrain has not changed (match-wide)."
+    },
+    {
+      "id": "falloffCells",
+      "type": "cells",
+      "default": 6,
+      "min": 1,
+      "max": 32,
+      "doc": "Distance at which influence halves."
+    },
+    {
+      "id": "influenceTurns",
+      "type": "turns",
+      "default": 16,
+      "min": 1,
+      "max": 256,
+      "doc": "AI turns between two refreshes of a tribe's influence maps."
+    },
+    {
+      "id": "chokeWidth",
+      "type": "cells",
+      "default": 4,
+      "min": 1,
+      "max": 8,
+      "doc": "Widest land passage that counts as a choke point (match-wide)."
+    },
+    {
+      "id": "neckWidth",
+      "type": "cells",
+      "default": 3,
+      "min": 1,
+      "max": 8,
+      "doc": "Widest choke that erosion can cut (a fragile link; match-wide)."
+    },
+    {
+      "id": "approachTurns",
+      "type": "turns",
+      "default": 16,
+      "min": 1,
+      "max": 256,
+      "doc": "AI turns between two recomputations of the approaches to the base."
+    },
+    {
+      "id": "spotChecksPerTurn",
+      "type": "integer",
+      "default": 64,
+      "min": 1,
+      "max": 4096,
+      "doc": "Building placements the AI tests per turn while it rescans its build spots."
+    },
+    {
+      "id": "baseRadiusCells",
+      "type": "cells",
+      "default": 16,
+      "min": 4,
+      "max": 64,
+      "doc": "Radius round the base centre searched for build spots."
+    },
+    {
+      "id": "narrowCells",
+      "type": "cells",
+      "default": 8,
+      "min": 0,
+      "max": 24,
+      "doc": "A building spot (towers aside) is in a narrow passage when sea, cliffs or a valley's sides are closer than this across it; such spots lose to every open one (0 = no check)."
+    },
+    {
+      "id": "unevenWeight",
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "max": 16,
+      "doc": "Score a building spot loses per height unit between its highest and lowest point (footprint and one cell round it): flat ground at any altitude wins over nearer slopes."
+    },
+    {
+      "id": "minRadius",
+      "type": "cells",
+      "default": 6,
+      "min": 1,
+      "max": 64,
+      "doc": "Smallest build radius round the base centre."
+    },
+    {
+      "id": "maxRadius",
+      "type": "cells",
+      "default": 20,
+      "min": 1,
+      "max": 64,
+      "doc": "Largest build radius; the radius grows as minRadius + population / 10 up to this."
+    },
+    {
+      "id": "defenceMargin",
+      "type": "cells",
+      "default": 4,
+      "min": 0,
+      "max": 32,
+      "doc": "Defence radius = build radius + this."
+    },
+    {
+      "id": "housingShare",
+      "type": "percent",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "doc": "Share of braves kept in huts for growth (a floor; idle braves also enter huts on their own)."
+    },
+    {
+      "id": "housedSoldiers",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Which soldiers may use huts: 0 None, 1 Idle, 2 Waves (between attack waves), 3 Ambush (also near the entrance)."
+    },
+    {
+      "id": "fetchLost",
+      "type": "bool",
+      "default": 1,
+      "doc": "Bring idle units far from the base back."
+    },
+    {
+      "id": "convertWild",
+      "type": "bool",
+      "default": 1,
+      "doc": "The shaman converts wildmen near the base."
+    },
+    {
+      "id": "convertRadius",
+      "type": "cells",
+      "default": 24,
+      "min": 1,
+      "max": 64,
+      "doc": "How far from the base centre conversion trips go."
+    },
+    {
+      "id": "convertNeedRadius",
+      "type": "cells",
+      "default": 56,
+      "min": 1,
+      "max": 96,
+      "doc": "How far conversion trips go while the tribe needs people (early game, empty huts, after heavy losses)."
+    },
+    {
+      "id": "convertEarly",
+      "type": "ticks",
+      "default": 14400,
+      "min": 0,
+      "max": 172800,
+      "doc": "Early game in which conversion counts as needed."
+    },
+    {
+      "id": "convertLossPercent",
+      "type": "percent",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "doc": "Conversion is needed while the people are below this share of their peak (heavy losses)."
+    },
+    {
+      "id": "worship",
+      "type": "bool",
+      "default": 1,
+      "doc": "Worship at sites (heads, totems, obelisks, gargoyles, vaults)."
+    },
+    {
+      "id": "worshipOnlyNew",
+      "type": "bool",
+      "default": 1,
+      "doc": "Worship only for a reward that gives a spell or building the tribe cannot get otherwise (charges, mana and people are not worth the braves it ties up)."
+    },
+    {
+      "id": "worshipRisk",
+      "type": "percent",
+      "default": 40,
+      "min": 0,
+      "max": 100,
+      "doc": "Highest danger share (threat / (threat + own influence)) accepted to send people to worship or convert."
+    },
+    {
+      "id": "victorySite",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "doc": "Interest in a site whose worship wins the match (the victory gargoyle, plan F19.6 §9.4): its worth as a reward (× 10000 mana) and, above 0, attacking a rival that has done a quarter of its worship there. 0 = ignore it."
+    },
+    {
+      "id": "idleTolerance",
+      "type": "ticks",
+      "default": 384,
+      "min": 0,
+      "max": 4800,
+      "doc": "How long a unit may stay idle before Economy gives it work (skill curve: 0 = 50 s, 64 = 35 s, 128 = 20 s, 192 = 8.8 s, 255 = 3 s)."
+    },
+    {
+      "id": "economyPlanning",
+      "type": "percent",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "doc": "Quality of hut, worship and conversion choices: the chance to take the best candidate instead of a random one (skill curve: 0 = 0, 64 = 30, 128 = 60, 192 = 88, 255 = 100)."
+    },
+    {
+      "id": "woodRadius",
+      "type": "cells",
+      "default": 12,
+      "min": 1,
+      "max": 64,
+      "doc": "How far from the base centre wood gatherers go (at least the build radius + 2)."
+    },
+    {
+      "id": "woodRadiusMax",
+      "type": "cells",
+      "default": 40,
+      "min": 1,
+      "max": 96,
+      "doc": "How far the wood reach widens, 8 cells at a time, while fewer than scarceTrees trees are in it."
+    },
+    {
+      "id": "stockLow",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 1000,
+      "doc": "Low mark of the wood stock band, as a share of the forecast demand (plus the scarcity reserve)."
+    },
+    {
+      "id": "stockHigh",
+      "type": "percent",
+      "default": 120,
+      "min": 0,
+      "max": 1000,
+      "doc": "High mark of the wood stock band, as a share of the forecast demand (plus the scarcity reserve)."
+    },
+    {
+      "id": "reserveAbundant",
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 64,
+      "doc": "Wood units kept on top of the band when wood is abundant."
+    },
+    {
+      "id": "reserveNormal",
+      "type": "integer",
+      "default": 4,
+      "min": 0,
+      "max": 64,
+      "doc": "Wood units kept on top of the band when wood is normal."
+    },
+    {
+      "id": "reserveScarce",
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "max": 64,
+      "doc": "Wood units kept on top of the band when wood is scarce (none when depleted)."
+    },
+    {
+      "id": "keepPerTree",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Wood units the tribe's gatherers and builders leave on every tree so it keeps regrowing (0 = fell whole trees, a novice's habit; none while nothing in reach is above it and plans wait; the stock trips' tree choice adds 1 when scarce)."
+    },
+    {
+      "id": "maxGatherers",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "doc": "Highest share of braves gathering for the stock at once."
+    },
+    {
+      "id": "batchTrips",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 16,
+      "doc": "Trips per gatherer in a stock batch before it is released."
+    },
+    {
+      "id": "scarceTrees",
+      "type": "integer",
+      "default": 12,
+      "min": 0,
+      "max": 1000,
+      "doc": "Trees within woodRadius below which wood is Scarce (none: Depleted)."
+    },
+    {
+      "id": "abundantTrees",
+      "type": "integer",
+      "default": 40,
+      "min": 0,
+      "max": 1000,
+      "doc": "Trees within woodRadius above which wood is Abundant."
+    },
+    {
+      "id": "woodPlanning",
+      "type": "percent",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "doc": "Quality of the tree choice: the chance to take the best grove instead of a random one (skill curve: 0 = 0, 64 = 30, 128 = 60, 192 = 88, 255 = 100)."
+    },
+    {
+      "id": "scouts",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Scouts out at once under fog of war (scouting is off without fog)."
+    },
+    {
+      "id": "recheckTicks",
+      "type": "ticks",
+      "default": 5760,
+      "min": 480,
+      "max": 57600,
+      "doc": "How often a scout re-checks each known enemy base under fog (skill curve: 0 = 5 min, 128 = 2 min, 255 = 1 min)."
+    },
+    {
+      "id": "watchChokepoints",
+      "type": "bool",
+      "default": 0,
+      "doc": "Hold a watch post on the choke points of the approaches to the base (character: cautious ones)."
+    },
+    {
+      "id": "scoutRisk",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Highest danger share (threat / (threat + own influence)) a scout's target may have."
+    },
+    {
+      "id": "maxSitesAtOnce",
+      "type": "integer",
+      "default": 12,
+      "min": 1,
+      "max": 20,
+      "doc": "Most open building plans at once, per kind: huts for the housing need, and every other building (huts for expansion included), each up to this (strategy bible R3); 3, one more per 4 braves, up to this (skill curve: 0 = 10 %, 32 = 20 %, 64 = 30 %, 128 = 75 %, 192 = 120 %, 224 = 143 %, 255 = 167 % of the character value)."
+    },
+    {
+      "id": "buildersPerSite",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Braves sent to each plan; 0 = half the building's maxBuilders (at least 1) (skill curve: 0 = 2, 32-63 = 3, 64+ = 0; replaces any character value)."
+    },
+    {
+      "id": "buildAtSite",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "1 = the reincarnation site is a standing hub of the base: buildings may go within siteBuildCells of it wherever the base centre is (its area counts as own for placing), and that area counts as base."
+    },
+    {
+      "id": "siteBuildCells",
+      "type": "integer",
+      "default": 10,
+      "min": 2,
+      "max": 24,
+      "doc": "Cells round the reincarnation site that count as base with buildAtSite."
+    },
+    {
+      "id": "watchTower",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "1 = once the training buildings stand, a watch tower goes on the highest walkable ground within the build radius when it is at least one height band (altitude 128, +10 % fire warrior range) above the base centre and the main tower does not already hold it."
+    },
+    {
+      "id": "usageRings",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "1 = rings by use: training buildings score their spot by the distance to the point halfway from the base centre to its nearest walking approach (at most 60 % of the scan radius out), so soldiers come out where they are needed; huts keep the centre."
+    },
+    {
+      "id": "expandBig",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "1 = expansion towards the big land: a frontier spot also scores the wide room 10 cells past it (where the base grows next)."
+    },
+    {
+      "id": "doorLane",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Cells kept free straight in front of the door cell of every own building (no new building body on them); a new building's door also prefers a quarter whose lane is free walkable land. With lanes on, a building also waits for the base to grow (no spot expands it) rather than take a narrow passage while it still can. 0 = off (door towards the base centre only)."
+    },
+    {
+      "id": "stuckTicks",
+      "type": "ticks",
+      "default": 2400,
+      "min": 240,
+      "max": 48000,
+      "doc": "A plan with no progress for this long is cancelled and its spot avoided (50 s)."
+    },
+    {
+      "id": "badSpotTicks",
+      "type": "ticks",
+      "default": 5760,
+      "min": 0,
+      "max": 48000,
+      "doc": "How long a refused or cancelled spot is avoided (2 min)."
+    },
+    {
+      "id": "hutMargin",
+      "type": "integer",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "doc": "Free housing (cap - people, plans counted) under which another hut is wished."
+    },
+    {
+      "id": "maxHuts",
+      "type": "integer",
+      "default": 60,
+      "min": 0,
+      "max": 255,
+      "doc": "Ceiling of the AI's own hut target (character). The target adapts below it: home land, population cap, posture, goal, threats and wood (expansion). Skill curve: 0 = 15 %, 32 = 22 %, 64 = 35 %, 128 = 67 %, 192+ = 100 % of the character value; never below trainingAfterHuts (the first training building)."
+    },
+    {
+      "id": "maxOutposts",
+      "type": "integer",
+      "default": 4,
+      "min": 0,
+      "max": 8,
+      "doc": "Outpost towers placed at the frontier when no hut spot is left in the base (expansion)."
+    },
+    {
+      "id": "outpostsAtOnce",
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 4,
+      "doc": "Outpost towers being placed or built at the same time (character: an expansionist spreads faster)."
+    },
+    {
+      "id": "hutLandCells",
+      "type": "integer",
+      "default": 36,
+      "min": 9,
+      "max": 1024,
+      "doc": "Land cells a hut needs with its paths: the home land mass, shared with the other tribes based on it, holds land / hutLandCells huts (expansion)."
+    },
+    {
+      "id": "expansionThreat",
+      "type": "integer",
+      "default": 50,
+      "min": 1,
+      "max": 100,
+      "doc": "Threat severity that stops expansion huts; below it the hut target shrinks in proportion (housing still follows need)."
+    },
+    {
+      "id": "trainingAfterHuts",
+      "type": "integer",
+      "default": 3,
+      "min": 0,
+      "max": 32,
+      "doc": "Huts (finished or planned) before the first training building is wished (skill curve: 0 = 230 %, 64 = 180 %, 128 = 140 %, 192 = 110 %, 255 = 100 % of the character value)."
+    },
+    {
+      "id": "calmTrainingHuts",
+      "type": "integer",
+      "default": 12,
+      "min": 0,
+      "max": 60,
+      "doc": "Huts before the first training building (and towers) while no enemy has yet attacked, raided, besieged or preached at the tribe; the first such threat drops it to trainingAfterHuts (AI cycle 3/4: 12 for every tribe). 0 = trainingAfterHuts always."
+    },
+    {
+      "id": "calmSoldierShare",
+      "type": "percent",
+      "default": 10,
+      "min": 0,
+      "max": 90,
+      "doc": "Soldier share while the tribe grows first (calmTrainingHuts): a small army from one training building, enough to answer a first raid."
+    },
+    {
+      "id": "mainTower",
+      "type": "bool",
+      "default": 1,
+      "doc": "Build a tower at the base's main tower spot once the training buildings are planned."
+    },
+    {
+      "id": "repairBuilders",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 8,
+      "doc": "Braves sent to repair a damaged building."
+    },
+    {
+      "id": "soldierShare",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 90,
+      "doc": "Stand-in mix until characters (F15.9): percent of the people that should be soldiers, split evenly over the trainable types."
+    },
+    {
+      "id": "minBraves",
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 1000,
+      "doc": "Braves never trained below this."
+    },
+    {
+      "id": "maxTrainAtOnce",
+      "type": "integer",
+      "default": 4,
+      "min": 0,
+      "max": 64,
+      "doc": "Units sent to training at once (skill curve: 0 = 25 %, 64 = 45 %, 128 = 70 %, 192 = 110 %, 255 = 150 % of the character value)."
+    },
+    {
+      "id": "openingMaxTicks",
+      "type": "ticks",
+      "default": 11520,
+      "min": 0,
+      "max": 480000,
+      "doc": "Longest opening (4 min); then the opening hands over."
+    },
+    {
+      "id": "openingPlanning",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Chance to use the opening that fits the map instead of the generic one (skill curve: 0 = 0 %, 64 = 50 %, 128+ = 100 %)."
+    },
+    {
+      "id": "openingStyle",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Opening style (self-play league gene): 0 = the template that fits the map; k = style k of openings.json styles[] (its fitting template with most tags; none fits = as 0)."
+    },
+    {
+      "id": "closeEnemyCells",
+      "type": "cells",
+      "default": 40,
+      "min": 0,
+      "max": 512,
+      "doc": "A walking approach from an enemy shorter than this makes the map close-enemy for the openings."
+    },
+    {
+      "id": "maxDefences",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "Threats answered at once (skill curve: 0 = 1, 128 = 2, 255 = 4)."
+    },
+    {
+      "id": "safetyFactor",
+      "type": "percent",
+      "default": 150,
+      "min": 50,
+      "max": 400,
+      "doc": "Defender strength sent against a threat's strength (Valuation dps x health)."
+    },
+    {
+      "id": "callToArmsAt",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 101,
+      "doc": "Severity at which the tribe sounds the call to arms (its drum towers arm the braves); 101 = never."
+    },
+    {
+      "id": "maxWarnings",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Enemy groups in the warning ring met at once by soldiers waiting at the nearest own building (on top of maxDefences); 0 = none."
+    },
+    {
+      "id": "pursueCells",
+      "type": "cells",
+      "default": 6,
+      "min": 0,
+      "max": 64,
+      "doc": "How far past the defence radius defenders chase before they come back."
+    },
+    {
+      "id": "preacherReachCells",
+      "type": "cells",
+      "default": 12,
+      "min": 0,
+      "max": 64,
+      "doc": "Extra reach past pursueCells for a preacher converting the tribe's people: they are lost wherever they listen."
+    },
+    {
+      "id": "defendAreaCells",
+      "type": "cells",
+      "default": 6,
+      "min": 1,
+      "max": 32,
+      "doc": "Radius of the area attack defenders get round a threat's centre."
+    },
+    {
+      "id": "preachersDefend",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "Own preachers sent first against enemy preachers converting."
+    },
+    {
+      "id": "guardsPerPoint",
+      "type": "integer",
+      "default": 2,
+      "min": 1,
+      "max": 8,
+      "doc": "Units at each guard post."
+    },
+    {
+      "id": "postFireShare",
+      "type": "percent",
+      "default": 34,
+      "min": 0,
+      "max": 100,
+      "doc": "Share of a guard or patrol post's units wanted as firewarriors (rounded; the rest warriors). A post short of one type takes the other."
+    },
+    {
+      "id": "patrols",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Patrols the AI's own plan keeps (character)."
+    },
+    {
+      "id": "settlementGuards",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Guards among the huts at the base centre."
+    },
+    {
+      "id": "towerSites",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Approach towers the AI's own plan wants built (character; strategy bible D-a, measured in §15)."
+    },
+    {
+      "id": "postShareMax",
+      "type": "percent",
+      "default": 30,
+      "min": 0,
+      "max": 100,
+      "doc": "Largest share of soldiers tied to posts; the least relevant posts stay short above it (character)."
+    },
+    {
+      "id": "remakeDelay",
+      "type": "ticks",
+      "default": 2880,
+      "min": 0,
+      "max": 48000,
+      "doc": "Longest delay before an emptied post is staffed again (relevance 0); relevance 100 = at once (60 s)."
+    },
+    {
+      "id": "maxAttacks",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Attack waves at once (character x skill)."
+    },
+    {
+      "id": "firstAttackAfter",
+      "type": "ticks",
+      "default": 11520,
+      "min": 0,
+      "max": 480000,
+      "doc": "No wave before this match time (character; 4 min). Raids (raid tactic) have their own pacing (skill curve: 0 = 230 %, 64 = 180 %, 128 = 140 %, 192 = 110 %, 255 = 100 % of the character value)."
+    },
+    {
+      "id": "waveInterval",
+      "type": "ticks",
+      "default": 8640,
+      "min": 1440,
+      "max": 480000,
+      "doc": "Time between two waves (character, level, script; 3 min). Raids neither wait for it nor restart it (skill curve: 0 = 200 %, 64 = 165 %, 128 = 135 %, 192 = 110 %, 255 = 100 % of the character value)."
+    },
+    {
+      "id": "raidStartAfter",
+      "type": "ticks",
+      "default": 5760,
+      "min": 0,
+      "max": 480000,
+      "doc": "No raid (raid tactic) before this match time (character, level, script; 2 min)."
+    },
+    {
+      "id": "raidCooldown",
+      "type": "ticks",
+      "default": 5760,
+      "min": 480,
+      "max": 480000,
+      "doc": "Time after a raid before the next one (character, level, script; 2 min)."
+    },
+    {
+      "id": "waveGrowth",
+      "type": "percent",
+      "default": 10,
+      "min": 0,
+      "max": 100,
+      "doc": "Size growth per wave."
+    },
+    {
+      "id": "maxWaveSize",
+      "type": "integer",
+      "default": 40,
+      "min": 1,
+      "max": 500,
+      "doc": "Largest wave."
+    },
+    {
+      "id": "minForceRatio",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 1000,
+      "doc": "Own strength needed against the estimated defence at the target to launch (character x skill)."
+    },
+    {
+      "id": "bandSizeMin",
+      "type": "integer",
+      "default": 4,
+      "min": 1,
+      "max": 500,
+      "doc": "Fewest units a wave leaves with."
+    },
+    {
+      "id": "bandSizeMax",
+      "type": "integer",
+      "default": 20,
+      "min": 1,
+      "max": 500,
+      "doc": "Size of the first wave; later waves grow from it by waveGrowth."
+    },
+    {
+      "id": "braveShare",
+      "type": "integer",
+      "default": -1,
+      "min": -1,
+      "max": 100,
+      "doc": "Share of braves in each wave; -1 = the AI decides (doctrine, trained units at hand, braveUse)."
+    },
+    {
+      "id": "braveUse",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 400,
+      "doc": "Multiplier on the brave share the AI picks (skill curve: 0 = 200, 128 = 100, 255 = 70)."
+    },
+    {
+      "id": "gatherPercent",
+      "type": "percent",
+      "default": 80,
+      "min": 0,
+      "max": 100,
+      "doc": "Members at the rally point needed before a squad leaves."
+    },
+    {
+      "id": "gatherTimeout",
+      "type": "ticks",
+      "default": 1440,
+      "min": 0,
+      "max": 48000,
+      "doc": "Longest wait at the rally point (30 s)."
+    },
+    {
+      "id": "embarkTimeout",
+      "type": "ticks",
+      "default": 2880,
+      "min": 0,
+      "max": 48000,
+      "doc": "Longest wait for a boat or balloon wave to get aboard (60 s): boats come to the shore by the rally point first."
+    },
+    {
+      "id": "embarkFetchCells",
+      "type": "cells",
+      "default": 8,
+      "min": 0,
+      "max": 64,
+      "doc": "A stopped boat of a boat wave farther than this from the rally point is first steered to the coast by it."
+    },
+    {
+      "id": "embarkRetryDelay",
+      "type": "ticks",
+      "default": 8640,
+      "min": 0,
+      "max": 48000,
+      "doc": "After a boat or balloon wave got nobody aboard, routes leave that mode out for this long (3 min)."
+    },
+    {
+      "id": "openerSpendCells",
+      "type": "cells",
+      "default": 32,
+      "min": 0,
+      "max": 128,
+      "doc": "A wave that falls or turns back before its opener still has the shaman cast the charge held for it at the aim when she is this near (0 = keep it)."
+    },
+    {
+      "id": "regroupDistance",
+      "type": "cells",
+      "default": 6,
+      "min": 1,
+      "max": 64,
+      "doc": "Spread of a marching squad that stops it to regroup."
+    },
+    {
+      "id": "engageRadius",
+      "type": "cells",
+      "default": 8,
+      "min": 1,
+      "max": 32,
+      "doc": "A squad this close to its target engages; also the radius of its area attack."
+    },
+    {
+      "id": "retreatAt",
+      "type": "percent",
+      "default": 60,
+      "min": 0,
+      "max": 100,
+      "doc": "Strength left, as a share of the strength at departure, that makes a squad retreat; 0 = never (character)."
+    },
+    {
+      "id": "retreatBalance",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 300,
+      "doc": "A squad below retreatAt retreats only while its strength is under this share of the enemy force known round it (troop share, squared like retreatAt); 0 = retreat on own losses alone."
+    },
+    {
+      "id": "pursuitCells",
+      "type": "cells",
+      "default": 12,
+      "min": 0,
+      "max": 64,
+      "doc": "Once its area is cleared a wave hunts the enemy people and buildings it knows within the enemy base (maxRadius) plus this many cells, keeping out of known tower reach unless twice as strong there; 0 = walk home."
+    },
+    {
+      "id": "huntRemnant",
+      "type": "integer",
+      "default": 10,
+      "min": 0,
+      "max": 200,
+      "doc": "While the strategist's target tribe has at most this many people (as a human sees its count: no invisible people, no disguised spies) it is pressed even with none of them in sight, and its Finish waves go after the people of it they know of (anywhere reachable on foot, under fog only the ones seen) before its buildings; 0 = off."
+    },
+    {
+      "id": "finishPeople",
+      "type": "integer",
+      "default": 30,
+      "min": 0,
+      "max": 500,
+      "doc": "A hostile tribe with at most this many people and at most a quarter of ours is beaten: it becomes the target at once and the waves at it wait for no firstAttackAfter nor waveInterval, so it does not grow back; 0 = off (skill curve: a beginner lets it recover)."
+    },
+    {
+      "id": "prepTimeout",
+      "type": "ticks",
+      "default": 2880,
+      "min": 0,
+      "max": 28800,
+      "doc": "A wave due but not ready (too few, too weak) this long takes its alternative: what is gathered (at least half of bandSizeMin) raids an exposed building when strong enough against it; else the wave is dropped, the next try after 45 s at a newly drawn target. 0 = waits as long as it takes."
+    },
+    {
+      "id": "tacticRetryDelay",
+      "type": "ticks",
+      "default": 8640,
+      "min": 0,
+      "max": 86400,
+      "doc": "A tactic that expired before its wave left is not picked again for this long (0 = the old wait, at most one minute)."
+    },
+    {
+      "id": "retreatDiscipline",
+      "type": "percent",
+      "default": 85,
+      "min": 0,
+      "max": 100,
+      "doc": "Chance per check that a squad that should retreat does (skill curve: 0 = 20, 64 = 45, 128 = 70, 192 = 91, 255 = 100)."
+    },
+    {
+      "id": "clusterValue",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 200,
+      "doc": "A wave's target scores its own value plus this share of the value of the enemy's known buildings within clusterCells (12) of it, so waves go for the richest part of the base, not a lone building. 0 = each building alone."
+    },
+    {
+      "id": "detachSize",
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 40,
+      "doc": "Once no enemy person stands round the target, an engaged wave of at least twice this many splits into up to 3 detachments of about this size, each on its own building of the area; when one falls its detachment takes the next. 0 = one group."
+    },
+    {
+      "id": "focusFire",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 16,
+      "doc": "Squad members that may share one valuable target (shaman, firewarrior) (skill curve: 0 = 1, 128 = 3, 255 = 4)."
+    },
+    {
+      "id": "microQuality",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "doc": "Chance per turn that an engaged squad applies its micro rules instead of plain area fighting (skill curve: 0 = 10, 64 = 30, 128 = 55, 192 = 84, 255 = 100)."
+    },
+    {
+      "id": "intervalShrink",
+      "type": "percent",
+      "default": 0,
+      "min": 0,
+      "max": 90,
+      "doc": "waveInterval shrinks by this share after each wave, down to 90 s (character: warlord 10)."
+    },
+    {
+      "id": "finaleAt",
+      "type": "ticks",
+      "default": -1,
+      "min": -1,
+      "max": 4800000,
+      "doc": "Match time of the final all-in wave; -1 = none."
+    },
+    {
+      "id": "pressRatio",
+      "type": "percent",
+      "default": 150,
+      "min": 0,
+      "max": 10000,
+      "doc": "Press a beaten tribe: while the own soldiers' strength is at least this percent of every unit known of the target tribe (braves at half), waves skip the tactics' cover and waveInterval (45 s between waves) and one more wave may run; 0 = never."
+    },
+    {
+      "id": "telegraphTime",
+      "type": "ticks",
+      "default": 0,
+      "min": 0,
+      "max": 48000,
+      "doc": "Each wave waits this long in sight at its rally point before leaving (character: tutor 20 s)."
+    },
+    {
+      "id": "maxWaveRatio",
+      "type": "integer",
+      "default": -1,
+      "min": -1,
+      "max": 1000,
+      "doc": "A wave is never stronger than this percent of the target tribe's known army; -1 = no cap (character: tutor 80)."
+    },
+    {
+      "id": "castDelay",
+      "type": "ticks",
+      "default": 144,
+      "min": 0,
+      "max": 4800,
+      "doc": "Least time between two casts of the tribe (3 s) (skill curve: 0 = 20 s, 64 = 12.5 s, 128 = 6.25 s, 192 = 1.5 s, 255 = 1 s)."
+    },
+    {
+      "id": "minValue",
+      "type": "percent",
+      "default": 120,
+      "min": 0,
+      "max": 1000,
+      "doc": "Lowest value per mana an opportunistic cast must give; 100 = break even (skill curve: 0 = 60, 64 = 70, 128 and up = 80)."
+    },
+    {
+      "id": "openerMinPercent",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 1000,
+      "doc": "Lowest value per mana of a wave's opener, halved for a charge already held (a big spell that pays back half its mana is still worth leading with); the opener is the one worth most."
+    },
+    {
+      "id": "spellSaving",
+      "type": "ticks",
+      "default": 0,
+      "min": 0,
+      "max": 172800,
+      "doc": "Magic style (character): with no opener chargeable by the next wave, the tribe saves mana for the best one it can charge within this time (0 = off), and spends a saved charge if it pays back spellSavingFloor of its mana (skill curve: none below 64, 40 % at 64, 70 % at 128, all from 192)."
+    },
+    {
+      "id": "spellSavingFloor",
+      "type": "percent",
+      "default": 20,
+      "min": 0,
+      "max": 1000,
+      "doc": "Lowest value per mana of an opener the tribe saves for (spellSaving) and of a saved charge a wave leads with: big spells pay back 15-65 % of their mana in measured casts on enemy bases."
+    },
+    {
+      "id": "aimPatience",
+      "type": "percent",
+      "default": 75,
+      "min": 0,
+      "max": 100,
+      "doc": "A held charge of a big spell (opener: volcano, firestorm, earthquake…) is cast on the way only at a place worth at least this share of the best one she knows of within 32 cells; 0 = wherever it pays back heldOpenerFloor (skill curve: a novice does not wait)."
+    },
+    {
+      "id": "aimSpread",
+      "type": "cells",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "doc": "A wave's big spell is aimed at the enemy, within this many cells of its target or of the enemy base centre, where it does most; 0 = at that very point (skill curve: a novice does not look)."
+    },
+    {
+      "id": "heldOpenerFloor",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 1000,
+      "doc": "A held charge of an opener (volcano, firestorm, earthquake…) is cast at enemies in her range wherever it does most, once it pays back this share of its mana, instead of only leading a wave (0 = only with waves; skill curve: off below 64)."
+    },
+    {
+      "id": "friendlyFire",
+      "type": "percent",
+      "default": 150,
+      "min": 0,
+      "max": 1000,
+      "doc": "Weight of the tribe's own expected loss in a cast score (character)."
+    },
+    {
+      "id": "reserveCharges",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 15,
+      "doc": "Charges of each spell with the defence role kept for threats inside the base (doctrine)."
+    },
+    {
+      "id": "minPeopleToCast",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 10000,
+      "doc": "People the tribe needs before it casts on its own."
+    },
+    {
+      "id": "retreatHealth",
+      "type": "percent",
+      "default": 45,
+      "min": 0,
+      "max": 100,
+      "doc": "Health share below which the shaman walks home when away (character caution: 30-60)."
+    },
+    {
+      "id": "chargeHysteresis",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 400,
+      "doc": "How much more value per mana a new head charge need must offer to replace the one charging (character)."
+    },
+    {
+      "id": "chargePlanning",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "doc": "Chance per roll (chargePlanningRoll) that the charge plan follows the needs; otherwise it charges the generally most useful spell, never every spell at once (skill curve: 0 = 0, 64 = 35, 128 = 70, 192 = 90, 255 = 100)."
+    },
+    {
+      "id": "chargePlanningRoll",
+      "type": "ticks",
+      "default": 720,
+      "min": 48,
+      "max": 11520,
+      "doc": "How long one chargePlanning roll holds (15 s), so the plan does not flip every think and one failed roll costs little (strategy bible O1)."
+    },
+    {
+      "id": "maxCharging",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 32,
+      "doc": "Most spells charging at once under the plan; 0 = the plan decides (one, more only to avoid waste)."
+    },
+    {
+      "id": "shamanJoins",
+      "type": "bool",
+      "default": 1,
+      "doc": "The shaman goes with attack waves, standoff cells behind the squad (doctrine)."
+    },
+    {
+      "id": "standoff",
+      "type": "cells",
+      "default": 4,
+      "min": 0,
+      "max": 32,
+      "doc": "How far behind the squad's centre the shaman keeps with an army."
+    },
+    {
+      "id": "castInitiative",
+      "type": "bool",
+      "default": 1,
+      "doc": "Away from home the shaman takes her chances: she leaves the army she follows to cast, steps up to approachCells towards a target out of her range, spends a full spell at half minValue (any target while every spell is full), and stays in an enemy base while she holds attack charges instead of walking home idle (0 = only what is in range and free)."
+    },
+    {
+      "id": "approachCells",
+      "type": "cells",
+      "default": 8,
+      "min": 0,
+      "max": 32,
+      "doc": "With castInitiative, how far past her range the shaman walks to cast at a target away from home."
+    },
+    {
+      "id": "armageddon",
+      "type": "bool",
+      "default": 1,
+      "doc": "The AI may cast Armageddon when it holds a charge (plan F11.5 D15; 0 = never: scripts and levels switch it off here)."
+    },
+    {
+      "id": "armageddonWinChance",
+      "type": "percent",
+      "default": 70,
+      "min": 0,
+      "max": 100,
+      "doc": "Least forecast chance (ArmageddonAdvisor: muster as the mode builds it, allies one side, Lanchester square law) that its side wins, to cast Armageddon (skill curve: 0 = 50, 128 = 70, 255 = 80)."
+    },
+    {
+      "id": "maxAttackSpells",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Spells planned per wave (opener, later release and buffs; support casts, route and defence casts not counted) (character x skill curve: 0 = 25 %, 128 = 100 %, 192 and up = 200 %)."
+    },
+    {
+      "id": "buffUse",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "doc": "Weight of pre-attack buffs (invisibility, shield, bloodlust) in their value per mana; 0 = never (skill curve: 0 = 0, 64 = 25, 128 = 100, 255 = 110)."
+    },
+    {
+      "id": "bridges",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of land bridges the AI picks itself to new land and worship sites (not planned yet: attack bridges follow modeBridge); 0 = never, 50 = neutral (character weight). Level and script sites are cast regardless."
+    },
+    {
+      "id": "maxTerrainPlans",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Terrain plans of its own at once (bridges, later cuts, swamps, flatten) (skill curve: 0 = 0, 64 = 1, 128 = 1, 192 = 2, 255 = 2)."
+    },
+    {
+      "id": "cuts",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of defensive cuts: erode a fragile neck when the enemy beyond it has military x cuts >= own military x 100 (50: twice as strong; 100: as strong; 0 = never) (character weight)."
+    },
+    {
+      "id": "swamps",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of swamps on the nearest enemy foot approach; at or below 50 only a charge already held is used, above it a charge is wanted; 0 = never (character weight)."
+    },
+    {
+      "id": "flatten",
+      "type": "percent",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of flatten for building land in the own base when Construction finds no spot; 0 = never (default: it reshaped the ground under own huts; flatten stays an attack spell)."
+    },
+    {
+      "id": "repairCuts",
+      "type": "bool",
+      "default": 1,
+      "doc": "Bridge back to own buildings an enemy cut off from the base."
+    },
+    {
+      "id": "modeFoot",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of attacking on foot (ai.army.modes): weighted route cost = cost x 50 / weight; 0 = never, 50 = neutral (character traits)."
+    },
+    {
+      "id": "modeBoat",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of attacking by boat (needs Transport, F15.10) (ai.army.modes): weighted route cost = cost x 50 / weight; 0 = never, 50 = neutral (character traits)."
+    },
+    {
+      "id": "modeBalloon",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of attacking by balloon (needs Transport, F15.10) (ai.army.modes): weighted route cost = cost x 50 / weight; 0 = never, 50 = neutral (character traits)."
+    },
+    {
+      "id": "modeBridge",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of attacking over a land bridge cast for the wave (ai.army.modes): weighted route cost = cost x 50 / weight; 0 = never, 50 = neutral (character traits)."
+    },
+    {
+      "id": "modePass",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Weight of attacking through an erosion pass (not planned yet) (ai.army.modes): weighted route cost = cost x 50 / weight; 0 = never, 50 = neutral (character traits)."
+    },
+    {
+      "id": "otherWays",
+      "type": "percent",
+      "default": 35,
+      "min": 0,
+      "max": 100,
+      "doc": "Waves after the first that go another way than the best one when there is more than one (by boat along the coast, by balloon), on top of the others, for a tribe that likes both modes the same: x the weight of that mode / the weight of the best one (a balloon counts 2 x (weight - 50)); 0 = always the best way (character, script)."
+    },
+    {
+      "id": "otherWaysPeople",
+      "type": "integer",
+      "default": 120,
+      "min": 0,
+      "max": 2000,
+      "doc": "People from which the tribe makes the vehicles for its other ways (otherWays); from half as many it uses those it happens to have (character, script)."
+    },
+    {
+      "id": "routePlanning",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 3,
+      "doc": "Route modes the AI plans on its own: 0 on foot and with vehicles it has; 1 also builds vehicles for a route; 2 also land bridges; 3 also erosion passes, a volcano at sea where no land bridge reaches and avoiding third tribes (skill curve: 0 = 0, 64 = 1, 128 = 2, 192 = 3, 255 = 3)."
+    },
+    {
+      "id": "transitAvoid",
+      "type": "percent",
+      "default": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "How much routes avoid passing near third tribes (ai.army.transitAvoid; routePlanning 3): their transit cost x transitAvoid / 50; 0 = ignore, 50 = neutral (character: caution raises it)."
+    },
+    {
+      "id": "peoplePerBoat",
+      "type": "integer",
+      "default": 4,
+      "min": 0,
+      "max": 64,
+      "doc": "F15.10 Transport: people a boat carries for a wave besides its driver (a boat seats 5: the hut's worker drives); sizes the fleet."
+    },
+    {
+      "id": "peoplePerBalloon",
+      "type": "integer",
+      "default": 1,
+      "min": 0,
+      "max": 64,
+      "doc": "F15.10 Transport: people a balloon carries for a wave besides its driver (a balloon seats 2); sizes the fleet."
+    },
+    {
+      "id": "maxVehicles",
+      "type": "integer",
+      "default": 6,
+      "min": 0,
+      "max": 32,
+      "doc": "F15.10 Transport: most vehicles of one kind the fleet keeps or builds."
+    },
+    {
+      "id": "fetchFar",
+      "type": "bool",
+      "default": 1,
+      "doc": "F15.10 Transport: idle own vehicles far from home are driven back to the base."
+    },
+    {
+      "id": "hysteresis",
+      "type": "integer",
+      "default": 15,
+      "min": 0,
+      "max": 100,
+      "doc": "F15.11a Strategist: points a new goal must win by (also added to the current target tribe's score)."
+    },
+    {
+      "id": "minCommitTurns",
+      "type": "turns",
+      "default": 240,
+      "min": 0,
+      "max": 7200,
+      "doc": "F15.11a Strategist: AI turns a goal is kept before another may replace it (a call to arms skips it)."
+    },
+    {
+      "id": "mistakeChance",
+      "type": "percent",
+      "default": 8,
+      "min": 0,
+      "max": 100,
+      "doc": "F15.11a Strategist: chance that a goal change takes the second-best candidate when it scores at least 70 % of the best (skill curve: 0 = 35, 64 = 25, 128 = 15, 192 = 6, 255 = 0)."
+    },
+    {
+      "id": "holdAttacksUntil",
+      "type": "ticks",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "doc": "F15.11a Strategist: no Attack or Harass goal before this tick."
+    },
+    {
+      "id": "whenAttacked",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "F15.11a Strategist: reaction to an attack (0 CounterAttack once the attack is over, 1 Turtle, 2 RetaliateElsewhere on the weakest other enemy, 3 Flee (turtles until relocation exists), 4 Ignore)."
+    },
+    {
+      "id": "grudgeGrowth",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 1000,
+      "doc": "F15.11a Strategist: how fast a grudge grows against a tribe that threatens us (0 = no grudges)."
+    },
+    {
+      "id": "grudgeDecay",
+      "type": "integer",
+      "default": 20,
+      "min": 0,
+      "max": 100,
+      "doc": "F15.11a Strategist: grudge points lost per minute (0 = grudges never fade)."
+    },
+    {
+      "id": "giveUpBelow",
+      "type": "percent",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "F15.11a Strategist: GiveUp (the last stand) when own strength stays under this percent of the strongest enemy for giveUpTicks; 0 = never."
+    },
+    {
+      "id": "lastStand",
+      "type": "bool",
+      "default": 0,
+      "doc": "F15.11a Strategist: with giveUpBelow 0, still make a last stand when own strength stays under 10 % of the strongest enemy for 2 minutes."
+    },
+    {
+      "id": "surrender",
+      "type": "bool",
+      "default": 0,
+      "doc": "(GIVE_UP_AND_SULK): when giveUpBelow makes the tribe give up, it also surrenders: its shaman is never born again (tribe.giveup), it stops building and training, and everyone left keeps attacking the shaman of the tribe it holds the worst grudge against (else its target). 0 = the give-up is only the last stand."
+    },
+    {
+      "id": "giveUpTicks",
+      "type": "ticks",
+      "default": 5760,
+      "min": 480,
+      "max": 57600,
+      "doc": "How long own strength must stay under giveUpBelow (or the last stand's 10 %) before the tribe gives up; a better player sees a lost match sooner."
+    },
+    {
+      "id": "giveUpAfter",
+      "type": "ticks",
+      "default": 14400,
+      "min": 0,
+      "max": 172800,
+      "doc": "No give-up before this tick (early armies are too small to judge)."
+    },
+    {
+      "id": "giveUpMost",
+      "type": "integer",
+      "default": 20,
+      "min": 0,
+      "max": 200,
+      "doc": "A tribe with more people than this never gives up, however strong the others are; 0 = no limit."
+    },
+    {
+      "id": "giveUpPeople",
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 200,
+      "doc": "(the original's scripts: MY_NUM_PEOPLE < 8 and no hut left): with at most this many people and no finished hut the tribe surrenders at once (after giveUpAfter), whatever surrender says; with a hut, a give-up of so few people is a surrender too. 0 = off."
+    },
+    {
+      "id": "waveSync",
+      "type": "ticks",
+      "default": 1440,
+      "min": 0,
+      "max": 28800,
+      "doc": "F15.11a Military: allied AI tribes join a wave an ally launched this recently (same target, the wave interval skipped); 0 = no sync."
+    },
+    {
+      "id": "maxTactics",
+      "type": "integer",
+      "default": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "F15.11b Tactics: tactics running at once (at most 4)."
+    },
+    {
+      "id": "tacticTier",
+      "type": "integer",
+      "default": 3,
+      "min": 1,
+      "max": 4,
+      "doc": "F15.11b Tactics: highest tactic tier the AI chooses on its own (1 basic, 2 coordinated, 3 advanced, 4 expert); a script may run any."
+    },
+    {
+      "id": "adaptRate",
+      "type": "percent",
+      "default": 100,
+      "min": 0,
+      "max": 200,
+      "doc": "F15.11b Tactics: how fast a tactic's adaptation factor moves after a result, as a share of the character's adaptability."
+    },
+    {
+      "id": "tacticOffList",
+      "type": "percent",
+      "default": 25,
+      "min": 0,
+      "max": 100,
+      "doc": "F15.11b Tactics: weight of a tactic the character does not list (listed ones weigh 100)."
+    }
+  ]
+}

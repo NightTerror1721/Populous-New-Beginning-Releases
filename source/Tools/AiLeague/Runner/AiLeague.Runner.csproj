@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The self-play league's match runner on ../Sim (the game's engine-free layers, same hashes as Unity). Not part of the
+    game: Unity ignores everything outside Assets/. Build: dotnet build -c Release (needs the .NET 8 SDK).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>AiLeague</AssemblyName>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0675;CS0108;CS1591;CS0162;CS0414;CS0649;CS0169;CS0618</NoWarn>
+    <Optimize>true</Optimize>
+    <TieredPGO>false</TieredPGO>
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sim/Sim.csproj" />
+    <Compile Include="*.cs" />
+  </ItemGroup>
+</Project>

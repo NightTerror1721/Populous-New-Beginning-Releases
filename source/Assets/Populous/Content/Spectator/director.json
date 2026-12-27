@@ -1,0 +1,339 @@
+{
+  "format": "populous.spectator.director",
+  "version": 1,
+  "tuning": {
+    "minScore": 150,
+    "exitScore": 60,
+    "dwellMinMs": 6000,
+    "dwellMaxMs": 25000,
+    "switchFactor": 1400,
+    "switchCost": 50,
+    "manualIdleMs": 8000,
+    "tourDwellMs": 30000,
+    "forcedGapMs": 3000,
+    "mergeCells": 6,
+    "maxHotspots": 32,
+    "noveltyMs": 60000,
+    "novelty": 500,
+    "maxScore": 5000,
+    "feedGapMs": 8000
+  },
+  "camera": {
+    "orbitStepsPerSecond": 12,
+    "nearCells": 24,
+    "nearPanPermille": 350,
+    "zoomPercentPerSecond": 30,
+    "tourZoom": -25,
+    "flybyCellsPerMinute": 150,
+    "flybyBuildings": 12
+  },
+  "groups": [
+    {
+      "id": "battle",
+      "halfLifeMs": 6000
+    },
+    {
+      "id": "destruction",
+      "halfLifeMs": 8000
+    },
+    {
+      "id": "magic",
+      "halfLifeMs": 4000
+    },
+    {
+      "id": "shaman",
+      "halfLifeMs": 6000
+    },
+    {
+      "id": "conversion",
+      "halfLifeMs": 6000
+    },
+    {
+      "id": "worship",
+      "halfLifeMs": 10000
+    },
+    {
+      "id": "economy",
+      "halfLifeMs": 5000
+    },
+    {
+      "id": "strategy",
+      "halfLifeMs": 8000
+    },
+    {
+      "id": "swing",
+      "halfLifeMs": 10000
+    },
+    {
+      "id": "ending",
+      "halfLifeMs": 30000
+    },
+    {
+      "id": "incident",
+      "halfLifeMs": 15000
+    }
+  ],
+  "kinds": [
+    {
+      "id": "battle",
+      "group": "battle",
+      "weight": 300,
+      "zoom": 50
+    },
+    {
+      "id": "battle-joined",
+      "group": "battle",
+      "weight": 40,
+      "zoom": 40
+    },
+    {
+      "id": "building-damaged",
+      "group": "destruction",
+      "weight": 30,
+      "zoom": 30
+    },
+    {
+      "id": "building-destroyed",
+      "group": "destruction",
+      "weight": 450,
+      "feed": "always",
+      "zoom": 30
+    },
+    {
+      "id": "building-first",
+      "group": "economy",
+      "weight": 150,
+      "feed": "always",
+      "zoom": 25
+    },
+    {
+      "id": "spell",
+      "group": "magic",
+      "weight": 200,
+      "feed": "always",
+      "zoom": 10
+    },
+    {
+      "id": "shaman-died",
+      "group": "shaman",
+      "weight": 600,
+      "feed": "always",
+      "zoom": 60
+    },
+    {
+      "id": "shaman-reborn",
+      "group": "shaman",
+      "weight": 200,
+      "feed": "always",
+      "zoom": 60
+    },
+    {
+      "id": "shaman-imprisoned",
+      "group": "shaman",
+      "weight": 500,
+      "feed": "always",
+      "zoom": 60
+    },
+    {
+      "id": "shaman-freed",
+      "group": "shaman",
+      "weight": 300,
+      "feed": "always",
+      "zoom": 60
+    },
+    {
+      "id": "conversion",
+      "group": "conversion",
+      "weight": 80,
+      "zoom": 40
+    },
+    {
+      "id": "worship-started",
+      "group": "worship",
+      "weight": 350,
+      "feed": "always",
+      "zoom": 10
+    },
+    {
+      "id": "first-contact",
+      "group": "strategy",
+      "weight": 400,
+      "feed": "always",
+      "zoom": -10
+    },
+    {
+      "id": "attack-launched",
+      "group": "strategy",
+      "weight": 350,
+      "feed": "always",
+      "zoom": -30
+    },
+    {
+      "id": "victory-site",
+      "group": "worship",
+      "weight": 1000,
+      "zoom": 10
+    },
+    {
+      "id": "population-crash",
+      "group": "swing",
+      "weight": 500,
+      "feed": "always",
+      "zoom": -35
+    },
+    {
+      "id": "lead-change",
+      "group": "swing",
+      "weight": 500,
+      "feed": "always",
+      "zoom": -35
+    },
+    {
+      "id": "gave-up",
+      "group": "ending",
+      "weight": 800,
+      "forced": true,
+      "feed": "always",
+      "zoom": -15
+    },
+    {
+      "id": "tribe-defeated",
+      "group": "ending",
+      "weight": 900,
+      "forced": true,
+      "feed": "always",
+      "zoom": -25
+    },
+    {
+      "id": "tribe-won",
+      "group": "ending",
+      "weight": 1000,
+      "forced": true,
+      "feed": "always",
+      "zoom": -45
+    },
+    {
+      "id": "dev-incident",
+      "group": "incident",
+      "weight": 400,
+      "feed": "always",
+      "zoom": 60
+    }
+  ],
+  "spells": [
+    {
+      "id": "blast",
+      "weight": 150
+    },
+    {
+      "id": "lightning",
+      "weight": 250
+    },
+    {
+      "id": "whirlwind",
+      "weight": 350
+    },
+    {
+      "id": "insect-plague",
+      "weight": 250
+    },
+    {
+      "id": "invisibility",
+      "weight": 150
+    },
+    {
+      "id": "hypnotism",
+      "weight": 300
+    },
+    {
+      "id": "firestorm",
+      "weight": 600
+    },
+    {
+      "id": "ghost-army",
+      "weight": 300
+    },
+    {
+      "id": "erosion",
+      "weight": 500
+    },
+    {
+      "id": "swamp",
+      "weight": 450
+    },
+    {
+      "id": "land-bridge",
+      "weight": 300
+    },
+    {
+      "id": "angel-of-death",
+      "weight": 800
+    },
+    {
+      "id": "earthquake",
+      "weight": 700
+    },
+    {
+      "id": "flatten",
+      "weight": 500
+    },
+    {
+      "id": "volcano",
+      "weight": 1000
+    },
+    {
+      "id": "convert",
+      "weight": 200
+    },
+    {
+      "id": "armageddon",
+      "weight": 1000
+    },
+    {
+      "id": "shield",
+      "weight": 150
+    },
+    {
+      "id": "bloodlust",
+      "weight": 200
+    },
+    {
+      "id": "teleport",
+      "weight": 150
+    }
+  ],
+  "buildings": [
+    {
+      "id": "hut",
+      "factor": 700
+    },
+    {
+      "id": "tower",
+      "factor": 900
+    },
+    {
+      "id": "temple",
+      "factor": 2000
+    },
+    {
+      "id": "warrior-training",
+      "factor": 1500
+    },
+    {
+      "id": "firewarrior-training",
+      "factor": 1500
+    },
+    {
+      "id": "spy-training",
+      "factor": 1300
+    },
+    {
+      "id": "boathouse",
+      "factor": 1200
+    },
+    {
+      "id": "balloon-hut",
+      "factor": 1200
+    }
+  ]
+}

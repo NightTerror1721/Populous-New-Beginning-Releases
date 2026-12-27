@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The engine-free layers of the game (BinJson2, Core Base/Data/Simulation/Formats/Scripting/AI) compiled from the repo as
+    one netstandard2.1 library, like Unity compiles them (net8.0 would apply newer ref-safety rules). Same hashes as Unity.
+  -->
+  <PropertyGroup>
+    <RepoDir Condition="'$(RepoDir)' == ''">$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../..'))</RepoDir>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <OutputType>Library</OutputType>
+    <AssemblyName>Sim</AssemblyName>
+    <LangVersion>9.0</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <NoWarn>CS0675;CS0108;CS1591;CS0162;CS0414;CS0649;CS0169;CS0618</NoWarn>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(RepoDir)/Assets/Libraries/BinJson2/**/*.cs" Exclude="$(RepoDir)/Assets/Libraries/BinJson2/Tests/**;$(RepoDir)/Assets/Libraries/BinJson2/**/Editor/**" />
+    <Compile Include="$(RepoDir)/Assets/Populous/Core/Base/**/*.cs;$(RepoDir)/Assets/Populous/Core/Data/**/*.cs;$(RepoDir)/Assets/Populous/Core/Simulation/**/*.cs" />
+    <Compile Include="$(RepoDir)/Assets/Populous/Core/Formats/**/*.cs;$(RepoDir)/Assets/Populous/Core/Scripting/**/*.cs;$(RepoDir)/Assets/Populous/Core/AI/**/*.cs" />
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo"><_Parameter1>AiLeague</_Parameter1></AssemblyAttribute>
+  </ItemGroup>
+</Project>

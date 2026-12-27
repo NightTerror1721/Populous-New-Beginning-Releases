@@ -1,0 +1,17 @@
+{
+  "name": "Populous.Data",
+  "rootNamespace": "Populous.Data",
+  "references": [
+    "Populous.Core",
+    "BinJson2"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

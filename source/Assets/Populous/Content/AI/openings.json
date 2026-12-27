@@ -1,0 +1,302 @@
+{
+  "format": "populous.ai.openings",
+  "version": 1,
+  "styles": [
+    "rush",
+    "boom",
+    "convert"
+  ],
+  "openings": [
+    {
+      "id": "generic",
+      "doc": "Grow first: huts in parallel, then a training building and a first squad.",
+      "tags": [],
+      "steps": [
+        {
+          "until": {
+            "huts": 5
+          },
+          "set": [
+            {
+              "id": "hutMargin",
+              "value": 12
+            },
+            {
+              "id": "maxSitesAtOnce",
+              "value": 4
+            },
+            {
+              "id": "trainingAfterHuts",
+              "value": 5
+            },
+            {
+              "id": "soldierShare",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "until": {
+            "trainingBuildings": 1,
+            "soldiers": 4
+          },
+          "set": [
+            {
+              "id": "trainingAfterHuts",
+              "value": 0
+            },
+            {
+              "id": "soldierShare",
+              "value": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "close-enemy",
+      "doc": "An enemy can walk in soon: a training building and soldiers before growing.",
+      "tags": [
+        "close-enemy"
+      ],
+      "steps": [
+        {
+          "until": {
+            "trainingBuildings": 1,
+            "soldiers": 4
+          },
+          "set": [
+            {
+              "id": "trainingAfterHuts",
+              "value": 0
+            },
+            {
+              "id": "soldierShare",
+              "value": 30
+            },
+            {
+              "id": "hutMargin",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "until": {
+            "huts": 6
+          },
+          "set": [
+            {
+              "id": "hutMargin",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "island",
+      "doc": "Nobody can walk in: all-out growth, soldiers late.",
+      "tags": [
+        "island"
+      ],
+      "steps": [
+        {
+          "until": {
+            "huts": 7
+          },
+          "set": [
+            {
+              "id": "hutMargin",
+              "value": 14
+            },
+            {
+              "id": "maxSitesAtOnce",
+              "value": 4
+            },
+            {
+              "id": "trainingAfterHuts",
+              "value": 7
+            },
+            {
+              "id": "soldierShare",
+              "value": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low-wood",
+      "doc": "Little wood: two sites at once, huts before anything else.",
+      "tags": [
+        "low-wood"
+      ],
+      "steps": [
+        {
+          "until": {
+            "huts": 4
+          },
+          "set": [
+            {
+              "id": "maxSitesAtOnce",
+              "value": 2
+            },
+            {
+              "id": "trainingAfterHuts",
+              "value": 4
+            },
+            {
+              "id": "soldierShare",
+              "value": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rush",
+      "doc": "Style rush: a training building and 8 soldiers before more huts.",
+      "style": "rush",
+      "tags": [],
+      "steps": [
+        {
+          "until": {
+            "trainingBuildings": 1,
+            "soldiers": 8
+          },
+          "set": [
+            {
+              "id": "trainingAfterHuts",
+              "value": 0
+            },
+            {
+              "id": "soldierShare",
+              "value": 50
+            },
+            {
+              "id": "hutMargin",
+              "value": 2
+            },
+            {
+              "id": "maxSitesAtOnce",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "until": {
+            "huts": 6
+          },
+          "set": [
+            {
+              "id": "soldierShare",
+              "value": 30
+            },
+            {
+              "id": "hutMargin",
+              "value": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boom",
+      "doc": "Style boom: 10 huts in parallel before the first training building.",
+      "style": "boom",
+      "tags": [],
+      "steps": [
+        {
+          "until": {
+            "huts": 10
+          },
+          "set": [
+            {
+              "id": "hutMargin",
+              "value": 16
+            },
+            {
+              "id": "maxSitesAtOnce",
+              "value": 6
+            },
+            {
+              "id": "trainingAfterHuts",
+              "value": 10
+            },
+            {
+              "id": "soldierShare",
+              "value": 0
+            }
+          ]
+        },
+        {
+          "until": {
+            "trainingBuildings": 1,
+            "soldiers": 4
+          },
+          "set": [
+            {
+              "id": "trainingAfterHuts",
+              "value": 0
+            },
+            {
+              "id": "soldierShare",
+              "value": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "convert",
+      "doc": "Style convert: convert the wild people far and early until 40 people, then soldiers.",
+      "style": "convert",
+      "tags": [],
+      "steps": [
+        {
+          "until": {
+            "people": 40
+          },
+          "set": [
+            {
+              "id": "convertRadius",
+              "value": 48
+            },
+            {
+              "id": "convertEarly",
+              "value": 43200
+            },
+            {
+              "id": "soldierShare",
+              "value": 0
+            },
+            {
+              "id": "trainingAfterHuts",
+              "value": 6
+            },
+            {
+              "id": "hutMargin",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "until": {
+            "trainingBuildings": 1,
+            "soldiers": 4
+          },
+          "set": [
+            {
+              "id": "trainingAfterHuts",
+              "value": 0
+            },
+            {
+              "id": "soldierShare",
+              "value": 20
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

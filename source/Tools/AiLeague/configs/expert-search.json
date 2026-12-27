@@ -1,0 +1,110 @@
+{
+  "doc": "Example search: the balanced character's competence at skill 255 against fixed anchors (train maps), validated on held-out maps against the champion.",
+  "minutes": 30,
+  "procs": 4,
+  "seeds": [
+    1001
+  ],
+  "reference": "balanced192",
+  "schedule": "vs-anchors",
+  "water_maps": [
+    "multiplayer-083",
+    "multiplayer-110-1v1",
+    "multiplayer-127-1v1"
+  ],
+  "maps": {
+    "train": [
+      "multiplayer-080",
+      "multiplayer-082",
+      "multiplayer-083",
+      "multiplayer-084",
+      "multiplayer-094",
+      "multiplayer-134",
+      "multiplayer-100-1v1",
+      "multiplayer-109-1v1",
+      "multiplayer-110-1v1",
+      "multiplayer-111-1v1",
+      "multiplayer-112-1v1",
+      "multiplayer-120-1v1"
+    ],
+    "validate": [
+      "multiplayer-127-1v1",
+      "multiplayer-128-1v1",
+      "multiplayer-131-1v1",
+      "multiplayer-133-1v1"
+    ]
+  },
+  "base": {
+    "character": "balanced",
+    "skill": 255
+  },
+  "anchors": [
+    {
+      "id": "balanced192",
+      "character": "balanced",
+      "skill": 192
+    },
+    {
+      "id": "aggressor192",
+      "character": "aggressor",
+      "skill": 192
+    },
+    {
+      "id": "zealot192",
+      "character": "zealot",
+      "skill": 192
+    },
+    {
+      "id": "archmage192",
+      "character": "archmage",
+      "skill": 192
+    },
+    {
+      "id": "expert",
+      "character": "balanced",
+      "skill": 255
+    }
+  ],
+  "evolve": {
+    "generations": 10,
+    "population": 16,
+    "elites": 4,
+    "sigma": 0.15,
+    "mutate_rate": 0.3,
+    "crossover": 0.3,
+    "promote_score": 0.55,
+    "seed": 1,
+    "genes": [
+      {
+        "id": "soldierShare",
+        "min": 10,
+        "max": 60
+      },
+      {
+        "id": "maxTrainAtOnce",
+        "min": 2,
+        "max": 16
+      },
+      {
+        "id": "bandSizeMin",
+        "min": 4,
+        "max": 24
+      },
+      {
+        "id": "bandSizeMax",
+        "min": 12,
+        "max": 50
+      },
+      {
+        "id": "retreatAt",
+        "min": 10,
+        "max": 80
+      },
+      {
+        "id": "minForceRatio",
+        "min": 40,
+        "max": 200
+      }
+    ]
+  }
+}

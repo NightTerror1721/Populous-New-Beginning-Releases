@@ -1,0 +1,21 @@
+{
+  "name": "Populous.DevConsole",
+  "rootNamespace": "Populous.DevConsole",
+  "references": [
+    "Populous.Core",
+    "Populous.Data",
+    "Populous.Simulation",
+    "Populous.Spectator",
+    "Populous.AI",
+    "QFSW.QC"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

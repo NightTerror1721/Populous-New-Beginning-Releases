@@ -1,0 +1,33 @@
+{
+  "name": "Populous.Editor",
+  "rootNamespace": "Populous.Editor",
+  "references": [
+    "Populous.Core",
+    "Populous.Data",
+    "Populous.Formats",
+    "Populous.Assets",
+    "Populous.Conversion",
+    "Populous.Presentation",
+    "Populous.Audio",
+    "Populous.App",
+    "BinJson2",
+    "Populous.UI",
+    "Unity.Localization",
+    "Unity.ResourceManager",
+    "Unity.Addressables",
+    "Unity.Addressables.Editor",
+    "Unity.Localization.Editor",
+    "Unity.TextMeshPro"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,90 @@
+# Normalizar finales de línea por defecto
+* text=auto
+
+# Código y texto
+*.cs        text diff=csharp eol=lf
+*.shader    text eol=lf
+*.hlsl      text eol=lf
+*.cginc     text eol=lf
+*.compute   text eol=lf
+*.json      text eol=lf
+*.md        text eol=lf
+*.txt       text eol=lf
+*.xml       text eol=lf
+*.uss       text eol=lf
+*.uxml      text eol=lf
+*.inputactions text eol=lf
+*.asmdef    text eol=lf
+*.asmref    text eol=lf
+*.lua       text eol=lf
+*.csv       text eol=lf
+*.py        text eol=lf
+*.csproj    text eol=lf
+*.sh        text eol=lf
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+.editorconfig  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# Assets serializados de Unity (Force Text). Usar UnityYAMLMerge para fusionar.
+*.unity         text eol=lf merge=unityyamlmerge
+*.prefab        text eol=lf merge=unityyamlmerge
+*.asset         text eol=lf merge=unityyamlmerge
+*.mat           text eol=lf merge=unityyamlmerge
+*.anim          text eol=lf merge=unityyamlmerge
+*.controller    text eol=lf merge=unityyamlmerge
+*.overrideController text eol=lf merge=unityyamlmerge
+*.physicsMaterial2D  text eol=lf merge=unityyamlmerge
+*.spriteatlas   text eol=lf merge=unityyamlmerge
+*.spriteatlasv2 text eol=lf merge=unityyamlmerge
+*.playable      text eol=lf merge=unityyamlmerge
+*.mask          text eol=lf merge=unityyamlmerge
+*.preset        text eol=lf merge=unityyamlmerge
+*.scenetemplate text eol=lf merge=unityyamlmerge
+*.meta          text eol=lf merge=unityyamlmerge
+
+# Binarios (sin Git LFS: decisión del proyecto)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.psd   binary
+*.psb   binary
+*.ase   binary
+*.aseprite binary
+*.tga   binary
+*.tif   binary
+*.tiff  binary
+*.exr   binary
+*.hdr   binary
+*.wav   binary
+*.mp3   binary
+*.ogg   binary
+*.aif   binary
+*.aiff  binary
+*.flac  binary
+*.mp4   binary
+*.mov   binary
+*.webm  binary
+*.ttf   binary
+*.otf   binary
+*.fbx   binary
+*.dll   binary
+*.so    binary
+*.a     binary
+*.exe   binary
+*.zip   binary
+*.7z    binary
+*.dylib binary
+*.bundle binary
+*.bytes binary
+*.raw   binary
+# Modelos .obj del original: son texto, pero se tratan como binarios (sin diffs ni conversión de finales de línea)
+*.obj   -text -diff
+# Formatos originales de Populous: The Beginning
+*.dat   binary
+*.DAT   binary
+*.spr   binary
+*.sdt   binary
+*.SDT   binary

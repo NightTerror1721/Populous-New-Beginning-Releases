@@ -1,0 +1,256 @@
+{
+  "format": "populous.generation.maptypes",
+  "version": 1,
+  "types": [
+    {
+      "id": "pangea",
+      "algorithm": "Pangea",
+      "family": "terrain",
+      "land": 45,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1000
+    },
+    {
+      "id": "volcanic",
+      "algorithm": "Volcanic",
+      "family": "terrain",
+      "land": 24,
+      "slopes": "steep",
+      "worldGroup": "lava",
+      "trees": 800,
+      "footReachable": false
+    },
+    {
+      "id": "ranges",
+      "algorithm": "Ranges",
+      "family": "terrain",
+      "land": 80,
+      "slopes": "steep",
+      "worldGroup": "temperate",
+      "trees": 1000
+    },
+    {
+      "id": "plains",
+      "algorithm": "Plains",
+      "family": "terrain",
+      "land": 78,
+      "slopes": "gentle",
+      "worldGroup": "temperate",
+      "trees": 1400
+    },
+    {
+      "id": "rivers",
+      "algorithm": "Rivers",
+      "family": "terrain",
+      "land": 72,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1100
+    },
+    {
+      "id": "lakes",
+      "algorithm": "Lakes",
+      "family": "terrain",
+      "land": 82,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1200
+    },
+    {
+      "id": "dunes",
+      "algorithm": "Dunes",
+      "family": "terrain",
+      "land": 90,
+      "slopes": "normal",
+      "worldGroup": "desert",
+      "trees": 350,
+      "oasisForest": true
+    },
+    {
+      "id": "mesas",
+      "algorithm": "Mesas",
+      "family": "terrain",
+      "land": 84,
+      "slopes": "steep",
+      "worldGroup": "desert",
+      "trees": 600
+    },
+    {
+      "id": "fjords",
+      "algorithm": "Fjords",
+      "family": "terrain",
+      "land": 55,
+      "slopes": "steep",
+      "worldGroup": "snow",
+      "trees": 900,
+      "footReachable": false
+    },
+    {
+      "id": "marsh",
+      "algorithm": "Marsh",
+      "family": "terrain",
+      "land": 58,
+      "slopes": "gentle",
+      "worldGroup": "temperate",
+      "trees": 900,
+      "footReachable": false
+    },
+    {
+      "id": "shattered",
+      "algorithm": "Shattered",
+      "family": "terrain",
+      "land": 60,
+      "slopes": "steep",
+      "worldGroup": "lava",
+      "trees": 800,
+      "footReachable": false
+    },
+    {
+      "id": "atolls",
+      "algorithm": "Atolls",
+      "family": "terrain",
+      "land": 22,
+      "slopes": "gentle",
+      "worldGroup": "temperate",
+      "trees": 1100,
+      "footReachable": false
+    },
+    {
+      "id": "belt",
+      "algorithm": "Belt",
+      "family": "torus",
+      "land": 40,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1000,
+      "latticeB": 2
+    },
+    {
+      "id": "canals",
+      "algorithm": "Canals",
+      "family": "torus",
+      "land": 85,
+      "slopes": "gentle",
+      "worldGroup": "temperate",
+      "trees": 1100
+    },
+    {
+      "id": "strait",
+      "algorithm": "Strait",
+      "family": "torus",
+      "land": 62,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1000,
+      "layout": "rows",
+      "footReachable": false
+    },
+    {
+      "id": "inland",
+      "algorithm": "Inland",
+      "family": "centre",
+      "land": 52,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1000,
+      "ring": 320
+    },
+    {
+      "id": "caldera",
+      "algorithm": "Caldera",
+      "family": "centre",
+      "land": 55,
+      "slopes": "steep",
+      "worldGroup": "lava",
+      "trees": 900,
+      "ring": 340,
+      "heads": "centre"
+    },
+    {
+      "id": "peninsulas",
+      "algorithm": "Peninsulas",
+      "family": "centre",
+      "land": 30,
+      "slopes": "normal",
+      "worldGroup": "temperate",
+      "trees": 1000,
+      "ring": 360,
+      "heads": "centre"
+    }
+  ],
+  "worldGroups": [
+    {
+      "id": "temperate",
+      "worlds": [
+        "original/golden-plains",
+        "original/green-highlands",
+        "original/autumn-fields",
+        "original/deep-woods",
+        "original/dusk-meadows",
+        "original/savanna",
+        "original/classic-day",
+        "original/classic-day-2",
+        "original/classic-day-3",
+        "original/classic-dusk",
+        "original/classic-storm",
+        "original/swirling-skies",
+        "original/emerald-gloom",
+        "original/storm-coast"
+      ]
+    },
+    {
+      "id": "desert",
+      "worlds": [
+        "original/desert-sands",
+        "original/sunlit-reefs",
+        "original/ochre-isles",
+        "original/misty-shores",
+        "original/amber-haze",
+        "original/thunder-plains",
+        "original/lavender-dunes",
+        "original/cloudy-isles",
+        "original/starry-night"
+      ]
+    },
+    {
+      "id": "snow",
+      "worlds": [
+        "original/snow-peaks",
+        "original/chalk-hills",
+        "original/pale-stone",
+        "original/alpine-valleys",
+        "original/grey-archipelago",
+        "original/granite-sea",
+        "original/rose-quartz"
+      ]
+    },
+    {
+      "id": "lava",
+      "worlds": [
+        "original/lava-sea",
+        "original/inferno",
+        "original/ember-wastes",
+        "original/twilight-rock",
+        "original/violet-void"
+      ]
+    }
+  ],
+  "headsAuto": {
+    "costLow": 18000,
+    "costHigh": 800000,
+    "people": [
+      3,
+      10
+    ],
+    "seconds": [
+      30,
+      180
+    ],
+    "power": {
+      "armageddon": 1000,
+      "bloodlust": 400,
+      "teleport": 300
+    }
+  }
+}

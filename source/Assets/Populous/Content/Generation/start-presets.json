@@ -1,0 +1,59 @@
+{
+  "format": "populous.skirmish.startpresets",
+  "version": 1,
+  "presets": [
+    {
+      "id": "map"
+    },
+    {
+      "id": "classic",
+      "units": {
+        "brave": 8
+      },
+      "buildings": {
+        "hut": 1
+      }
+    },
+    {
+      "id": "small",
+      "units": {
+        "brave": 6
+      },
+      "buildings": {}
+    },
+    {
+      "id": "medium",
+      "units": {
+        "brave": 10
+      },
+      "buildings": {
+        "hut": 1
+      }
+    },
+    {
+      "id": "village",
+      "units": {
+        "brave": 12
+      },
+      "buildings": {
+        "hut": 3,
+        "tower": 1
+      }
+    },
+    {
+      "id": "army",
+      "units": {
+        "brave": 10,
+        "warrior": 6,
+        "firewarrior": 4,
+        "preacher": 2
+      },
+      "buildings": {
+        "hut": 2,
+        "warrior-training": 1,
+        "firewarrior-training": 1,
+        "temple": 1
+      }
+    }
+  ]
+}

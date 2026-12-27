@@ -1,0 +1,132 @@
+{
+  "doc": "L4: tune the expert profile (difficulty.json expert set, skill 255) as a genome on balanced@255 against the current expert of the strongest characters @255; validated on held-out land maps against the champion.",
+  "minutes": 30,
+  "procs": 4,
+  "seeds": [
+    1404
+  ],
+  "reference": "balanced255",
+  "schedule": "vs-anchors",
+  "water_maps": [
+    "multiplayer-083",
+    "multiplayer-110-1v1",
+    "multiplayer-127-1v1"
+  ],
+  "maps": {
+    "train": [
+      "multiplayer-080",
+      "multiplayer-082",
+      "multiplayer-134",
+      "multiplayer-100-1v1"
+    ],
+    "validate": [
+      "multiplayer-112-1v1",
+      "multiplayer-128-1v1",
+      "multiplayer-131-1v1",
+      "multiplayer-133-1v1"
+    ]
+  },
+  "base": {
+    "character": "balanced",
+    "skill": 255
+  },
+  "anchors": [
+    {
+      "id": "balanced255",
+      "character": "balanced",
+      "skill": 255
+    },
+    {
+      "id": "aggressor255",
+      "character": "aggressor",
+      "skill": 255
+    },
+    {
+      "id": "zealot255",
+      "character": "zealot",
+      "skill": 255
+    },
+    {
+      "id": "guardian255",
+      "character": "guardian",
+      "skill": 255
+    },
+    {
+      "id": "trickster255",
+      "character": "trickster",
+      "skill": 255
+    }
+  ],
+  "evolve": {
+    "generations": 6,
+    "population": 8,
+    "elites": 3,
+    "sigma": 0.15,
+    "mutate_rate": 0.35,
+    "crossover": 0.3,
+    "promote_score": 0.55,
+    "seed": 4,
+    "genes": [
+      {
+        "id": "soldierShare",
+        "min": 25,
+        "max": 60
+      },
+      {
+        "id": "minBraves",
+        "min": 6,
+        "max": 24
+      },
+      {
+        "id": "maxTrainAtOnce",
+        "min": 4,
+        "max": 16
+      },
+      {
+        "id": "convertRadius",
+        "min": 24,
+        "max": 56
+      },
+      {
+        "id": "convertEarly",
+        "min": 10000,
+        "max": 43200
+      },
+      {
+        "id": "bandSizeMin",
+        "min": 6,
+        "max": 20
+      },
+      {
+        "id": "bandSizeMax",
+        "min": 20,
+        "max": 40
+      },
+      {
+        "id": "waveInterval",
+        "min": 6000,
+        "max": 20000
+      },
+      {
+        "id": "minForceRatio",
+        "min": 30,
+        "max": 120
+      },
+      {
+        "id": "retreatAt",
+        "min": 40,
+        "max": 85
+      },
+      {
+        "id": "retreatBalance",
+        "min": 60,
+        "max": 150
+      },
+      {
+        "id": "openerMinPercent",
+        "min": 50,
+        "max": 200
+      }
+    ]
+  }
+}

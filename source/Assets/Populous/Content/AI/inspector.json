@@ -1,0 +1,538 @@
+{
+  "format": "populous.ai.inspector",
+  "version": 1,
+  "groups": [
+    {
+      "id": "frame",
+      "parameters": [
+        "aiTurnTicks",
+        "thinkMultiplier",
+        "maxTasks",
+        "reservedEmergency",
+        "reservedTactic",
+        "reorderDistance",
+        "retryTurns",
+        "maxRefusals",
+        "taskTimeoutPercent"
+      ]
+    },
+    {
+      "id": "strategy",
+      "parameters": [
+        "hysteresis",
+        "minCommitTurns",
+        "mistakeChance",
+        "holdAttacksUntil",
+        "whenAttacked",
+        "grudgeGrowth",
+        "grudgeDecay",
+        "giveUpBelow",
+        "giveUpMost",
+        "giveUpPeople",
+        "lastStand",
+        "surrender",
+        "giveUpTicks",
+        "giveUpAfter"
+      ]
+    },
+    {
+      "id": "economy",
+      "parameters": [
+        "minRadius",
+        "maxRadius",
+        "defenceMargin",
+        "housingShare",
+        "housedSoldiers",
+        "fetchLost",
+        "convertWild",
+        "convertRadius",
+        "convertNeedRadius",
+        "convertEarly",
+        "convertLossPercent",
+        "worship",
+        "worshipOnlyNew",
+        "worshipRisk",
+        "victorySite",
+        "idleTolerance",
+        "economyPlanning"
+      ]
+    },
+    {
+      "id": "wood",
+      "parameters": [
+        "woodRadius",
+        "woodRadiusMax",
+        "stockLow",
+        "stockHigh",
+        "reserveAbundant",
+        "reserveNormal",
+        "reserveScarce",
+        "keepPerTree",
+        "maxGatherers",
+        "batchTrips",
+        "scarceTrees",
+        "abundantTrees",
+        "woodPlanning"
+      ]
+    },
+    {
+      "id": "construction",
+      "parameters": [
+        "maxSitesAtOnce",
+        "buildersPerSite",
+        "doorLane",
+        "buildAtSite",
+        "siteBuildCells",
+        "watchTower",
+        "usageRings",
+        "expandBig",
+        "stuckTicks",
+        "badSpotTicks",
+        "hutMargin",
+        "maxHuts",
+        "maxOutposts",
+        "outpostsAtOnce",
+        "hutLandCells",
+        "expansionThreat",
+        "trainingAfterHuts",
+        "calmTrainingHuts",
+        "mainTower",
+        "repairBuilders"
+      ]
+    },
+    {
+      "id": "training",
+      "parameters": [
+        "soldierShare",
+        "calmSoldierShare",
+        "minBraves",
+        "maxTrainAtOnce",
+        "openingMaxTicks",
+        "openingPlanning",
+        "openingStyle"
+      ]
+    },
+    {
+      "id": "defence",
+      "parameters": [
+        "closeEnemyCells",
+        "maxDefences",
+        "safetyFactor",
+        "callToArmsAt",
+        "maxWarnings",
+        "pursueCells",
+        "defendAreaCells",
+        "preacherReachCells",
+        "preachersDefend",
+        "guardsPerPoint",
+        "postFireShare",
+        "patrols",
+        "settlementGuards",
+        "towerSites",
+        "postShareMax",
+        "remakeDelay"
+      ]
+    },
+    {
+      "id": "attacks",
+      "parameters": [
+        "maxAttacks",
+        "firstAttackAfter",
+        "waveInterval",
+        "raidStartAfter",
+        "raidCooldown",
+        "waveGrowth",
+        "maxWaveSize",
+        "minForceRatio",
+        "bandSizeMin",
+        "bandSizeMax",
+        "braveShare",
+        "braveUse",
+        "gatherPercent",
+        "gatherTimeout",
+        "openerSpendCells",
+        "regroupDistance",
+        "engageRadius",
+        "retreatAt",
+        "retreatDiscipline",
+        "retreatBalance",
+        "pursuitCells",
+        "huntRemnant",
+        "finishPeople",
+        "prepTimeout",
+        "tacticRetryDelay",
+        "clusterValue",
+        "detachSize",
+        "focusFire",
+        "microQuality",
+        "intervalShrink",
+        "waveSync",
+        "finaleAt",
+        "pressRatio",
+        "telegraphTime",
+        "maxWaveRatio"
+      ]
+    },
+    {
+      "id": "tactics",
+      "parameters": [
+        "maxTactics",
+        "tacticTier",
+        "adaptRate",
+        "tacticOffList"
+      ]
+    },
+    {
+      "id": "spells",
+      "parameters": [
+        "castDelay",
+        "minValue",
+        "openerMinPercent",
+        "spellSaving",
+        "spellSavingFloor",
+        "heldOpenerFloor",
+        "aimPatience",
+        "aimSpread",
+        "friendlyFire",
+        "reserveCharges",
+        "minPeopleToCast",
+        "retreatHealth",
+        "chargeHysteresis",
+        "chargePlanning",
+        "chargePlanningRoll",
+        "maxCharging",
+        "standoff",
+        "castInitiative",
+        "approachCells",
+        "armageddon",
+        "armageddonWinChance",
+        "shamanJoins",
+        "maxAttackSpells",
+        "buffUse"
+      ]
+    },
+    {
+      "id": "vehicles",
+      "parameters": [
+        "modeFoot",
+        "modeBoat",
+        "modeBalloon",
+        "modeBridge",
+        "modePass",
+        "otherWays",
+        "otherWaysPeople",
+        "routePlanning",
+        "transitAvoid",
+        "embarkTimeout",
+        "embarkFetchCells",
+        "embarkRetryDelay",
+        "peoplePerBoat",
+        "peoplePerBalloon",
+        "maxVehicles",
+        "fetchFar"
+      ]
+    },
+    {
+      "id": "terrain",
+      "parameters": [
+        "bridges",
+        "maxTerrainPlans",
+        "cuts",
+        "swamps",
+        "flatten",
+        "repairCuts"
+      ]
+    },
+    {
+      "id": "knowledge",
+      "parameters": [
+        "memoryTicks",
+        "sightCells",
+        "sightTurns",
+        "seeThroughFog",
+        "capabilityTurns",
+        "valueBrave",
+        "valueWood",
+        "lastOfKind",
+        "capabilityValue",
+        "shamanBase",
+        "battleSharpness",
+        "valuationNoise",
+        "valuationTurns",
+        "shamanSpellPower",
+        "watchCells",
+        "territoryCells",
+        "warnCells",
+        "threatMemoryTicks",
+        "intrusionSeverity",
+        "reachCells",
+        "mergeRadius",
+        "decayPerTurn",
+        "reactionDelay",
+        "severityRef",
+        "urgencyFalloff",
+        "scouts",
+        "recheckTicks",
+        "watchChokepoints",
+        "scoutRisk"
+      ]
+    },
+    {
+      "id": "map",
+      "parameters": [
+        "analysisCellsPerTick",
+        "resourceTicks",
+        "falloffCells",
+        "influenceTurns",
+        "chokeWidth",
+        "neckWidth",
+        "approachTurns",
+        "spotChecksPerTurn",
+        "baseRadiusCells",
+        "narrowCells",
+        "unevenWeight"
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": 1,
+      "key": "perception"
+    },
+    {
+      "id": 2,
+      "key": "mapAnalysis"
+    },
+    {
+      "id": 3,
+      "key": "influence"
+    },
+    {
+      "id": 4,
+      "key": "capabilities"
+    },
+    {
+      "id": 5,
+      "key": "valuation"
+    },
+    {
+      "id": 6,
+      "key": "threats"
+    },
+    {
+      "id": 10,
+      "key": "strategist"
+    },
+    {
+      "id": 11,
+      "key": "tactics"
+    },
+    {
+      "id": 12,
+      "key": "openings"
+    },
+    {
+      "id": 20,
+      "key": "base"
+    },
+    {
+      "id": 21,
+      "key": "economy"
+    },
+    {
+      "id": 22,
+      "key": "wood"
+    },
+    {
+      "id": 23,
+      "key": "construction"
+    },
+    {
+      "id": 24,
+      "key": "training"
+    },
+    {
+      "id": 25,
+      "key": "defence"
+    },
+    {
+      "id": 26,
+      "key": "military"
+    },
+    {
+      "id": 27,
+      "key": "spells"
+    },
+    {
+      "id": 28,
+      "key": "shaman"
+    },
+    {
+      "id": 29,
+      "key": "terrain"
+    },
+    {
+      "id": 30,
+      "key": "transport"
+    },
+    {
+      "id": 31,
+      "key": "scouting"
+    }
+  ],
+  "waits": [
+    {
+      "module": "military",
+      "wait": "NoBase",
+      "parameters": []
+    },
+    {
+      "module": "military",
+      "wait": "Strategy",
+      "parameters": [
+        "holdAttacksUntil",
+        "hysteresis",
+        "minCommitTurns"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "AtLimit",
+      "parameters": [
+        "maxAttacks"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "Tactic",
+      "parameters": [
+        "maxTactics",
+        "tacticTier"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "TooSoon",
+      "parameters": [
+        "firstAttackAfter",
+        "waveInterval"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "NoTarget",
+      "parameters": [
+        "modeFoot",
+        "modeBoat",
+        "modeBalloon",
+        "modeBridge"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "FewUnits",
+      "parameters": [
+        "bandSizeMin",
+        "soldierShare",
+        "braveShare"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "TooWeak",
+      "parameters": [
+        "minForceRatio",
+        "soldierShare"
+      ]
+    },
+    {
+      "module": "military",
+      "wait": "Fleet",
+      "parameters": [
+        "peoplePerBoat",
+        "peoplePerBalloon",
+        "maxVehicles",
+        "embarkTimeout"
+      ]
+    },
+    {
+      "module": "training",
+      "wait": "NoBase",
+      "parameters": []
+    },
+    {
+      "module": "training",
+      "wait": "FewUnits",
+      "parameters": [
+        "minBraves",
+        "maxTrainAtOnce"
+      ]
+    },
+    {
+      "module": "training",
+      "wait": "AtLimit",
+      "parameters": [
+        "maxTrainAtOnce"
+      ]
+    },
+    {
+      "module": "training",
+      "wait": "Unavailable",
+      "parameters": [
+        "trainingAfterHuts"
+      ]
+    },
+    {
+      "module": "training",
+      "wait": "Satisfied",
+      "parameters": [
+        "soldierShare"
+      ]
+    },
+    {
+      "module": "training",
+      "wait": "NoTaskRoom",
+      "parameters": [
+        "maxTasks"
+      ]
+    },
+    {
+      "module": "construction",
+      "wait": "NoBase",
+      "parameters": []
+    },
+    {
+      "module": "construction",
+      "wait": "AtLimit",
+      "parameters": [
+        "maxSitesAtOnce",
+        "buildersPerSite"
+      ]
+    },
+    {
+      "module": "construction",
+      "wait": "Satisfied",
+      "parameters": [
+        "maxHuts",
+        "hutMargin"
+      ]
+    },
+    {
+      "module": "construction",
+      "wait": "NoTarget",
+      "parameters": [
+        "maxRadius",
+        "badSpotTicks",
+        "maxOutposts"
+      ]
+    },
+    {
+      "module": "construction",
+      "wait": "FewUnits",
+      "parameters": [
+        "buildersPerSite",
+        "minBraves"
+      ]
+    }
+  ]
+}

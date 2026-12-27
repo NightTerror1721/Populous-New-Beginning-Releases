@@ -1,0 +1,19 @@
+{
+  "name": "Populous.AI",
+  "rootNamespace": "Populous.AI",
+  "references": [
+    "Populous.Core",
+    "Populous.Data",
+    "Populous.Simulation",
+    "Populous.Scripting"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

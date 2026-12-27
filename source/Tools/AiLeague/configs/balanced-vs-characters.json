@@ -1,0 +1,95 @@
+{
+  "doc": "L1: the balanced character against every skirmish character at skill 192, 16 1v1 maps x both sides.",
+  "minutes": 60,
+  "procs": 4,
+  "seeds": [
+    909
+  ],
+  "reference": "balanced",
+  "schedule": "vs-anchors",
+  "water_maps": [
+    "multiplayer-083",
+    "multiplayer-110-1v1",
+    "multiplayer-127-1v1"
+  ],
+  "maps": {
+    "train": [
+      "multiplayer-080",
+      "multiplayer-082",
+      "multiplayer-083",
+      "multiplayer-084",
+      "multiplayer-094",
+      "multiplayer-134",
+      "multiplayer-100-1v1",
+      "multiplayer-109-1v1",
+      "multiplayer-110-1v1",
+      "multiplayer-111-1v1",
+      "multiplayer-112-1v1",
+      "multiplayer-120-1v1",
+      "multiplayer-127-1v1",
+      "multiplayer-128-1v1",
+      "multiplayer-131-1v1",
+      "multiplayer-133-1v1"
+    ],
+    "validate": []
+  },
+  "contestants": [
+    {
+      "id": "balanced",
+      "character": "balanced",
+      "skill": 192
+    }
+  ],
+  "anchors": [
+    {
+      "id": "aggressor",
+      "character": "aggressor",
+      "skill": 192
+    },
+    {
+      "id": "guardian",
+      "character": "guardian",
+      "skill": 192
+    },
+    {
+      "id": "trickster",
+      "character": "trickster",
+      "skill": 192
+    },
+    {
+      "id": "zealot",
+      "character": "zealot",
+      "skill": 192
+    },
+    {
+      "id": "archmage",
+      "character": "archmage",
+      "skill": 192
+    },
+    {
+      "id": "expansionist",
+      "character": "expansionist",
+      "skill": 192
+    },
+    {
+      "id": "opportunist",
+      "character": "opportunist",
+      "skill": 192
+    },
+    {
+      "id": "avenger",
+      "character": "avenger",
+      "skill": 192
+    },
+    {
+      "id": "raider",
+      "character": "raider",
+      "skill": 192
+    },
+    {
+      "id": "shaper",
+      "character": "shaper",
+      "skill": 192
+    }
+  ]
+}
