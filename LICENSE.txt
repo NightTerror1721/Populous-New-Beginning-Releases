@@ -1,8 +1,11 @@
 POPULOUS: NEW BEGINNING - LICENCE
 Copyright (c) 2026 Kram Games. All rights reserved.
 
-This is free software to play, not open source. "The game" means the builds published in this repository. "Our work" means the parts
-of the game and of this repository that were made by Kram Games.
+The game is free to play; its builds are not open source. "The game" means the builds published in this repository. "Our work" means
+the parts of the game and of this repository that were made by Kram Games.
+
+The source code in the folder "source" of this repository has a licence of its own, the GNU General Public License, version 3 or later
+(source/LICENSE). For that code it applies instead of this one, and nothing below limits what it allows.
 
 1. You may download, install and play the game, on as many computers as you like, free of charge, for personal and non-commercial use.
    You may record, stream and publish videos and pictures of it, monetised ones included, as far as our work is concerned.
@@ -23,7 +26,8 @@ of the game and of this repository that were made by Kram Games.
 
 
 ESPAÑOL (resumen informativo; si hay diferencias, vale el texto en inglés)
-Gratis para jugar, no es código abierto. Puedes descargarlo, instalarlo y jugar para uso personal y no comercial, y publicar vídeos y
+El juego es gratis; sus versiones compiladas no son código abierto. El código fuente de la carpeta «source» tiene su propia licencia, la
+GPL 3 o posterior, que se aplica a ese código en lugar de esta. Puedes descargarlo, instalarlo y jugar para uso personal y no comercial, y publicar vídeos y
 capturas. No puedes, sin permiso por escrito, venderlo, publicar copias en otros sitios (enlaza a este repositorio), publicar versiones
 modificadas, extraer sus partes ni descompilar nuestro trabajo, salvo lo que la ley permita. Los scripts y mapas que hagas para el juego
 son tuyos. No da ningún derecho sobre «Populous: The Beginning», que es de Electronic Arts: necesitas tu propia copia legal. Los

@@ -58,8 +58,12 @@ Coming from 0.1.0 or 0.1.1? Those had no launcher: download the new version once
 
 Tell us in the #bug-reports channel of the [Discord server](https://discord.gg/nUnc4fdnJd), or open an [issue](https://github.com/NightTerror1721/Populous-New-Beginning-Releases/issues). Say your system, where your original copy comes from and what happened. `Player.log` helps, but read it before you attach it: it holds paths of your PC.
 
+## Source code
+
+From 0.1.6 on, the folder [`source`](source) holds the game's own code for the latest version; the code of an earlier one is in that release's "Source code" file. It is there to read, learn from and reuse, but it is not a complete Unity project: it has no graphics, sounds, levels or texts of the original, nor the paid packages of the interface. The part that needs no engine (simulation, AI) builds with .NET. Details: [source/README.md](source/README.md).
+
 ## Legal
 
 Not affiliated with, endorsed by or supported by Electronic Arts or Bullfrog Productions. Populous is a trademark of Electronic Arts. The screenshots show the original's art, read from the player's own copy; it belongs to Electronic Arts.
 
-Free to play, not open source: see [LICENSE.txt](LICENSE.txt). Third-party components: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
+The game (the files of each release) is free to play: see [LICENSE.txt](LICENSE.txt). The code in [`source`](source) is free software under the [GPL, version 3 or later](source/LICENSE). Third-party components: [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
