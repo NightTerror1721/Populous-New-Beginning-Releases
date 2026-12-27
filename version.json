@@ -1,29 +1,31 @@
 {
   "schema": 1,
-  "latest": "0.1.6",
-  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.6",
+  "latest": "0.1.7",
+  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.7",
   "notes": {
     "en": [
-      "The first start of this version imports your original copy again, once. Keep it installed. Your saved games still load.",
-      "The computer explores under the fog of war, on foot, by boat and by balloon, and finds you much sooner.",
-      "Its shaman marches with the attack and spends her strongest spells on the enemy base. With all her charges full, she may go out alone.",
-      "Its waves fight what they meet on the way, and its boats and balloons land where people can go on.",
-      "The computer also lands from the sea, builds land bridges to explore, settles on free land when it runs out of room and keeps soldiers in reserve.",
-      "Each computer character has its favourite spells and its own way to attack: on foot, by boat or by balloon.",
-      "A skirmish without a people limit no longer stops at 200, also in games you had saved. The Convert spell keeps to the limit you choose.",
-      "Generated maps: people worship in front of the face of the stone head, also in saved games.",
-      "Generated maps: the first huts always stand on dry, level ground, and two trees never share a place."
+      "Camera: choose how long it glides after you release a key (Off, Short, Original). You can also flip the rotation and swap rotate and move.",
+      "Keys: one button sets the WASD keys, and the middle and side mouse buttons can be used as keys.",
+      "Texts are easier to read, and there is a Clear font option. Rest the pointer on an option to see what it does.",
+      "New sizes for the pointer and for the panel of a match. The mark where you send your people is smaller and shorter.",
+      "The planet opens smaller, keeps your zoom and has a transition option: Full, Soft or None. The keys that take the camera to a place work there too.",
+      "Shift + click on your own boat or balloon: everybody gets off.",
+      "One Skirmish entry in the main menu: with only computer players, you watch the match. The pause menu says Quit to desktop.",
+      "Fixed: the shaman goes all the way to whoever she attacks. Before, she could stop short and never fight.",
+      "Fixed: the sign of a stone head no longer blinks, and the line of queued orders follows the ground.",
+      "If you come from 0.1.5 or earlier, the first start imports your original copy again, once. Your saved games still load."
     ],
     "es": [
-      "El primer arranque de esta versión vuelve a importar tu copia original, una sola vez. No la desinstales. Tus partidas guardadas siguen cargando.",
-      "El ordenador explora bajo la niebla de guerra, a pie, en barco y en globo, y te encuentra mucho antes.",
-      "Su chamán va con el ataque y gasta sus hechizos más fuertes en la base enemiga. Con todas las cargas llenas, puede salir sola.",
-      "Sus oleadas pelean con lo que encuentran por el camino, y sus barcos y globos dejan a la gente donde puede seguir.",
-      "El ordenador también desembarca desde el mar, tiende puentes para explorar, se instala en tierra libre si le falta sitio y guarda soldados en reserva.",
-      "Cada carácter del ordenador tiene sus hechizos preferidos y su forma de atacar: a pie, en barco o en globo.",
-      "Una escaramuza sin límite de población ya no se para en 200, tampoco en las partidas guardadas. El hechizo de convertir respeta el límite que elijas.",
-      "Mapas generados: la gente adora delante de la cara de la cabeza de piedra, también en las partidas guardadas.",
-      "Mapas generados: las primeras chozas están siempre en tierra seca y llana, y nunca hay dos árboles en el mismo sitio."
+      "Cámara: elige cuánto sigue después de soltar una tecla (No, Corta, Original). También puedes invertir la rotación y cambiar girar y mover.",
+      "Teclas: un botón pone las teclas WASD, y los botones central y laterales del ratón sirven como teclas.",
+      "Los textos se leen mejor y hay una opción de Letra clara. Deja el puntero sobre una opción para ver qué hace.",
+      "Tamaños nuevos para el cursor y para el panel de la partida. La marca de a dónde envías a tu gente es más pequeña y breve.",
+      "El planeta se abre más pequeño, recuerda tu zoom y tiene una opción de transición: Completa, Suave o Ninguna. Las teclas que llevan la cámara a un sitio también funcionan allí.",
+      "Mayús + clic en un barco o globo tuyo: bajan todos.",
+      "Una sola entrada Escaramuza en el menú principal: si solo juega el ordenador, miras la partida. El menú de pausa dice Salir al escritorio.",
+      "Arreglado: la chamán llega hasta quien ataca. Antes podía pararse antes y no pelear nunca.",
+      "Arreglado: el cartel de la cabeza de piedra ya no parpadea, y la línea de órdenes en cola sigue el suelo.",
+      "Si vienes de la 0.1.5 o anterior, el primer arranque vuelve a importar tu copia original, una sola vez. Tus partidas guardadas siguen cargando."
     ]
   }
 }
