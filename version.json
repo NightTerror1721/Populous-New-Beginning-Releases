@@ -1,31 +1,29 @@
 {
   "schema": 1,
-  "latest": "0.1.5",
-  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.5",
+  "latest": "0.1.6",
+  "page": "https://github.com/NightTerror1721/Populous-New-Beginning-Releases/releases/tag/v0.1.6",
   "notes": {
     "en": [
-      "Groups of firewarriors sent to attack no longer walk round in circles: they go to the target and fire.",
-      "The shaman casts at once in the middle of a fight when the target is in range.",
-      "Shift and click on a class selects everybody of that class, also the people inside buildings.",
-      "Swarm: the computer's people now run about in panic for its whole time.",
-      "Idle people attack an enemy building right beside them, as in the original.",
-      "Control groups stay together: whoever is scattered by a fire, a swarm or a whirlwind no longer leaves the group.",
-      "Selecting only the shaman opens the spells page. The planet view opens and closes in less than a second.",
-      "Pointing at an enemy guard tower shows who is inside. The reach of your own manned towers is clear on the planet.",
-      "Blast and Firestorm are again exactly as in the original: a bad fall can hurt your own people and your allies.",
-      "The icon of a vault's reward stays up in its place when you find it."
+      "The first start of this version imports your original copy again, once. Keep it installed. Your saved games still load.",
+      "The computer explores under the fog of war, on foot, by boat and by balloon, and finds you much sooner.",
+      "Its shaman marches with the attack and spends her strongest spells on the enemy base. With all her charges full, she may go out alone.",
+      "Its waves fight what they meet on the way, and its boats and balloons land where people can go on.",
+      "The computer also lands from the sea, builds land bridges to explore, settles on free land when it runs out of room and keeps soldiers in reserve.",
+      "Each computer character has its favourite spells and its own way to attack: on foot, by boat or by balloon.",
+      "A skirmish without a people limit no longer stops at 200, also in games you had saved. The Convert spell keeps to the limit you choose.",
+      "Generated maps: people worship in front of the face of the stone head, also in saved games.",
+      "Generated maps: the first huts always stand on dry, level ground, and two trees never share a place."
     ],
     "es": [
-      "Los grupos de guerreros de fuego enviados a atacar ya no dan vueltas: van hasta el objetivo y disparan.",
-      "La chamán lanza al momento en medio de una pelea cuando el objetivo está a su alcance.",
-      "Mayús y clic en una clase selecciona a todos los de esa clase, también a los que están dentro de edificios.",
-      "Enjambre: la gente del ordenador huye ahora presa del pánico todo el tiempo que dura.",
-      "La gente que está parada ataca un edificio enemigo que tenga justo al lado, como en el original.",
-      "Los grupos de control se mantienen: quien se dispersa por un fuego, un enjambre o un tornado ya no sale del grupo.",
-      "Seleccionar solo a la chamán abre la página de hechizos. La vista del planeta entra y sale en menos de un segundo.",
-      "Al señalar una torre de guardia enemiga se ve quién hay dentro. El alcance de tus torres ocupadas se ve claro en el planeta.",
-      "Explosión y tormenta de fuego vuelven a ser exactas al original: una mala caída puede herir a los tuyos y a tus aliados.",
-      "El icono de la recompensa de una cripta se queda en lo alto al conseguirla."
+      "El primer arranque de esta versión vuelve a importar tu copia original, una sola vez. No la desinstales. Tus partidas guardadas siguen cargando.",
+      "El ordenador explora bajo la niebla de guerra, a pie, en barco y en globo, y te encuentra mucho antes.",
+      "Su chamán va con el ataque y gasta sus hechizos más fuertes en la base enemiga. Con todas las cargas llenas, puede salir sola.",
+      "Sus oleadas pelean con lo que encuentran por el camino, y sus barcos y globos dejan a la gente donde puede seguir.",
+      "El ordenador también desembarca desde el mar, tiende puentes para explorar, se instala en tierra libre si le falta sitio y guarda soldados en reserva.",
+      "Cada carácter del ordenador tiene sus hechizos preferidos y su forma de atacar: a pie, en barco o en globo.",
+      "Una escaramuza sin límite de población ya no se para en 200, tampoco en las partidas guardadas. El hechizo de convertir respeta el límite que elijas.",
+      "Mapas generados: la gente adora delante de la cara de la cabeza de piedra, también en las partidas guardadas.",
+      "Mapas generados: las primeras chozas están siempre en tierra seca y llana, y nunca hay dos árboles en el mismo sitio."
     ]
   }
 }
